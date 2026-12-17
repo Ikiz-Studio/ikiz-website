@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iKiz Studio | 3D Nursery Rhymes, Lyrics &amp; Kids Learning Hub</title>
+    <meta name="description" content="Watch 3D animated nursery rhymes, Hindi-English poems, phonics songs, and learning videos with Bobo &amp; Zia at iKiz Studio. Read lyrics &amp; parent notes!">
+    <link rel="canonical" href="https://ikiz.in/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="iKiz Studio">
+    <meta property="og:title" content="iKiz Studio | 3D Nursery Rhymes, Lyrics &amp; Kids Learning Hub">
+    <meta property="og:description" content="Watch 3D animated nursery rhymes, Hindi-English poems, phonics songs, and learning videos with Bobo &amp; Zia.">
+    <meta property="og:url" content="https://ikiz.in/">
+    <meta property="og:image" content="https://ikiz.in/static/images/logo.png">
+    
+    <!-- Critical Preconnects & Resource Hints for Ultra-Fast LCP -->
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="dns-prefetch" href="https://i.ytimg.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload Hero LCP Featured Thumbnail -->
+    <link rel="preload" as="image" href="https://i.ytimg.com/vi/kOgmvjR6f6M/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAjAg4D1FjHW1plPGkHJgw80eeaMg" fetchpriority="high">
+
+    <!-- Favicon & Brand Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=3">
+
+    <!-- Pre-compiled Standalone Production Tailwind CSS (Zero Runtime Overhead, Eliminates Blocking JIT) -->
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=3">
+
+    <!-- Non-Render-Blocking Google Fonts with font-display: swap -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    </noscript>
+
+    <!-- Non-Render-Blocking FontAwesome Icons -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </noscript>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-playful {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+        }
+        /* Ensure theme toggle icons respect light/dark mode over FontAwesome .fa-solid display */
+        html:not(.dark) .theme-icon-sun,
+        html.dark .theme-icon-moon {
+            display: none !important;
+        }
+        html:not(.dark) .theme-icon-moon,
+        html.dark .theme-icon-sun {
+            display: inline-block !important;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0088FF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B00;
+        }
+        /* Glassmorphism Effect for Dark & Light Themes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 136, 255, 0.15);
+        }
+        .dark .glass-panel {
+            background: rgba(22, 31, 56, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0088FF 0%, #FF6B00 50%, #FFBC00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .aspect-shorts {
+            aspect-ratio: 9 / 16;
+        }
+        /* Infinite Vertical Snap Reels Feed */
+        .reels-feed-scroller {
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            scroll-behavior: smooth;
+        }
+        .reel-snap-item {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        /* Feature Cards Distinct Thin Border Lines */
+        .feature-card-blue {
+            border: 1.5px solid rgba(0, 136, 255, 0.45) !important;
+        }
+        .feature-card-blue:hover {
+            border-color: #0088FF !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 136, 255, 0.3) !important;
+        }
+        .feature-card-orange {
+            border: 1.5px solid rgba(255, 107, 0, 0.45) !important;
+        }
+        .feature-card-orange:hover {
+            border-color: #FF6B00 !important;
+            box-shadow: 0 10px 25px -5px rgba(255, 107, 0, 0.3) !important;
+        }
+        .feature-card-green {
+            border: 1.5px solid rgba(118, 200, 0, 0.45) !important;
+        }
+        .feature-card-green:hover {
+            border-color: #76C800 !important;
+            box-shadow: 0 10px 25px -5px rgba(118, 200, 0, 0.3) !important;
+        }
+    </style>
+</head>
+<body id="top" class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo (Official iKiz Studio Rocket & Brand Text) -->
+                <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); event.preventDefault();" class="flex items-center space-x-3 group py-1" aria-label="iKiz Studio Home">
+                    <picture>
+                        <source srcset="/static/images/rocket.webp" type="image/webp">
+                        <img src="/static/images/rocket.png" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain transform group-hover:scale-110 transition-transform duration-300 drop-shadow">
+                    </picture>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black tracking-wide font-playful leading-none">
+                            <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                        </span>
+                        <span class="text-xs font-bold tracking-widest text-ikiz-blue uppercase">studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); event.preventDefault();" class="hover:text-ikiz-blue transition-colors">Home</a>
+                    <a href="#about" class="hover:text-ikiz-blue transition-colors">About</a>
+                    <a href="#videos" class="hover:text-ikiz-blue transition-colors">Videos</a>
+                    <a href="#shorts" class="hover:text-ikiz-blue transition-colors">Shorts</a>
+                    <a href="#media" class="hover:text-ikiz-blue transition-colors">Gallery</a>
+                    <a href="#contact" onclick="openContactModal(event)" class="hover:text-ikiz-blue transition-colors">Contact</a>
+                </nav>
+
+                <!-- Actions: Theme Switcher & Subscribe Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Dark/Light Toggle -->
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-colors shadow-inner" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <!-- Subscribe CTA Button -->
+                    <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-sm hover:opacity-95 transition-all shadow-md hover:shadow-red-500/20">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                        <span>Subscribe</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button id="themeToggleMobile" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Toggle Theme Mobile">
+                        <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                        <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
+            <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('mobileMenu').classList.add('hidden'); event.preventDefault();" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Home</a>
+            <a href="#about" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">About</a>
+            <a href="#videos" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Videos</a>
+            <a href="#shorts" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Shorts</a>
+            <a href="#media" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Gallery</a>
+            <a href="#contact" onclick="openContactModal(event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Contact</a>
+            <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-center shadow-lg">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Subscribe on YouTube</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+        <!-- Floating Stars & Rocket Ambient Glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-ikiz-blue/20 via-ikiz-orange/20 to-ikiz-yellow/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+        <div class="absolute top-16 left-12 text-ikiz-yellow text-2xl animate-bounce pointer-events-none">✨</div>
+        <div class="absolute top-40 right-20 text-ikiz-orange text-3xl animate-pulse pointer-events-none">⭐</div>
+        <div class="absolute bottom-20 left-1/4 text-ikiz-blue text-2xl animate-float pointer-events-none">🚀</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-panel text-xs sm:text-sm font-bold text-ikiz-blue shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ikiz-green animate-ping"></span>
+                        <span>Official iKiz Studio YouTube Hub</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-none font-playful">
+                        Welcome to <span class="gradient-text">iKiz Studio!</span> 🚀
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        Join Bobo & Zia on fun learning adventures, colorful nursery rhymes, creative storytelling, and exciting YouTube Shorts!
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#videos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-ikiz-blue to-ikiz-orange hover:opacity-95 text-white font-bold text-center shadow-lg hover:shadow-ikiz-blue/30 transition-all transform hover:-translate-y-0.5 font-playful text-lg">
+                            Watch Videos <i class="fa-solid fa-play ml-2 text-sm"></i>
+                        </a>
+                        <a href="#shorts" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-slate-800 dark:text-white font-bold text-center border border-ikiz-orange/40 transition-all font-playful text-lg hover:bg-ikiz-orange/10">
+                            Explore Shorts <i class="fa-solid fa-bolt text-ikiz-yellow ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Creator Stats (Populated dynamically from server, updated on live fetch) -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div id="statFollowers" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-blue">696+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Subscribers</div>
+                        </div>
+                        <div>
+                            <div id="statVideos" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-orange">21+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Videos</div>
+                        </div>
+                        <div>
+                            <div id="statShorts" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-green">30+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Shorts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Preview Showcase Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl p-3 glass-panel animate-pulse-glow shadow-2xl">
+                        <div id="heroFeaturedCard" role="button" tabindex="0" aria-label="Play featured episode: The 5 Magical Surprise Eggs 🥚🌈 | Fun Colors &amp; Surprise Toys for Kids | Bobo &amp; Zia" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHeroModal();}" class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer shadow-lg" onclick="openHeroModal()">
+                            <!-- Hero Featured Thumbnail (Preloaded for optimal LCP) -->
+                            <img id="heroThumbnail" src="https://i.ytimg.com/vi/kOgmvjR6f6M/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAjAg4D1FjHW1plPGkHJgw80eeaMg" alt="iKiz Featured Rhyme: The 5 Magical Surprise Eggs 🥚🌈 | Fun Colors &amp; Surprise Toys for Kids | Bobo &amp; Zia" width="640" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            
+                            <!-- Play Button Overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-red-600 transition-all duration-300">
+                                    <i class="fa-solid fa-play text-xl ml-1"></i>
+                                </div>
+                            </div>
+
+                            <!-- Floating Badge -->
+                            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-ikiz-orange text-white text-xs font-bold uppercase tracking-wider shadow">
+                                Latest Episode 🎵
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 id="heroTitle" class="text-lg font-bold font-playful line-clamp-1">The 5 Magical Surprise Eggs 🥚🌈 | Fun Colors &amp; Surprise Toys for Kids | Bobo &amp; Zia</h3>
+                                <p id="heroMeta" class="text-xs text-gray-200 mt-1 flex items-center">
+                                    <span>iKiz Studio Official</span>
+                                    <span class="mx-2">•</span>
+                                    <span id="heroViews">134 views</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND / ABOUT SECTION -->
+    <section id="about" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="sr-only">About iKiz Studio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="p-8 rounded-3xl glass-panel feature-card-blue transition-all group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-ikiz-blue/10 text-ikiz-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-playful mb-3 text-ikiz-blue">Fun & Educational</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        Interactive learning songs, alphabets, numbers, and bedtime stories designed to spark young imaginations.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl glass-panel feature-card-orange transition-all group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-ikiz-orange/10 text-ikiz-orange flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-playful mb-3 text-ikiz-orange">3D Animation & Music</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        Vibrant 3D characters, catchy tunes, and cheerful sound design crafted for toddlers and early learners.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl glass-panel feature-card-green transition-all group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-ikiz-green/10 text-ikiz-green flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-playful mb-3 text-ikiz-green">Safe Kids Content</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        100% family-friendly, positive, and wholesome media aligned with YouTube Kids guidelines.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN YOUTUBE VIDEOS SHOWCASE -->
+    <section id="videos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="text-ikiz-orange text-sm font-bold tracking-widest uppercase mb-2 font-playful">Official Episodes</div>
+                    <h2 class="text-3xl sm:text-4xl font-black font-playful tracking-tight">Latest Videos &amp; Song Streams</h2>
+                    <a href="/videos" class="inline-flex items-center text-xs sm:text-sm font-bold text-ikiz-blue hover:underline mt-2">
+                        <span>Browse All Episodes, Lyrics &amp; Parent Notes</span>
+                        <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2" id="categoryFilters">
+                    <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-ikiz-blue text-white shadow-md transition-all">
+                        All Videos
+                    </button>
+                    <button data-filter="rhymes" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
+                        Rhymes & Songs
+                    </button>
+                    <button data-filter="learning" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
+                        Fun Learning
+                    </button>
+                    <button data-filter="popular" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
+                        Most Popular
+                    </button>
+                </div>
+            </div>
+
+            <!-- YouTube Videos Grid (Populated dynamically via yt-dlp API with Lazy Loading) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="videoGrid">
+                <!-- Dynamically rendered -->
+            </div>
+
+            <!-- Scalable Load More Pagination (Ensures fast load as video payload grows) -->
+            <div id="loadMoreVideosContainer" class="mt-12 text-center hidden">
+                <button id="loadMoreVideosBtn" onclick="loadMoreVideos()" aria-label="Load More Episodes" class="px-8 py-3.5 rounded-2xl glass-panel text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-ikiz-blue/40 hover:bg-ikiz-blue hover:text-white transition-all shadow-md font-playful inline-flex items-center justify-center space-x-2 group">
+                    <span>Load More Episodes</span>
+                    <i class="fa-solid fa-arrow-down transform group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- YOUTUBE REELS & SHORTS CAROUSEL SECTION (Vertical 9:16 + Swipeable + View All) -->
+    <section id="shorts" class="py-20 bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-red-600 to-ikiz-orange text-white flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h2 class="text-2xl sm:text-3xl font-black font-playful tracking-tight">iKiz Reels & Shorts</h2>
+                            <span class="px-2 py-0.5 rounded-md bg-ikiz-orange/10 text-ikiz-orange text-xs font-bold font-mono">9:16</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Vertical rhymes, funny moments & bite-sized fun • Swipe to browse</p>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls, View All & Vertical Feed Button -->
+                <div class="flex items-center space-x-2.5 sm:space-x-3 self-end sm:self-auto flex-wrap gap-y-2">
+                    <button onclick="openReelsFeed(0)" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-ikiz-orange to-ikiz-yellow text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center space-x-2 font-playful" aria-label="Open Infinite Reels Feed">
+                        <i class="fa-solid fa-play text-xs"></i>
+                        <span>Shorts Feed ⚡</span>
+                    </button>
+                    <button id="shortsViewAllBtn" onclick="toggleShortsViewAll()" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-ikiz-blue hover:border-ikiz-blue border border-slate-200 dark:border-slate-700 transition-all flex items-center space-x-2 shadow-sm font-playful" aria-label="Toggle all reels view">
+                        <i class="fa-solid fa-border-all text-xs" id="shortsViewAllIcon"></i>
+                        <span id="shortsViewAllText">View All Reels</span>
+                    </button>
+                    <div id="shortsNavButtons" class="flex items-center space-x-2">
+                        <button id="shortsPrev" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-ikiz-blue hover:text-white transition-all shadow-sm" aria-label="Previous Shorts">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button id="shortsNext" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-ikiz-blue hover:text-white transition-all shadow-sm" aria-label="Next Shorts">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shorts Container (Supports Touch Swipe & Mouse Drag Swiping) -->
+            <div id="shortsContainer" class="flex space-x-6 overflow-x-auto scroll-smooth pb-6 pt-2 snap-x scrollbar-none select-none cursor-grab" style="scrollbar-width: none; -webkit-overflow-scrolling: touch;">
+                <!-- Dynamically rendered -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MEDIA SHOWCASE & GALLERY -->
+    <section id="media" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-ikiz-blue text-sm font-bold tracking-widest uppercase font-playful">Studio World</span>
+                <h2 class="text-3xl sm:text-4xl font-black font-playful tracking-tight mt-2">Bobo & Zia Gallery</h2>
+                <p class="text-slate-600 dark:text-slate-300 mt-4 text-sm sm:text-base">Sneak peek artwork, character concepts, and production stills from iKiz Studio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Gallery Item 1: Birthday Celebration -->
+                <div role="button" tabindex="0" aria-label="View gallery image: Birthday Party Fun with Bobo and Zia" onclick="openImageModal('/static/images/gallery/bobo-zia-birthday.webp', 'Birthday Party Fun with Bobo & Zia', 'A joyful celebration filled with colorful balloons, party hats, birthday cake, and confetti!')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('/static/images/gallery/bobo-zia-birthday.webp', 'Birthday Party Fun with Bobo & Zia', 'A joyful celebration filled with colorful balloons, party hats, birthday cake, and confetti!');}" class="relative group rounded-3xl overflow-hidden aspect-square glass-panel shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border border-ikiz-blue/30">
+                    <picture>
+                        <source srcset="/static/images/gallery/bobo-zia-birthday.webp" type="image/webp">
+                        <img src="/static/images/gallery/bobo-zia-birthday.jpg" alt="Bobo and Zia Birthday Celebration" width="720" height="720" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-ikiz-orange text-white text-[11px] font-bold w-fit mb-1 font-playful">Celebration</span>
+                        <h4 class="text-white text-base font-bold font-playful">Birthday Party Fun</h4>
+                        <p class="text-slate-200 text-xs mt-1">Bobo & Zia dancing with balloons and cake</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2: Building Blocks Playtime -->
+                <div role="button" tabindex="0" aria-label="View gallery image: Building Blocks and Creative Play" onclick="openImageModal('/static/images/gallery/bobo-zia-blocks.webp', 'Building Blocks & Creative Play', 'Constructing tall colorful castles and creative brick worlds together in the playroom!')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('/static/images/gallery/bobo-zia-blocks.webp', 'Building Blocks & Creative Play', 'Constructing tall colorful castles and creative brick worlds together in the playroom!');}" class="relative group rounded-3xl overflow-hidden aspect-square glass-panel shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border border-ikiz-orange/30">
+                    <picture>
+                        <source srcset="/static/images/gallery/bobo-zia-blocks.webp" type="image/webp">
+                        <img src="/static/images/gallery/bobo-zia-blocks.jpg" alt="Bobo and Zia Playing Building Blocks" width="720" height="720" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-ikiz-blue text-white text-[11px] font-bold w-fit mb-1 font-playful">Learning</span>
+                        <h4 class="text-white text-base font-bold font-playful">Creative Blocks Play</h4>
+                        <p class="text-slate-200 text-xs mt-1">Stacking colorful bricks and building castles</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3: Zoo Safari Adventure -->
+                <div role="button" tabindex="0" aria-label="View gallery image: Zoo Safari Adventure" onclick="openImageModal('/static/images/gallery/bobo-zia-zoo.webp', 'Zoo Safari Adventure', 'Bobo taking a selfie with Zia meeting the tall giraffes and friendly elephants!')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('/static/images/gallery/bobo-zia-zoo.webp', 'Zoo Safari Adventure', 'Bobo taking a selfie with Zia meeting the tall giraffes and friendly elephants!');}" class="relative group rounded-3xl overflow-hidden aspect-square glass-panel shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border border-ikiz-green/30">
+                    <picture>
+                        <source srcset="/static/images/gallery/bobo-zia-zoo.webp" type="image/webp">
+                        <img src="/static/images/gallery/bobo-zia-zoo.jpg" alt="Bobo and Zia Zoo Safari" width="720" height="720" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-ikiz-green text-white text-[11px] font-bold w-fit mb-1 font-playful">Adventure</span>
+                        <h4 class="text-white text-base font-bold font-playful">Zoo Safari Adventure</h4>
+                        <p class="text-slate-200 text-xs mt-1">Meeting friendly giraffes and majestic elephants</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4: Water Park Splash Day -->
+                <div role="button" tabindex="0" aria-label="View gallery image: Water Park Splash Fun" onclick="openImageModal('/static/images/gallery/bobo-zia-waterpark.webp', 'Water Park Splash Fun', 'Splashing in crystal waters and sliding down giant colorful water slides on a bright sunny day!')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('/static/images/gallery/bobo-zia-waterpark.webp', 'Water Park Splash Fun', 'Splashing in crystal waters and sliding down giant colorful water slides on a bright sunny day!');}" class="relative group rounded-3xl overflow-hidden aspect-square glass-panel shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border border-ikiz-yellow/30">
+                    <picture>
+                        <source srcset="/static/images/gallery/bobo-zia-waterpark.webp" type="image/webp">
+                        <img src="/static/images/gallery/bobo-zia-waterpark.jpg" alt="Bobo and Zia Water Park" width="720" height="720" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-ikiz-yellow text-slate-900 text-[11px] font-bold w-fit mb-1 font-playful">Splash Day</span>
+                        <h4 class="text-white text-base font-bold font-playful">Water Park Splash</h4>
+                        <p class="text-slate-200 text-xs mt-1">Cooling off with slides, water buckets, and laughter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & CONNECT SECTION -->
+    <section id="contact" class="py-20 bg-white dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 relative">
+        <a id="connect"></a>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl relative overflow-hidden border border-ikiz-blue/30 shadow-xl">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-ikiz-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Info Column -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-ikiz-blue text-sm font-bold tracking-widest uppercase font-playful">Get in Touch</span>
+                        <h2 class="text-3xl sm:text-4xl font-black font-playful tracking-tight text-slate-900 dark:text-white">
+                            Contact iKiz Studio
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Have feedback on our rhymes, business collaboration ideas, or animation suggestions? Send us a message directly and our creative team will get back to you!
+                        </p>
+
+                        <!-- Contact Badges -->
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center space-x-3 text-sm text-slate-700 dark:text-slate-200">
+                                <div class="w-10 h-10 rounded-2xl bg-ikiz-blue/10 text-ikiz-blue flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-envelope text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Official Email</span>
+                                    <a href="mailto:teamikizstudio@gmail.com" class="font-bold hover:text-ikiz-blue transition-colors">teamikizstudio@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 text-sm text-slate-700 dark:text-slate-200">
+                                <div class="w-10 h-10 rounded-2xl bg-ikiz-green/10 text-ikiz-green flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-shield-heart text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Safe & Family Friendly</span>
+                                    <span class="font-bold">100% child-safe, positive, educational media</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Handles Grid -->
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-red-600/10 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white transition-all text-xs sm:text-sm font-bold">
+                                <i class="fa-brands fa-youtube text-lg"></i>
+                                <span>YouTube</span>
+                            </a>
+                            <a href="https://www.instagram.com/ikiz_studio/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-pink-600/10 text-pink-600 dark:text-pink-400 hover:bg-pink-600 hover:text-white transition-all text-xs sm:text-sm font-bold">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61594351222472" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-all text-xs sm:text-sm font-bold">
+                                <i class="fa-brands fa-facebook text-lg"></i>
+                                <span>Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Contact Form -->
+                    <div class="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+                        <div class="flex items-center space-x-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-ikiz-blue to-ikiz-orange text-white flex items-center justify-center shadow-md">
+                                <i class="fa-solid fa-paper-plane text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold font-playful text-slate-900 dark:text-white leading-tight">Send Us a Message</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Delivered directly to teamikizstudio@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <!-- Secure Contact Form (Saved to SQLite & Dispatched via Resend) -->
+                        <form id="mainContactForm" onsubmit="handleContactSubmit(event, 'main')" class="space-y-4">
+                            <div>
+                                <label for="mainName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Your Name <span class="text-ikiz-orange">*</span>
+                                </label>
+                                <input type="text" id="mainName" name="name" placeholder="Enter your full name" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="mainEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Your Email <span class="text-ikiz-orange">*</span>
+                                </label>
+                                <input type="email" id="mainEmail" name="email" placeholder="name@example.com" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="mainMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Your Message <span class="text-ikiz-orange">*</span>
+                                </label>
+                                <textarea id="mainMessage" name="message" rows="4" placeholder="How can we help you or your little ones?" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" id="mainSubmitBtn" aria-label="Send contact message" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-ikiz-blue via-indigo-600 to-ikiz-orange text-white font-bold text-sm tracking-wide transition-all hover:opacity-95 shadow-lg shadow-ikiz-blue/20 font-playful flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane mr-1"></i>
+                                <span>Send Message</span>
+                            </button>
+
+                            <!-- Inline Status Message -->
+                            <div id="mainFormAlert" class="hidden"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); event.preventDefault();" class="flex items-center space-x-3 group" aria-label="iKiz Studio Home">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-black tracking-wide font-playful">
+                            <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                        </span>
+                        <span class="text-xs font-bold text-ikiz-blue uppercase">studio</span>
+                    </div>
+                    <span class="text-xs">© 2026 iKiz Studio - All Rights Reserved.</span>
+                </a>
+
+                <div class="flex flex-wrap gap-4 sm:gap-6 text-xs font-medium">
+                    <a href="#privacy" onclick="openModalById('privacyModal', event)" class="hover:text-ikiz-blue transition-colors">Privacy Policy</a>
+                    <a href="#terms" onclick="openModalById('termsModal', event)" class="hover:text-ikiz-blue transition-colors">Terms of Service</a>
+                    <a href="#kids-safety" onclick="openModalById('kidsSafetyModal', event)" class="hover:text-ikiz-blue transition-colors">Kids Safety</a>
+                    <a href="#contact" onclick="openContactModal(event)" class="hover:text-ikiz-blue transition-colors">Contact</a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- VIDEO MODAL POPUP (Plays YouTube video right inside website with 9:16 vertical Reel support) -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4">
+        <div id="modalBox" class="relative w-full max-w-4xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 transition-all duration-300">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80">
+                <div class="flex items-center space-x-2 truncate pr-4">
+                    <span id="modalBadge" class="hidden px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-playful flex-shrink-0">9:16 Reel</span>
+                    <span id="modalTitle" class="text-sm font-bold font-playful text-slate-200 truncate">iKiz Studio Video Player</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <!-- In-Player Reel Navigation (Previous / Next Reel) -->
+                    <button id="modalPrevReelBtn" onclick="navigateReel(-1)" class="hidden w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 items-center justify-center transition-colors" title="Previous Reel (Left Arrow)" aria-label="Previous Reel">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button id="modalNextReelBtn" onclick="navigateReel(1)" class="hidden w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 items-center justify-center transition-colors" title="Next Reel (Right Arrow)" aria-label="Next Reel">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Video Player">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Modal iFrame Container (Adapts dynamically between 16:9 Video and 9:16 Vertical Reel) -->
+            <div id="modalPlayerWrapper" class="relative aspect-video w-full bg-black flex items-center justify-center">
+                <iframe id="modalIframe" class="w-full h-full" src="" title="iKiz Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <!-- Modal Footer Conversion Bar (Subscribe + Lyrics Page) -->
+            <div id="modalFooterBar" class="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 bg-slate-950/90 border-t border-slate-800">
+                <a id="modalPageLink" href="/videos" class="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-bold text-ikiz-blue hover:underline">
+                    <i class="fa-solid fa-music"></i>
+                    <span>View Full Lyrics &amp; Parent Note →</span>
+                </a>
+                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-all shadow">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>Subscribe on YouTube</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFINITE VERTICAL SNAP REELS / SHORTS FEED MODAL (TikTok / IG Reels / YouTube Shorts Experience) -->
+    <div id="reelsFeedModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center select-none overflow-hidden" role="dialog" aria-modal="true" aria-label="iKiz Shorts & Reels Feed">
+        
+        <!-- Top Bar with Close, Reel Counter & Channel Info -->
+        <div class="absolute top-0 left-0 right-0 z-40 p-4 sm:p-5 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none">
+            <div class="flex items-center space-x-3 pointer-events-auto">
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-arrow-left text-base group-hover:-translate-x-0.5 transition-transform"></i>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-mono tracking-wider shadow">9:16 REEL</span>
+                    <span id="reelsFeedCounter" class="text-xs sm:text-sm font-bold text-white font-playful drop-shadow">Reel 1 of 24</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 pointer-events-auto">
+                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all shadow-md">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>@IkizStudio</span>
+                </a>
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white hidden sm:flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-xmark text-lg group-hover:scale-110 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Floating Side Controls (Prev / Next Slide Navigation) -->
+        <div class="hidden md:flex flex-col items-center space-y-4 absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-40">
+            <button onclick="navigateReelSlide(-1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Previous Reel (Up Arrow)" aria-label="Previous Reel Slide">
+                <i class="fa-solid fa-chevron-up text-lg group-hover:-translate-y-0.5 transition-transform"></i>
+            </button>
+            <div class="px-2.5 py-1 rounded-xl bg-black/60 border border-white/10 text-[10px] text-slate-300 font-mono text-center backdrop-blur-md shadow">
+                <span>SWIPE / ↑↓</span>
+            </div>
+            <button onclick="navigateReelSlide(1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Next Reel (Down Arrow)" aria-label="Next Reel Slide">
+                <i class="fa-solid fa-chevron-down text-lg group-hover:translate-y-0.5 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- Fullscreen Vertical Snap Scroller (Mobile-optimized 440px max-width container) -->
+        <div id="reelsFeedScroller" class="reels-feed-scroller no-scrollbar w-full h-[100dvh] max-w-[440px] overflow-y-scroll overflow-x-hidden flex flex-col relative mx-auto bg-black shadow-2xl">
+            <!-- Dynamically injected with .reel-snap-item slides -->
+        </div>
+
+    </div>
+
+    <!-- CONTACT MODAL POPUP -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 my-8">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-ikiz-blue to-ikiz-orange text-white flex items-center justify-center shadow">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold font-playful text-slate-900 dark:text-white leading-tight">Contact iKiz Studio</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">We'd love to hear from you!</p>
+                    </div>
+                </div>
+                <button onclick="closeModalById('contactModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Contact Form">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
+                    Have questions about Bobo & Zia, animation collaborations, or feedback? Send us a message below and we'll reply to your email directly.
+                </p>
+
+                <!-- Secure Contact Form (Saved to SQLite & Dispatched via Resend) -->
+                <form id="modalContactForm" onsubmit="handleContactSubmit(event, 'modal')" class="space-y-4">
+                    <div>
+                        <label for="modalName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                            Your Name <span class="text-ikiz-orange">*</span>
+                        </label>
+                        <input type="text" id="modalName" name="name" placeholder="Enter your full name" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="modalEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                            Your Email <span class="text-ikiz-orange">*</span>
+                        </label>
+                        <input type="email" id="modalEmail" name="email" placeholder="name@example.com" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="modalMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                            Your Message <span class="text-ikiz-orange">*</span>
+                        </label>
+                        <textarea id="modalMessage" name="message" rows="4" placeholder="How can we help you or your little ones?" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-ikiz-blue text-slate-900 dark:text-slate-100 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="modalSubmitBtn" aria-label="Send contact message" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-ikiz-blue via-indigo-600 to-ikiz-orange text-white font-bold text-sm tracking-wide transition-all hover:opacity-95 shadow-lg shadow-ikiz-blue/20 font-playful flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane mr-1"></i>
+                        <span>Send Message</span>
+                    </button>
+
+                    <!-- Inline Status Message -->
+                    <div id="modalFormAlert" class="hidden"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-3xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <span id="imageModalTitle" class="text-sm font-bold font-playful text-slate-200 truncate pr-4">Bobo & Zia Gallery</span>
+                <button onclick="closeModalById('imageModal')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Image Lightbox">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-slate-950 flex flex-col items-center">
+                <img id="imageModalImg" src="" alt="Gallery Preview" class="max-h-[65vh] w-auto rounded-2xl object-contain shadow-lg" loading="lazy" decoding="async">
+                <p id="imageModalDesc" class="text-xs text-slate-400 text-center mt-3 max-w-xl"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY POLICY MODAL -->
+    <div id="privacyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-ikiz-blue/20 text-ikiz-blue flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-sm"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-playful text-slate-900 dark:text-white">Privacy Policy</h3>
+                </div>
+                <button onclick="closeModalById('privacyModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Privacy Policy">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[70vh] overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p class="text-slate-400 text-[11px]">Last Updated: 2026</p>
+                
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">1. Introduction & Our Family-First Commitment</h4>
+                <p>Welcome to <strong>iKiz Studio</strong>. Protecting the privacy of our visitors, particularly children and their families, is one of our highest priorities. This Privacy Policy outlines how we treat information received through our official website.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">2. Children's Online Privacy Protection (COPPA & Kids Safety)</h4>
+                <p>We are fully committed to complying with the Children's Online Privacy Protection Act (COPPA) and international child privacy standards. We do not knowingly collect, request, or store any personal information directly from children under the age of 13. All interactive features and communications must be initiated by a parent or legal guardian.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">3. Information We Collect</h4>
+                <p>We only collect personal information when voluntarily submitted by a parent, educator, or adult guardian via our Contact Form or direct email to <code class="text-ikiz-blue">teamikizstudio@gmail.com</code>. This information typically includes:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Your name</li>
+                    <li>Your email address</li>
+                    <li>The content of your message or inquiry</li>
+                </ul>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">4. How We Use Your Information</h4>
+                <p>Any information submitted is used solely to respond to your specific questions, creative suggestions, or business inquiries. We <strong>never</strong> sell, rent, trade, or distribute your email or contact information to any third parties or advertisers.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">5. Third-Party Services & Embedded Video Players</h4>
+                <p>Our website embeds video content hosted on YouTube and YouTube Kids. When you play videos on our website, YouTube's privacy policy and terms apply. Contact form messages are stored in our secure database and transmitted over encrypted HTTPS connections directly to our studio team.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">6. Parental Rights & Data Deletion</h4>
+                <p>Parents and legal guardians have the right at any time to review, modify, or request the immediate deletion of any personal contact information they have previously submitted to us. To exercise these rights, please email us at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button onclick="closeModalById('privacyModal')" aria-label="Close Privacy Policy Modal" class="px-5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue font-bold text-xs transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS OF SERVICE MODAL -->
+    <div id="termsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-ikiz-orange/20 text-ikiz-orange flex items-center justify-center">
+                        <i class="fa-solid fa-file-contract text-sm"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-playful text-slate-900 dark:text-white">Terms of Service</h3>
+                </div>
+                <button onclick="closeModalById('termsModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Terms of Service">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[70vh] overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p class="text-slate-400 text-[11px]">Last Updated: 2026</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">1. Agreement to Terms</h4>
+                <p>By accessing or using the <strong>iKiz Studio</strong> website and viewing our media content, you agree to comply with and be bound by these Terms of Service. If you do not agree, please do not use this website.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">2. Intellectual Property Rights</h4>
+                <p>All content on this website, including but not limited to the animated characters (<strong>Bobo & Zia</strong>), custom artwork, 3D models, nursery rhymes, original musical scores, logos, storylines, text, and videos, are the exclusive intellectual property of iKiz Studio and protected by applicable copyright and trademark laws.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">3. Permitted Personal & Family Use</h4>
+                <p>You are granted a limited, non-exclusive, non-transferable license to access, view, and enjoy the content on this website for personal, non-commercial, family, and educational entertainment purposes. You may not republish, sell, license, modify, or commercially exploit any character designs or media without prior written consent from iKiz Studio.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">4. Parental Supervision</h4>
+                <p>While all media published by iKiz Studio is designed to be child-friendly and suitable for all ages, we encourage parents and guardians to supervise and co-view online digital media with their children.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">5. Limitation of Liability</h4>
+                <p>The materials on iKiz Studio's website are provided on an 'as is' basis. iKiz Studio makes no warranties, expressed or implied, regarding uninterrupted availability or error-free operation.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">6. Contact Information</h4>
+                <p>If you have any questions or licensing inquiries regarding these Terms of Service, please contact us at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button onclick="closeModalById('termsModal')" aria-label="Close Terms of Service Modal" class="px-5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue font-bold text-xs transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KIDS SAFETY MODAL -->
+    <div id="kidsSafetyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-ikiz-green/20 text-ikiz-green flex items-center justify-center">
+                        <i class="fa-solid fa-heart-circle-check text-sm"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-playful text-slate-900 dark:text-white">Kids Safety Standards</h3>
+                </div>
+                <button onclick="closeModalById('kidsSafetyModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Kids Safety Standards">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[70vh] overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-ikiz-green/10 border border-ikiz-green/30 text-ikiz-green flex items-start space-x-3">
+                    <i class="fa-solid fa-shield-cat text-xl mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold text-sm font-playful">Our 100% Kid-Safe Promise</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">At iKiz Studio, creating joyful, wholesome, and completely safe content for toddlers and young children is our core mission.</p>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">1. Safe & Wholesome Content Principles</h4>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Zero Violence or Inappropriate Themes:</strong> Absolutely no scary themes, aggression, bad language, or mature situations.</li>
+                    <li><strong>Positive Role Models:</strong> Characters <strong>Bobo & Zia</strong> model kindness, teamwork, curiosity, sharing, and emotional resilience.</li>
+                    <li><strong>Educational Foundations:</strong> Rhymes and stories teach counting, alphabets, colors, animal sounds, hygiene, and friendship.</li>
+                </ul>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">2. Child-Safe Digital Environment</h4>
+                <p>We do not feature public comment sections, unmoderated chat rooms, or direct messaging between minors on our platform. Contact forms are strictly designed for parents and educators.</p>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">3. Healthy Screen Time Tips for Parents</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Co-Viewing:</strong> Sing and dance along with your children during our nursery rhymes.</li>
+                    <li><strong>Take Screen Breaks:</strong> Balance video time with hands-on play, building blocks, outdoor exploration, and storybook reading.</li>
+                    <li><strong>Use YouTube Kids:</strong> For extra parental control, view our channel directly within the YouTube Kids app with timer controls enabled.</li>
+                </ul>
+
+                <h4 class="font-bold text-slate-900 dark:text-white font-playful text-sm">4. Direct Parental Safety Contact</h4>
+                <p>Parents and educators with suggestions, inquiries, or feedback regarding children's safety are always encouraged to email our team directly at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button onclick="closeModalById('kidsSafetyModal')" aria-label="Close Kids Safety Modal" class="px-5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue font-bold text-xs transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING TOAST NOTIFICATION POPUP -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastInner" class="flex items-center space-x-3 px-5 py-3.5 rounded-2xl glass-panel shadow-2xl border border-emerald-500/30 text-slate-800 dark:text-white text-sm font-bold">
+            <i class="fa-solid fa-circle-check text-emerald-500 text-lg" id="toastIcon"></i>
+            <span id="toastMessage">Message sent!</span>
+        </div>
+    </div>
+
+    <!-- Embedded Server-Side Channel State (Instant initial render with 0 flicker) -->
+    <script id="serverState" type="application/json">{"channel": {"id": "UCE0Vcx2GvRCMy3pWxZnwIrQ", "title": "Ikiz Studio", "url": "https://www.youtube.com/@IkizStudio", "handle": "@IkizStudio", "description": "Welcome to IKIZ Studio \u2013 Where Creativity Meets Animation!**\n\nIKIZ Studio creates high-quality animated videos, kids' stories, nursery rhymes, educational videos, moral stories, cartoons, and family-friendly entertainment. Our mission is to inspire, educate, and entertain through engaging storytelling, colorful animation, and memorable characters.\n\nDiscover fun learning videos, preschool content, fairy tales, children's songs, 2D & 3D animation, and creative digital entertainment for kids and families.\n\nWhether you're a parent, teacher, or animation lover, IKIZ Studio brings imagination to life with fresh, entertaining content.\n\nSubscribe to IKIZ Studio for new animated stories, nursery rhymes, educational cartoons, kids' learning videos, and family entertainment. Don't forget to like, share, and turn on notifications so you never miss an update!", "avatar": "https://yt3.googleusercontent.com/gF0p7hHKbQW9Ib7eDaqrIyDaqNHd4uxaNG6RCjX6enzX1MYNYyljud7XURcjH5q6-GtCJW6W=s0", "banner": "https://yt3.googleusercontent.com/6OhiYfSMw5Tl2VY9qxS5y4ZU67UcEmcHL1qSThc6xK3cH8Li8vPdjj2Cccq9njFLP8g04V9OsA=s0", "followers": 696, "followers_formatted": "696 Subscribers"}, "videos": [{"id": "kOgmvjR6f6M", "type": "video", "title": "The 5 Magical Surprise Eggs \ud83e\udd5a\ud83c\udf08 | Fun Colors & Surprise Toys for Kids | Bobo & Zia", "category": "learning", "url": "https://www.youtube.com/watch?v=kOgmvjR6f6M", "embed_url": "https://www.youtube.com/embed/kOgmvjR6f6M?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/kOgmvjR6f6M/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAjAg4D1FjHW1plPGkHJgw80eeaMg", "duration_seconds": 247, "duration": "04:07", "views_raw": 134, "views": "134 views", "date": "Dec 12, 2026", "upload_date": "2026-12-12T10:00:08+05:30", "slug": "5-magical-surprise-eggs-colors-for-kids", "page_path": "/videos/5-magical-surprise-eggs-colors-for-kids", "page_url": "https://ikiz.in/videos/5-magical-surprise-eggs-colors-for-kids", "short_title": "The 5 Magical Surprise Eggs \ud83e\udd5a\ud83c\udf08", "seo_title": "The 5 Magical Surprise Eggs & Colors | iKiz Studio", "meta_description": "Open 5 Magical Surprise Eggs with Bobo & Zia! Learn colors, Wheels on the Bus, Twinkle Twinkle, Finger Family, Cow Moo, and ABCD.", "parent_note": "Join Bobo & Zia as they crack open 5 magical surprise eggs\u2014Purple, Green, Yellow, Orange, and Red\u2014unlocking Wheels on the Bus, Twinkle Twinkle Little Star, Finger Family, a Moo Cow, and ABC phonics!", "age_group": "Ages 1\u20135", "skills": ["Color Recognition", "Counting 1\u20135", "Nursery Rhymes"], "bilingual_phrases": [], "lyrics": "1, 2, 3, 4 and 5!\nBig purple egg \u2014 what's inside? Crack, crack!\nLook, the bus! Vroom, vroom, vroom!\nShiny bright bus goes zoom, zoom, zoom!\nBobo and Zia go wave, wave, wave all through the town.\nBobo at the wheel steers left and right all through the town.\n\nGreen egg \u2014 what's inside? Crack, crack, crack!\nLook, a star!\nTwinkle, twinkle, little star,\nHow I wonder what you are.\nUp above the world so high,\nLike a diamond in the sky.\n\nYellow egg \u2014 what's inside? Crack, crack, crack!\n1, 2, 3, 4, 5 \u2014 Daddy finger, where are you?\nHere I am, here I am!\n\nLittle orange egg \u2014 what's inside? Crack, crack!\nLook, a cow! Moo, moo, moo!\n\nLittle red egg \u2014 what's inside? Crack, crack!\nA is for Apple, B is for Ball,\nC is for Cat, D is for Dog!", "iso_duration": "PT4M7S"}, {"id": "wJgiwXrdrvU", "type": "video", "title": "Learn Good Habits with Fun! \ud83c\udf1f | Good Habits for Kids | Bobo & Zia | IKIZ Studio", "category": "learning", "url": "https://www.youtube.com/watch?v=wJgiwXrdrvU", "embed_url": "https://www.youtube.com/embed/wJgiwXrdrvU?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/wJgiwXrdrvU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBpLqyBoRTp_r8Xx6a6wcmwKP2tqg", "duration_seconds": 181, "duration": "03:01", "views_raw": 51, "views": "51 views", "date": "Dec 07, 2026", "upload_date": "2026-12-07T19:00:18+05:30", "slug": "acchi-aadatein-learn-good-habits-with-fun", "page_path": "/videos/acchi-aadatein-learn-good-habits-with-fun", "page_url": "https://ikiz.in/videos/acchi-aadatein-learn-good-habits-with-fun", "short_title": "Learn Good Habits with Fun! \ud83c\udf1f", "seo_title": "Acchi Aadatein (Good Habits) Hindi Lyrics | iKiz Studio", "meta_description": "Sing along to Learn Good Habits with Bobo & Zia! Read full Hindi lyrics (\u0909\u0920\u094b \u0938\u0941\u092c\u0939 \u0939\u094b \u0917\u0908, \u092c\u094d\u0930\u0936 \u0915\u0930\u094b, \u0928\u0939\u093e\u0928\u093e, \u0939\u0947\u0932\u094d\u0926\u0940 \u0916\u093e\u0928\u093e) and parent tips.", "parent_note": "Bobo & Zia make everyday good habits (\u0905\u091a\u094d\u091b\u0940 \u0906\u0926\u0924\u0947\u0902) joyful to follow! Co-view this Hindi rhyme to encourage waking up fresh, brushing teeth, bathing cleanly, eating fruits and veggies, and sleeping on time.", "age_group": "Ages 2\u20136", "skills": ["Daily Routine", "Hygiene & Brushing", "Healthy Eating"], "bilingual_phrases": ["\u0909\u0920\u094b, \u0909\u0920\u094b \u0938\u0941\u092c\u0939 \u0939\u094b \u0917\u0908 \u2014 Wake up, morning is here!", "\u092c\u094d\u0930\u0936 \u0915\u0930\u094b \u0924\u0941\u092e \u0926\u093e\u0902\u0924 \u091a\u092e\u0915\u093e\u0913 \u2014 Brush your teeth sparkling clean", "\u091b\u092a\u093e-\u091b\u092a \u0928\u0939\u093e\u0928\u093e \u0914\u0930 \u0939\u0947\u0932\u094d\u0926\u0940 \u0916\u093e\u0928\u093e \u0916\u093e\u0928\u093e \u2014 Bathing & eating healthy food", "\u0938\u092e\u092f \u092a\u0947 \u0938\u094b \u091c\u093e\u0913, \u0938\u092a\u0928\u0947 \u0926\u0947\u0916\u094b \u2014 Sleep on time & dream sweet"], "lyrics": "\u0909\u0920\u094b, \u0909\u0920\u094b \u0938\u0941\u092c\u0939 \u0939\u094b \u0917\u0908,\n\u0926\u0947\u0916\u094b \u092a\u094d\u092f\u093e\u0930\u0940 \u0927\u0942\u092a \u0916\u093f\u0932 \u0917\u0908,\n\u0938\u0942\u0930\u091c \u091a\u093e\u091a\u093e \u092e\u0941\u0938\u094d\u0915\u0941\u0930\u093e\u090f,\n\u091a\u093f\u0921\u093c\u093f\u092f\u093e \u091a\u0939\u091a\u0939\u093e\u090f\u0964\n\n\u0939\u093e\u0925 \u0909\u0920\u093e\u0913, \u092a\u093e\u0901\u0935 \u0939\u093f\u0932\u093e\u0913,\n\u091c\u0932\u094d\u0926\u0940 \u0909\u0920\u094b, \u0938\u094d\u0915\u0942\u0932 \u0915\u094b \u091c\u093e\u0913,\n\u0939\u0901\u0938\u094b, \u0916\u0947\u0932\u094b, \u0916\u0941\u0936\u093f\u092f\u094b\u0902 \u092d\u0930\u093e \u0926\u093f\u0928 \u092e\u0928\u093e\u0913\u0964\n\n\u092c\u094d\u0930\u0936 \u0915\u0930\u094b \u0924\u0941\u092e \u0926\u093e\u0902\u0924 \u091a\u092e\u0915\u093e\u0913,\n\u090a\u092a\u0930 \u0928\u0940\u091a\u0947, \u0926\u093e\u090f\u0902 \u092c\u093e\u090f\u0902,\n\u092e\u0941\u0938\u094d\u0915\u093e\u0928 \u0939\u094b \u092a\u094d\u092f\u093e\u0930\u0940 \u0938\u092c\u0915\u094b \u092d\u093e\u090f\u0964\n\n\u091b\u092a\u093e-\u091b\u092a, \u091b\u092a\u093e-\u091b\u092a \u0928\u0939\u093e\u0928\u093e \u092d\u093e\u0908,\n\u0938\u093e\u0930\u0940 \u0917\u0902\u0926\u0917\u0940 \u0926\u0942\u0930 \u092d\u093e\u0917 \u0917\u0908,\n\u0938\u093e\u092c\u0941\u0928 \u092a\u093e\u0928\u0940 \u0938\u093e\u092b\u093c \u0930\u0939\u094b, \u0924\u093e\u091c\u093c\u0917\u0940 \u0938\u0947 \u0924\u0941\u092e \u092e\u0939\u0915\u094b\u0964\n\n\u092f\u092e\u094d\u092e\u0940-\u092f\u092e\u094d\u092e\u0940 \u0916\u093e\u0928\u093e \u0916\u093e\u0913,\n\u0939\u0947\u0932\u094d\u0926\u0940 \u0916\u093e\u0928\u093e \u092e\u091c\u093c\u0947 \u0938\u0947 \u0916\u093e\u0913,\n\u0938\u0947\u092c, \u0915\u0947\u0932\u0947, \u0917\u093e\u091c\u093c\u0930 \u092d\u0940 \u0932\u093e\u0913,\n\u092b\u094d\u0930\u0942\u091f \u0938\u092c\u094d\u091c\u093c\u0940 \u0938\u0947 \u0924\u093e\u0915\u0924 \u092a\u093e\u0913\u0964\n\n\u091a\u0902\u0926\u093e \u092e\u093e\u092e\u093e \u091a\u092e\u0915\u0947 \u090a\u092a\u0930, \u0924\u093e\u0930\u0947 \u091a\u092e\u0915\u0947 \u0926\u0947\u0916\u094b \u0907\u0927\u0930,\n\u092c\u094d\u0930\u0936 \u0915\u0930\u0915\u0947 \u0924\u0941\u092e \u0938\u094b \u091c\u093e\u0913, \u0906\u0901\u0916\u0947\u0902 \u092e\u0940\u091a\u094b \u0938\u092a\u0928\u0947 \u092a\u093e\u0913,\n\u0938\u092e\u092f \u092a\u0947 \u0938\u094b \u091c\u093e\u0913, \u0915\u0932 \u092b\u093f\u0930 \u090f\u0915 \u0928\u092f\u093e \u0926\u093f\u0928 \u0932\u093e\u0913\u0964", "iso_duration": "PT3M1S"}, {"id": "svBPgOdQ2Gc", "type": "video", "title": "Twinkle Twinkle Little Star \u2b50 | 3D Nursery Rhymes for Kids | iKiz Studio", "category": "rhymes", "url": "https://www.youtube.com/watch?v=svBPgOdQ2Gc", "embed_url": "https://www.youtube.com/embed/svBPgOdQ2Gc?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/svBPgOdQ2Gc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBGCKaxMpRRk6SE5V5-_LR7p64zZg", "duration_seconds": 360, "duration": "06:00", "views_raw": 221, "views": "221 views", "date": "Nov 27, 2026", "upload_date": "2026-11-27T18:26:11+05:30", "slug": "twinkle-twinkle-little-star", "page_path": "/videos/twinkle-twinkle-little-star", "page_url": "https://ikiz.in/videos/twinkle-twinkle-little-star", "short_title": "Twinkle Twinkle Little Star \u2b50", "seo_title": "Twinkle Twinkle Little Star 3D Rhyme & Lyrics | iKiz Studio", "meta_description": "Watch the full 5-verse Twinkle Twinkle Little Star 3D nursery rhyme with Bobo & Zia! Read complete lyrics & help toddlers relax at bedtime.", "parent_note": "Sing all five verses along with Bobo & Zia under a sparkling night sky in this soothing 3D Twinkle Twinkle Little Star episode\u2014ideal for toddler sing-alongs and calm bedtime routines.", "age_group": "Ages 0\u20135", "skills": ["Rhythm & Rhyme", "Bedtime Calm", "Early Vocabulary"], "bilingual_phrases": [], "lyrics": "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\n\nWhen the blazing sun is gone,\nWhen he nothing shines upon,\nThen you show your little light,\nTwinkle, twinkle, all the night.\n\nThen the traveler in the dark\nThanks you for your tiny spark,\nHe could not see which way to go,\nIf you did not twinkle so.\n\nIn the dark blue sky you keep,\nAnd often through my curtains peep,\nFor you never shut your eye,\nTill the sun is in the sky.\n\nAs your bright and tiny spark\nLights the traveler in the dark,\nThough I know not what you are,\nTwinkle, twinkle, little star.", "iso_duration": "PT6M"}, {"id": "1FoVUTMp7RM", "type": "video", "title": "12 Mins Wheels on the Bus full version\ud83d\ude8d | Nursery Rhyme for Kids | Bobo & Zia | IKIZ Studio", "category": "rhymes", "url": "https://www.youtube.com/watch?v=1FoVUTMp7RM", "embed_url": "https://www.youtube.com/embed/1FoVUTMp7RM?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/1FoVUTMp7RM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD0qVOTvZNGPbLdMRAnlA5rWsvKJw", "duration_seconds": 663, "duration": "11:03", "views_raw": 227, "views": "227 views", "date": "Nov 22, 2026", "upload_date": "2026-11-22T15:01:15+05:30", "slug": "wheels-on-the-bus-12-mins-full-version", "page_path": "/videos/wheels-on-the-bus-12-mins-full-version", "page_url": "https://ikiz.in/videos/wheels-on-the-bus-12-mins-full-version", "short_title": "12 Mins Wheels on the Bus full version\ud83d\ude8d", "seo_title": "12 Mins Wheels on the Bus Full Song & Lyrics | iKiz Studio", "meta_description": "Sing along to iKiz Studio's 12-min Wheels on the Bus with Bobo & Zia! Full lyrics including farm sounds, fruits, colors, traffic lights & shapes.", "parent_note": "Hop aboard the big bus with Bobo & Zia for 12 minutes of extended musical fun! Includes custom iKiz bus verses, farm animals, raindrops, fruits, traffic lights, rainbow colors, and shapes.", "age_group": "Ages 1\u20135", "skills": ["Action & Movement", "Colors & Shapes", "Animal Sounds"], "bilingual_phrases": [], "lyrics": "Hi there friends, are you ready to go?\nLet's ride the big bus and enjoy the show.\n\nWheels on the bus goes round and round,\nWheels on the bus goes round and round.\nThe bus ride begins through the town,\nBouncing and rolling all around.\nBobo and Zia wave and smile,\nWe will be riding for a mile!\n\nWaving hello to all our friends,\nThis happy journey never ends.\nLeft hand up and right hand too,\nSaying a big hello to you!\n\nLook at the farm and see the cow,\nShe makes a sound I will show you now.\nSheep says baa and ducks go quack,\nAll on the big bus on our track.\n\nRaindrops are falling on the street,\nDancing and splashing to the beat.\nWipers go swish and side to side,\nWe have a very cozy ride.\n\nClap your small hands and tap your feet,\nLet's all dance and enjoy the beat.\nOne, two, and three, come dance with me,\nAs happy as we can be!\n\nWe're learning our colors, we're having such fun,\nA beautiful world for everyone!\nRed, yellow, green and blue too,\nSo many things for me and you.\n\nThe traffic lights shine red, yellow, green,\nThe brightest little lights we've ever seen.\nThe bus stops safely when the light is red,\nAnd waits for green before going ahead.\n\nThe rainbow in the sky shines red, orange, yellow,\nGreen and blue make colors glow,\nPurple and violet shine up high,\nA beautiful rainbow fills the sky.\n\nThe friends on the bus all wave goodbye,\nThe children on the bus smile so wide.\nThe horn on the bus goes beep, beep, beep,\nIt's time to go home and sleep, sleep, sleep.", "iso_duration": "PT11M3S"}, {"id": "ZhKdrsGPSWc", "type": "video", "title": "Wheels On The Bus Go Round and Round \ud83d\ude8c | Fun Kids Songs & Nursery Rhymes", "category": "rhymes", "url": "https://www.youtube.com/watch?v=ZhKdrsGPSWc", "embed_url": "https://www.youtube.com/embed/ZhKdrsGPSWc?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/ZhKdrsGPSWc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD1oBP1qp4c511L-0shssP41PR4Bg", "duration_seconds": 162, "duration": "02:42", "views_raw": 188, "views": "188 views", "date": "Nov 16, 2026", "upload_date": "2026-11-16T20:23:30+05:30", "slug": "wheels-on-the-bus-go-round-and-round", "page_path": "/videos/wheels-on-the-bus-go-round-and-round", "page_url": "https://ikiz.in/videos/wheels-on-the-bus-go-round-and-round", "short_title": "Wheels On The Bus Go Round and Round \ud83d\ude8c", "seo_title": "Wheels On The Bus Go Round and Round Lyrics | iKiz Studio", "meta_description": "Watch Wheels On The Bus Go Round and Round with Bobo & Zia! Read the exact iKiz Studio sing-along lyrics for toddlers and preschoolers.", "parent_note": "An upbeat 3D bus ride featuring iKiz Studio's original lyrics with Bobo & Zia! Kids wave hello, spot farm animals, watch wipers swish in the rain, and clap along to the beat.", "age_group": "Ages 1\u20135", "skills": ["Rhythm & Coordination", "Animal Sounds", "Sing-Along"], "bilingual_phrases": [], "lyrics": "Hi there friends, are you ready to go?\nLet's ride the big bus and enjoy the show.\n\nWheels on the bus goes round and round,\nWheels on the bus goes round and round.\nThe bus ride begins through the town,\nBouncing and rolling all around.\nBobo and Zia wave and smile,\nWe will be riding for a mile!\n\nWheels on the bus goes round and round,\nWaving hello to all our friends,\nThis happy journey never ends.\nLeft hand up and right hand too,\nSaying a big hello to you!\n\nLook at the farm and see the cow,\nShe makes a sound I will show you now.\nSheep says baa and ducks go quack,\nAll on the big bus on our track.\n\nRaindrops are falling on the street,\nDancing and splashing to the beat.\nWipers go swish and side to side,\nWe have a very cozy ride.\n\nClap your small hands and tap your feet,\nLet's all dance and enjoy the beat.\nOne, two, and three, come dance with me,\nAs happy as we can be!\n\nWheels on the bus goes round and round,\nNow our big journey comes to an end!", "iso_duration": "PT2M42S"}, {"id": "5yQ9MTp68jY", "type": "video", "title": "60 Mins Kids Learning Marathon | 1 Hour non stop fun | ABC Phonics, Counting 1-10 & Toddler Rhymes", "category": "rhymes", "url": "https://www.youtube.com/watch?v=5yQ9MTp68jY", "embed_url": "https://www.youtube.com/embed/5yQ9MTp68jY?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/5yQ9MTp68jY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBRf_S4fn9KEDdQ4M9BqMQIo2ZqqA", "duration_seconds": 4392, "duration": "1:13:12", "views_raw": 1000, "views": "1.0K views", "date": "Nov 14, 2026", "upload_date": "2026-11-14T11:53:04+05:30", "slug": "60-mins-kids-learning-marathon", "page_path": "/videos/60-mins-kids-learning-marathon", "page_url": "https://ikiz.in/videos/60-mins-kids-learning-marathon", "short_title": "60 Mins Kids Learning Marathon", "seo_title": "60 Mins Kids Learning Marathon | ABC & Rhymes | iKiz Studio", "meta_description": "1-hour non-stop kids learning marathon by iKiz Studio! Includes ABC phonics, Wheels on the Bus, Finger Family, 5 Puppies, Shapes, Colors & Rabbit Coloring.", "parent_note": "This 60-minute compilation brings together iKiz Studio's favorite learning songs in one continuous stream\u2014ABC Phonics, Wheels on the Bus Zoom Zoom, Finger Family, Shapes, Colors, Five Puppies, and Counting 1 to 10.", "age_group": "Ages 1\u20136", "skills": ["ABC Phonics", "Counting 1\u201310", "Shapes & Colors"], "bilingual_phrases": [], "lyrics": "", "iso_duration": "PT1H13M12S"}, {"id": "UMV236A7N6k", "type": "video", "title": "Happy Little Cow| \u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f | Moo Moo Magic! \ud83d\udc2e| Fun Nursery Rhymes for Kids | IKIZ #studio", "category": "rhymes", "url": "https://www.youtube.com/watch?v=UMV236A7N6k", "embed_url": "https://www.youtube.com/embed/UMV236A7N6k?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/UMV236A7N6k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBj7iDsruEWdzl_C0kOfM5rqljl6w", "duration_seconds": 104, "duration": "01:44", "views_raw": 365, "views": "365 views", "date": "Oct 31, 2026", "upload_date": "2026-10-31T16:30:35+05:30", "slug": "ek-pyari-gaay-happy-little-cow-rhyme", "page_path": "/videos/ek-pyari-gaay-happy-little-cow-rhyme", "page_url": "https://ikiz.in/videos/ek-pyari-gaay-happy-little-cow-rhyme", "short_title": "Happy Little Cow", "seo_title": "Ek Pyari Gaay (\u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f) Cow Rhyme | iKiz Studio", "meta_description": "Watch Ek Pyari Gaay (\u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f) Happy Little Cow Hindi rhyme with Bobo & Zia! Cute farm animation, friendship story, and learning fun.", "parent_note": "An adorable Hindi farm story starring Ek Pyari Gaay (\u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f) and Bobo & Zia! Teaches kindness to animals, friendship on the farm, and cheerful Hindi vocabulary.", "age_group": "Ages 1\u20135", "skills": ["Bilingual Hindi-English", "Animal Sounds", "Farm Friendship"], "bilingual_phrases": ["\u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0938\u0940 \u0915\u0939\u093e\u0928\u0940 \u0932\u093e\u090f \u0939\u0948\u0902 \u2014 We bring a sweet little story", "\u0935\u094b \u0917\u093e\u092f \u0939\u0948 \u092c\u0921\u093c\u0940 \u092a\u094d\u092f\u093e\u0930\u0940, \u0915\u0930\u0924\u0940 \u0939\u0948 \u0938\u092c\u0938\u0947 \u0935\u094b \u092f\u093e\u0930\u0940 \u2014 A sweet little cow friendly to all", "\u091a\u093e\u0902\u0926\u0940 \u0915\u0940 \u092c\u093e\u0932\u094d\u091f\u0940 \u0914\u0930 \u0938\u094d\u091f\u094d\u0930\u0949\u092c\u0947\u0930\u0940 \u092e\u093f\u0932\u094d\u0915\u0936\u0947\u0915 \u2014 Silver bucket & strawberry milkshake with Bobo & Zia"], "lyrics": "", "iso_duration": "PT1M44S"}, {"id": "enzu1UzR1ls", "type": "video", "title": "22 Mins of Fun Learning! \ud83d\ude8c Wheels on the Bus, ABC Phonics & Counting Songs", "category": "rhymes", "url": "https://www.youtube.com/watch?v=enzu1UzR1ls", "embed_url": "https://www.youtube.com/embed/enzu1UzR1ls?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/enzu1UzR1ls/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA5qwLq-yz7NsmefqoLHyjahTzv3w", "duration_seconds": 1362, "duration": "22:42", "views_raw": 1800, "views": "1.8K views", "date": "Oct 30, 2026", "upload_date": "2026-10-30T13:08:15+05:30", "slug": "22-mins-fun-learning-rhymes-compilation", "page_path": "/videos/22-mins-fun-learning-rhymes-compilation", "page_url": "https://ikiz.in/videos/22-mins-fun-learning-rhymes-compilation", "short_title": "22 Mins of Fun Learning! \ud83d\ude8c Wheels on the Bus, ABC Phonics & Counting Songs", "seo_title": "22 Mins Fun Learning Rhymes Compilation | iKiz Studio", "meta_description": "22 minutes of fun learning with Bobo & Zia! Watch Wheels on the Bus Zoom Zoom, Finger Family, ABC Phonics, Colors, Shapes, Five Puppies & Counting.", "parent_note": "A 22-minute educational compilation featuring Bobo & Zia across Wheels on the Bus, Finger Family, ABC Phonics, Colors, 2D Shapes, Five Puppies Jumping on the Bed, and Counting 1 to 10.", "age_group": "Ages 1\u20135", "skills": ["Phonics", "Number Sense", "Musical Rhythm"], "bilingual_phrases": [], "lyrics": "", "iso_duration": "PT22M42S"}, {"id": "gAO1EAP3W9Y", "type": "video", "title": "Where Are You, Mom? \ud83d\udc69\ud83d\udc95 | Finger Family Song for Kids | IKIZ Studio", "category": "rhymes", "url": "https://www.youtube.com/watch?v=gAO1EAP3W9Y", "embed_url": "https://www.youtube.com/embed/gAO1EAP3W9Y?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/gAO1EAP3W9Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBQ5e0SLfbdmMnLcN5-eA0XtMXfCQ", "duration_seconds": 111, "duration": "01:51", "views_raw": 522, "views": "522 views", "date": "Oct 23, 2026", "upload_date": "2026-10-23T17:14:45+05:30", "slug": "finger-family-song-where-are-you-mom", "page_path": "/videos/finger-family-song-where-are-you-mom", "page_url": "https://ikiz.in/videos/finger-family-song-where-are-you-mom", "short_title": "Where Are You, Mom? \ud83d\udc69\ud83d\udc95", "seo_title": "Finger Family Song Lyrics (Where Are You?) | iKiz Studio", "meta_description": "Sing iKiz Studio's Finger Family Song (1 2 3 4 5 Finger Family Here With Me!) with Bobo & Zia. Read full lyrics for toddler finger play.", "parent_note": "Bobo & Zia bring the Finger Family song to life! Holding up each finger as Daddy, Mommy, Brother, Sister, and Baby appear supports fine motor dexterity and counting 1 to 5.", "age_group": "Ages 1\u20134", "skills": ["Fine Motor Finger Play", "Family Vocabulary", "Counting 1\u20135"], "bilingual_phrases": [], "lyrics": "1, 2, 3, 4, 5 \u2014 Finger family here with me!\n\nDaddy finger, where are you?\nHere I am, here I am!\nMommy finger, where are you?\nHere I am, here I am!\nFinger family here with me, 1, 2, 3, 4, 5,\nDance around with pride!\n\nBrother finger, where are you?\nHere I am, here I am!\nSister finger, where are you?\nHere I am, here I am!\nFinger family here with me, 1, 2, 3, 4, 5,\nDance around with pride!\n\nBaby finger, where are you?\nHere I am, look, here I am!\nWe love you all the time,\nOur finger family today \u2014 Finger family here with me,\nDance around with pride!", "iso_duration": "PT1M51S"}, {"id": "KSNlcYC53zA", "type": "video", "title": "Rabbit Color | How to Color a Rabbit | Fun Color Learning for Kids #coloring #colors #rabbit #bunny", "category": "learning", "url": "https://www.youtube.com/watch?v=KSNlcYC53zA", "embed_url": "https://www.youtube.com/embed/KSNlcYC53zA?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/KSNlcYC53zA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAPeZR2Ig2rhPkqbVb-Ad7tc8S5cA", "duration_seconds": 298, "duration": "04:58", "views_raw": 139, "views": "139 views", "date": "Oct 18, 2026", "upload_date": "2026-10-18T20:59:42+05:30", "slug": "how-to-color-a-rabbit-learn-colors", "page_path": "/videos/how-to-color-a-rabbit-learn-colors", "page_url": "https://ikiz.in/videos/how-to-color-a-rabbit-learn-colors", "short_title": "Rabbit Color", "seo_title": "How to Color a Rabbit \u2014 Learn Colors for Kids | iKiz Studio", "meta_description": "Color a cute rabbit (\u0916\u0930\u0917\u094b\u0936 / Bunny) with Pink, Yellow, Brown, Orange, Red & Green in Hindi & English! Creative kids art lesson by iKiz Studio.", "parent_note": "A creative Hindi-English coloring lesson where kids paint a cheerful bunny step-by-step using Pink, Yellow, Brown, Orange, Red, and Green\u2014great for pairing screen time with real crayons!", "age_group": "Ages 2\u20135", "skills": ["Bilingual Color Names", "Art & Creativity", "Focus"], "bilingual_phrases": ["\u092a\u093f\u0902\u0915 \u0915\u0932\u0930 \u2014 \u0917\u0941\u0932\u093e\u092c\u0940 \u0930\u0902\u0917 (Pink) & \u092f\u0947\u0932\u094b \u0915\u0932\u0930 \u2014 \u092a\u0940\u0932\u093e \u0930\u0902\u0917 (Yellow)", "\u092c\u094d\u0930\u093e\u0909\u0928 \u0915\u0932\u0930 \u2014 \u092d\u0942\u0930\u093e \u0930\u0902\u0917 (Brown) & \u0911\u0930\u0947\u0902\u091c \u0915\u0932\u0930 \u2014 \u0938\u0902\u0924\u0930\u0940 \u0930\u0902\u0917 (Orange)", "\u0930\u0947\u0921 \u0915\u0932\u0930 \u2014 \u0932\u093e\u0932 \u0930\u0902\u0917 \u0915\u0940 \u0917\u093e\u091c\u0930 (Red Carrot) & \u0917\u094d\u0930\u0940\u0928 \u2014 \u0939\u0930\u093e \u0930\u0902\u0917 (Green)"], "lyrics": "", "iso_duration": "PT4M58S"}, {"id": "Uz2hZMURKFM", "type": "video", "title": "Five Puppies Jumping On The Bed (English) | Naughty Puppies | #kids #toddlers #rhymes  #learning", "category": "rhymes", "url": "https://www.youtube.com/watch?v=Uz2hZMURKFM", "embed_url": "https://www.youtube.com/embed/Uz2hZMURKFM?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/Uz2hZMURKFM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA0IieSx_j9Ohu0csBx5xOzqei_Vg", "duration_seconds": 99, "duration": "01:39", "views_raw": 110, "views": "110 views", "date": "Oct 17, 2026", "upload_date": "2026-10-17T20:00:21+05:30", "slug": "five-puppies-jumping-on-the-bed-english", "page_path": "/videos/five-puppies-jumping-on-the-bed-english", "page_url": "https://ikiz.in/videos/five-puppies-jumping-on-the-bed-english", "short_title": "Five Puppies Jumping On The Bed (English)", "seo_title": "Five Puppies Jumping On The Bed (English) | iKiz Studio", "meta_description": "Watch Five Puppies Jumping On The Bed! Fun English counting nursery rhyme & exact sing-along lyrics for toddlers by iKiz Studio.", "parent_note": "Five playful puppies bounce on the bed in this energetic English rhyme! Kids practice counting down while learning why safe bedtime behavior matters.", "age_group": "Ages 1\u20135", "skills": ["Backward Counting 5\u20131", "Cause & Effect", "Safety Habits"], "bilingual_phrases": [], "lyrics": "Five little puppies jumping on the bed,\nFive little puppies jumping on the bed,\nOne fell down and bumped his leg!\nMama called the doctor and doctor said:\n\"No more jumping, jumping on the bed!\"\n\n(Repeat as puppies jump and count down: 4, 3, 2, 1!)", "iso_duration": "PT1M39S"}, {"id": "-A5-nFuwYoc", "type": "video", "title": "Five Puppies Jumping On The Bed (Hindi) | Naughty Puppies | #kids #toddlers #rhymes  #learning", "category": "rhymes", "url": "https://www.youtube.com/watch?v=-A5-nFuwYoc", "embed_url": "https://www.youtube.com/embed/-A5-nFuwYoc?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/-A5-nFuwYoc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAGi8jdMFT4kAuRFu9pUPhgZovCcw", "duration_seconds": 165, "duration": "02:45", "views_raw": 607, "views": "607 views", "date": "Oct 17, 2026", "upload_date": "2026-10-17T20:00:12+05:30", "slug": "five-puppies-jumping-on-the-bed-hindi", "page_path": "/videos/five-puppies-jumping-on-the-bed-hindi", "page_url": "https://ikiz.in/videos/five-puppies-jumping-on-the-bed-hindi", "short_title": "Five Puppies Jumping On The Bed (Hindi)", "seo_title": "Five Puppies Jumping On The Bed (Hindi Lyrics) | iKiz Studio", "meta_description": "Read & sing Five Puppies Jumping On The Bed in Hindi (\u092a\u093e\u0901\u091a \u092a\u092a\u094d\u092a\u0940 \u0915\u0942\u0926 \u0930\u0939\u0947 \u0925\u0947 \u092c\u0947\u0921 \u092a\u0930)! Fun Hindi counting rhyme by iKiz Studio.", "parent_note": "A lively Hindi adaptation of Five Puppies Jumping on the Bed! Helps young children enjoy Hindi storytelling and counting backwards from 5 to 1.", "age_group": "Ages 1\u20135", "skills": ["Hindi Counting 5\u20131", "Rhythm & Rhyme", "Listening Skills"], "bilingual_phrases": ["\u092a\u093e\u0901\u091a \u092a\u092a\u094d\u092a\u0940 \u0915\u0942\u0926 \u0930\u0939\u0947 \u0925\u0947 \u092c\u0947\u0921 \u092a\u0930 \u2014 Five puppies jumping on the bed", "\u092e\u092e\u094d\u092e\u093e \u0928\u0947 \u092b\u093f\u0930 \u0921\u0949\u0915\u094d\u091f\u0930 \u0915\u094b \u092b\u093c\u094b\u0928 \u0932\u0917\u093e\u092f\u093e \u2014 Mama called the doctor"], "lyrics": "\u091a\u0932\u094b \u092c\u091a\u094d\u091a\u094b\u0902 \u0906\u091c \u0939\u092e \u090f\u0915 \u092c\u0939\u0941\u0924 \u092e\u091c\u093c\u0947\u0926\u093e\u0930 \u0916\u0947\u0932 \u0916\u0947\u0932\u0947\u0902\u0917\u0947 \u2014 Are you ready? 1, 2, 3, 4!\n\n\u092a\u093e\u0901\u091a \u092a\u092a\u094d\u092a\u0940 \u0915\u0942\u0926 \u0930\u0939\u0947 \u0925\u0947 \u092c\u0947\u0921 \u092a\u0930,\n\u090f\u0915 \u0928\u0940\u091a\u0947 \u0917\u093f\u0930\u093e \u0914\u0930 \u0932\u0917 \u0917\u0908 \u0938\u093f\u0930 \u092a\u0930,\n\u092e\u092e\u094d\u092e\u093e \u0928\u0947 \u092b\u093f\u0930 \u0921\u0949\u0915\u094d\u091f\u0930 \u0915\u094b \u092b\u093c\u094b\u0928 \u0932\u0917\u093e\u092f\u093e,\n\u0921\u0949\u0915\u094d\u091f\u0930 \u092c\u094b\u0932\u0947 \u2014 \u0905\u092c \u0915\u094b\u0908 \u0928\u0939\u0940\u0902 \u0915\u0942\u0926\u0947\u0917\u093e \u092c\u0947\u0921 \u092a\u0930!\n\n\u091a\u093e\u0930 \u092a\u092a\u094d\u092a\u0940 \u0915\u0942\u0926 \u0930\u0939\u0947 \u0925\u0947 \u092c\u0947\u0921 \u092a\u0930,\n\u090f\u0915 \u0928\u0940\u091a\u0947 \u0917\u093f\u0930\u093e \u0914\u0930 \u0932\u0917 \u0917\u0908 \u0938\u093f\u0930 \u092a\u0930...\n(\u0924\u0940\u0928, \u0926\u094b, \u090f\u0915 \u092a\u092a\u094d\u092a\u0940 \u0915\u0942\u0926 \u0930\u0939\u0947 \u0925\u0947 \u092c\u0947\u0921 \u092a\u0930!)", "iso_duration": "PT2M45S"}, {"id": "C8PkE0D9bzo", "type": "video", "title": "Rain Rain Go Away | Rain Rain Chali Jao | Rain Fun & Masti with Bobo & Zia | Kids Rhymes", "category": "rhymes", "url": "https://www.youtube.com/watch?v=C8PkE0D9bzo", "embed_url": "https://www.youtube.com/embed/C8PkE0D9bzo?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/C8PkE0D9bzo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDytyn6jHYWrDj3DpCepkbyGLAXMA", "duration_seconds": 112, "duration": "01:52", "views_raw": 168, "views": "168 views", "date": "Oct 03, 2026", "upload_date": "2026-10-03T10:22:30+05:30", "slug": "rain-rain-go-away-chali-jao-bobo-zia", "page_path": "/videos/rain-rain-go-away-chali-jao-bobo-zia", "page_url": "https://ikiz.in/videos/rain-rain-go-away-chali-jao-bobo-zia", "short_title": "Rain Rain Go Away", "seo_title": "Rain Rain Go Away / Chali Jao | Bobo & Zia | iKiz Studio", "meta_description": "Watch Rain Rain Go Away (Rain Rain Chali Jao) with Bobo & Zia! Playful bilingual rainy-day nursery rhyme adventure by iKiz Studio.", "parent_note": "Bobo & Zia splash into a cheerful rainy-day adventure blending Rain Rain Go Away with playful Hindi expressions (Rain Rain Chali Jao).", "age_group": "Ages 1\u20135", "skills": ["Bilingual Weather Words", "Rhythm", "Playful Storytelling"], "bilingual_phrases": ["\u0930\u0947\u0928 \u0930\u0947\u0928 \u0917\u094b \u0905\u0935\u0947 / \u0930\u0947\u0928 \u0930\u0947\u0928 \u091a\u0932\u0940 \u091c\u093e\u0913 \u2014 Rain Rain Go Away / Chali Jao", "\u092c\u093e\u0930\u093f\u0936 \u0915\u0940 \u092e\u0938\u094d\u0924\u0940 \u2014 Rainy day fun with Bobo & Zia"], "lyrics": "", "iso_duration": "PT1M52S"}, {"id": "qjKvf9vNQOE", "type": "video", "title": "Mega Rhymes | Wheels on the Bus Song | Fun Shapes Song for Kids | Colors | Let's Swing #\u091d\u0942\u0932\u093e #jhula", "category": "rhymes", "url": "https://www.youtube.com/watch?v=qjKvf9vNQOE", "embed_url": "https://www.youtube.com/embed/qjKvf9vNQOE?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/qjKvf9vNQOE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAOC4Fd4UrlA4De790MMjTRTpTf5g", "duration_seconds": 286, "duration": "04:46", "views_raw": 246, "views": "246 views", "date": "Oct 01, 2026", "upload_date": "2026-10-01T14:05:29+05:30", "slug": "mega-rhymes-bus-shapes-colors-jhula", "page_path": "/videos/mega-rhymes-bus-shapes-colors-jhula", "page_url": "https://ikiz.in/videos/mega-rhymes-bus-shapes-colors-jhula", "short_title": "Mega Rhymes", "seo_title": "Mega Rhymes: Bus, Shapes, Colors & Jhula | iKiz Studio", "meta_description": "Watch Mega Rhymes by iKiz Studio! Enjoy Wheels on the Bus Zoom Zoom, Let's Swing (\u0906\u0913 \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947\u0902), Colors & 2D Shapes in one bundle.", "parent_note": "A multi-rhyme bundle packing Wheels on the Bus (Zoom Zoom Zoom), Aao Jhula Jhulen (Let's Swing), Colors, and 2D Shapes into one engaging 5-minute session.", "age_group": "Ages 1\u20135", "skills": ["2D Shapes", "Colors", "Bilingual Rhymes"], "bilingual_phrases": ["\u0936\u093e\u0907\u0928\u0940 \u092c\u094d\u0930\u093e\u0907\u091f \u092c\u0938 \u0917\u094b \u091c\u093c\u0942\u092e \u091c\u093c\u0942\u092e \u091c\u093c\u0942\u092e \u2014 Shiny bright bus goes zoom zoom zoom", "\u0906\u0913 \u092c\u091a\u094d\u091a\u094b\u0902 \u0906\u0913 \u0928\u093e, \u092a\u094d\u092f\u093e\u0930\u093e \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u094b \u0928\u093e \u2014 Let's Swing (#\u091d\u0942\u0932\u093e #jhula)"], "lyrics": "", "iso_duration": "PT4M46S"}, {"id": "C-VH_aT0ebs", "type": "video", "title": "Let's Swing! \ud83d\udeddAao jhula jhulen | Jhula Song | Nursery Rhymes for Toddlers #rhymes #\u091d\u0942\u0932\u093e #jhula", "category": "rhymes", "url": "https://www.youtube.com/watch?v=C-VH_aT0ebs", "embed_url": "https://www.youtube.com/embed/C-VH_aT0ebs?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/C-VH_aT0ebs/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAP4B06Bm_1SGHDWEW-dcXMj_ztSg", "duration_seconds": 127, "duration": "02:07", "views_raw": 522, "views": "522 views", "date": "Sep 24, 2026", "upload_date": "2026-09-24T20:24:30+05:30", "slug": "aao-jhula-jhulen-lets-swing-jhula-song", "page_path": "/videos/aao-jhula-jhulen-lets-swing-jhula-song", "page_url": "https://ikiz.in/videos/aao-jhula-jhulen-lets-swing-jhula-song", "short_title": "Let's Swing! \ud83d\udeddAao jhula jhulen", "seo_title": "Aao Jhula Jhulen (\u0906\u0913 \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947\u0902) Lyrics | iKiz Studio", "meta_description": "Sing Let's Swing! Aao Jhula Jhulen (\u0906\u0913 \u092c\u091a\u094d\u091a\u094b\u0902 \u0906\u0913 \u0928\u093e, \u092a\u094d\u092f\u093e\u0930\u093e \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u094b \u0928\u093e) with Bobo & Zia. Read full Hindi lyrics for toddlers.", "parent_note": "Celebrate joyful outdoor playground moments with Bobo & Zia in Aao Jhula Jhulen (\u0906\u0913 \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947\u0902)! Helps toddlers learn Hindi rhythm and movement words like \u090a\u092a\u0930 (up), \u0928\u0940\u091a\u0947 (down), \u0906\u0917\u0947 (forward), and \u092a\u0940\u091b\u0947 (back).", "age_group": "Ages 1\u20135", "skills": ["Hindi Playground Words", "Outdoor Play", "Rhythm"], "bilingual_phrases": ["\u0906\u0913 \u092c\u091a\u094d\u091a\u094b\u0902 \u0906\u0913 \u0928\u093e, \u092a\u094d\u092f\u093e\u0930\u093e \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u094b \u0928\u093e \u2014 Come kids, let's swing!", "\u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947 \u091d\u0942\u092e-\u091d\u0942\u092e, \u090a\u092a\u0930 \u091c\u093e\u090f, \u0928\u0940\u091a\u0947 \u0906\u090f \u2014 Swing goes up & down!"], "lyrics": "\u0906\u0913 \u092c\u091a\u094d\u091a\u094b\u0902 \u0906\u0913 \u0928\u093e, \u092a\u094d\u092f\u093e\u0930\u093e \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u094b \u0928\u093e,\n\u092c\u094b\u092c\u094b \u0906\u092f\u093e, \u091c\u093c\u093f\u092f\u093e \u0906\u0908, \u091d\u0942\u0932\u0947 \u0928\u0947 \u0906\u0935\u093e\u091c\u093c \u0932\u0917\u093e\u0908!\n\n\u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947 \u091d\u0942\u092e-\u091d\u0942\u092e, \u090a\u092a\u0930 \u091c\u093e\u090f \u091d\u0942\u092e-\u091d\u0942\u092e,\n\u0928\u0940\u091a\u0947 \u0906\u090f \u091d\u0942\u092e, \u092b\u093f\u0930 \u0938\u0947 \u091c\u093e\u090f \u090a\u092a\u0930 \u091d\u0942\u092e!\n\u091d\u0942\u0932\u093e \u091d\u0942\u0932\u0947 \u091d\u0942\u092e-\u091d\u0942\u092e, \u0906\u0917\u0947 \u091c\u093e\u090f, \u092a\u0940\u091b\u0947 \u0906\u090f \u0939\u0901\u0938\u0924\u093e \u091c\u093e\u090f!\n\n\u092c\u094b\u092c\u094b \u092c\u0948\u0920\u093e \u091d\u0942\u0932\u0947 \u092a\u0930, \u092a\u0915\u0921\u093c\u0940 \u0930\u0938\u094d\u0938\u0940 \u0926\u094b\u0928\u094b\u0902 \u092a\u0930,\n\u0906\u0917\u0947 \u0917\u092f\u093e \u090a\u0901\u091a\u093e \u092c\u094b\u0932\u093e, \u092c\u094b\u092c\u094b \u092c\u094b\u0932\u0947 \u092e\u091c\u093c\u093e!\n\u090a\u092a\u0930 \u092c\u093e\u0926\u0932 \u0928\u0940\u091a\u0947 \u0918\u093e\u0938, \u0939\u0935\u093e \u091a\u0932\u0940 \u0924\u094b \u0906\u0908 \u092e\u093f\u0920\u093e\u0938!\n\n\u0905\u092c \u091c\u093c\u093f\u092f\u093e \u0915\u0940 \u0906\u0908 \u092c\u093e\u0930\u0940, \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u094b \u092a\u094d\u092f\u093e\u0930\u0940,\n\u091c\u093c\u093f\u092f\u093e \u092c\u0948\u0920\u0940 \u0939\u0901\u0938\u0924\u0940 \u091c\u093e\u0924\u0940, \u091d\u0942\u0932\u093e \u091d\u0942\u0932\u093e \u092e\u0938\u094d\u0924\u0940-\u092e\u0938\u094d\u0924\u0940!\n\u092c\u0902\u0926\u0930 \u0906\u092f\u093e \u092e\u0948\u0902 \u092d\u0940 \u091d\u0942\u0932\u0942\u0901, \u0916\u0930\u0917\u094b\u0936 \u092c\u094b\u0932\u093e \u092e\u0948\u0902 \u092d\u0940 \u091d\u0942\u0932\u0942\u0901, \u0939\u093e\u0925\u0940 \u092c\u094b\u0932\u093e \u0930\u0941\u0915\u094b \u091c\u093c\u0930\u093e!", "iso_duration": "PT2M7S"}, {"id": "G3LFGjbr1VU", "type": "video", "title": "Learn Colors with Fun ! Color Recognition for Toddlers & Preschoolers #rhymes", "category": "rhymes", "url": "https://www.youtube.com/watch?v=G3LFGjbr1VU", "embed_url": "https://www.youtube.com/embed/G3LFGjbr1VU?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/G3LFGjbr1VU/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCYpO6EfLdlxZM0xbijhoGJl35Vgg", "duration_seconds": 140, "duration": "02:20", "views_raw": 365, "views": "365 views", "date": "Sep 18, 2026", "upload_date": "2026-09-18T21:38:10+05:30", "slug": "learn-colors-with-fun-for-toddlers", "page_path": "/videos/learn-colors-with-fun-for-toddlers", "page_url": "https://ikiz.in/videos/learn-colors-with-fun-for-toddlers", "short_title": "Learn Colors with Fun ! Color Recognition for Toddlers & Preschoolers #rhymes", "seo_title": "Learn Colors with Fun for Toddlers | iKiz Studio", "meta_description": "Teach Red, Yellow, Blue, Green, Purple, and Orange to toddlers & preschoolers! Simple, visual color recognition lesson by iKiz Studio.", "parent_note": "Clear, calm repetition introduces Red, Yellow, Blue, Green, Purple, and Orange. Pause and ask your toddler to point to matching colored objects around your room!", "age_group": "Ages 1\u20134", "skills": ["Primary & Secondary Colors", "Visual Association", "Speech Practice"], "bilingual_phrases": [], "lyrics": "Red color!\nYellow color!\nBlue color!\nGreen color!\nPurple color!\nOrange color!", "iso_duration": "PT2M20S"}, {"id": "dJK9df3dSQw", "type": "video", "title": "Count 1 to 10 with Us! | Fun Early Learning Video for Kids.", "category": "learning", "url": "https://www.youtube.com/watch?v=dJK9df3dSQw", "embed_url": "https://www.youtube.com/embed/dJK9df3dSQw?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/dJK9df3dSQw/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDEChHfYqvcegTAkWJvQod_EdY6OQ", "duration_seconds": 163, "duration": "02:43", "views_raw": 186, "views": "186 views", "date": "Sep 13, 2026", "upload_date": "2026-09-13T07:00:38+05:30", "slug": "count-1-to-10-with-us-kids-learning", "page_path": "/videos/count-1-to-10-with-us-kids-learning", "page_url": "https://ikiz.in/videos/count-1-to-10-with-us-kids-learning", "short_title": "Count 1 to 10 with Us!", "seo_title": "Count 1 to 10 & Jump Together! Math Song | iKiz Studio", "meta_description": "Count from 1 to 10 and jump together with iKiz Studio! Read the sing-along jump & count verses for active toddler math learning.", "parent_note": "Active counting from 1 to 10 with jumping! Kids jump once for 1, twice for 2, all the way to 10\u2014combining preschool number sense with playful movement.", "age_group": "Ages 1\u20135", "skills": ["Counting 1\u201310", "Gross Motor Jumping", "Number Recognition"], "bilingual_phrases": [], "lyrics": "Hey kids, let's count from 1 to 10 and jump together!\n1 \u2014 1 jump!\n2 \u2014 2 jumps!\n3 \u2014 3 jumps!\n4 \u2014 4 jumps!\n5 \u2014 5 jumps!\n6 \u2014 6 jumps!\n7 \u2014 7 jumps!\n8 \u2014 8 jumps!\n9 \u2014 9 jumps!\n10 \u2014 10 jumps!\nGreat job!", "iso_duration": "PT2M43S"}, {"id": "kumiRSCW3Ik", "type": "video", "title": "Fun Shapes Song & Lesson for Toddlers | Learn #2D Shapes Easily", "category": "rhymes", "url": "https://www.youtube.com/watch?v=kumiRSCW3Ik", "embed_url": "https://www.youtube.com/embed/kumiRSCW3Ik?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/kumiRSCW3Ik/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDje0Xw7pT0SQADZcRfyWt1QWpJzA", "duration_seconds": 47, "duration": "00:47", "views_raw": 174, "views": "174 views", "date": "Sep 12, 2026", "upload_date": "2026-09-12T20:15:19+05:30", "slug": "fun-shapes-song-learn-2d-shapes", "page_path": "/videos/fun-shapes-song-learn-2d-shapes", "page_url": "https://ikiz.in/videos/fun-shapes-song-learn-2d-shapes", "short_title": "Fun Shapes Song & Lesson for Toddlers", "seo_title": "Fun 2D Shapes Song for Toddlers | iKiz Studio", "meta_description": "Learn Circle, Rectangle, Oval, Square, Pentagon, Triangle & Hexagon in under a minute! Catchy 2D shapes song for toddlers by iKiz Studio.", "parent_note": "A quick, catchy 2D shapes lesson teaching Circle, Rectangle, Oval, Square, Pentagon, Triangle, and Hexagon.", "age_group": "Ages 2\u20135", "skills": ["2D Shape Recognition", "Visual Geometry", "Early Vocabulary"], "bilingual_phrases": [], "lyrics": "Circle\nRectangle\nOval\nSquare\nPentagon\nTriangle\nHexagon", "iso_duration": "PT47S"}, {"id": "Ln7nETNsf74", "type": "video", "title": "Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! \ud83d\ude8c", "category": "rhymes", "url": "https://www.youtube.com/watch?v=Ln7nETNsf74", "embed_url": "https://www.youtube.com/embed/Ln7nETNsf74?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/Ln7nETNsf74/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCOAYI4RdW_-3LU17SM5SkIRNsQyA", "duration_seconds": 37, "duration": "00:37", "views_raw": 862, "views": "862 views", "date": "Sep 12, 2026", "upload_date": "2026-09-12T07:00:23+05:30", "slug": "wheels-on-the-bus-zoom-zoom-zoom", "page_path": "/videos/wheels-on-the-bus-zoom-zoom-zoom", "page_url": "https://ikiz.in/videos/wheels-on-the-bus-zoom-zoom-zoom", "short_title": "Wheels on the Bus Kids Song", "seo_title": "Wheels on the Bus: Zoom Zoom Zoom Lyrics | iKiz Studio", "meta_description": "Sing along: Shiny bright bus goes zoom, zoom, zoom! Read the exact Bobo & Zia Wheels on the Bus Kids Song lyrics at iKiz Studio.", "parent_note": "A lively bite-sized bus ride song starring Bobo & Zia steering left and right through the town\u2014great for toddler action play.", "age_group": "Ages 1\u20134", "skills": ["Action Verbs", "Rhythm & Tempo", "Playful Movement"], "bilingual_phrases": [], "lyrics": "Shiny bright bus goes zoom, zoom, zoom,\nZoom, zoom, zoom, zoom, zoom, zoom!\nBobo and Zia go wave, wave, wave,\nAll through the town!\n\nBobo at the wheel steers left and right,\nLeft and right, left and right,\nBobo at the wheel steers left and right,\nAll through the town!", "iso_duration": "PT37S"}, {"id": "zXPVdWta7eA", "type": "video", "title": "Fun Shapes Song & Lesson for Toddlers | Learn #2D Shapes Easily", "category": "rhymes", "url": "https://www.youtube.com/watch?v=zXPVdWta7eA", "embed_url": "https://www.youtube.com/embed/zXPVdWta7eA?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/zXPVdWta7eA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDVXu-7mJhAqNG-_TaW5Aof6-YnSg", "duration_seconds": 61, "duration": "01:01", "views_raw": 319, "views": "319 views", "date": "Sep 10, 2026", "upload_date": "2026-09-10T21:19:57+05:30", "slug": "fun-shapes-song-2d-shapes-lesson", "page_path": "/videos/fun-shapes-song-2d-shapes-lesson", "page_url": "https://ikiz.in/videos/fun-shapes-song-2d-shapes-lesson", "short_title": "Fun Shapes Song & Lesson for Toddlers", "seo_title": "Learn 2D Shapes Easily \u2014 Kids Song & Lesson | iKiz Studio", "meta_description": "Easy 2D Shapes song covering Circle, Rectangle, Oval, Square, Pentagon, Triangle & Hexagon for toddlers and preschoolers by iKiz Studio.", "parent_note": "An accessible 2D shapes lesson introducing Circle, Rectangle, Oval, Square, Pentagon, Triangle, and Hexagon for preschool prep.", "age_group": "Ages 2\u20135", "skills": ["2D Shapes", "Pattern Recognition", "Preschool Prep"], "bilingual_phrases": [], "lyrics": "Circle\nRectangle\nOval\nSquare\nPentagon\nTriangle\nHexagon", "iso_duration": "PT1M1S"}, {"id": "pAaF1aznB5k", "type": "video", "title": "ABC Song for Kids | Learn the Alphabet & Phonics | #nurseryrhymes", "category": "rhymes", "url": "https://www.youtube.com/watch?v=pAaF1aznB5k", "embed_url": "https://www.youtube.com/embed/pAaF1aznB5k?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/pAaF1aznB5k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAwCTQ6I1km_3rBUyQnYmeoX646gw", "duration_seconds": 197, "duration": "03:17", "views_raw": 531, "views": "531 views", "date": "Sep 10, 2026", "upload_date": "2026-09-10T21:19:18+05:30", "slug": "abc-song-for-kids-alphabet-phonics", "page_path": "/videos/abc-song-for-kids-alphabet-phonics", "page_url": "https://ikiz.in/videos/abc-song-for-kids-alphabet-phonics", "short_title": "ABC Song for Kids", "seo_title": "ABC Phonics Song Lyrics (A to Z) | iKiz Studio", "meta_description": "Sing A is for Apple to Z is for Zebra! Read full A-to-Z ABC Phonics Song lyrics for toddlers and preschoolers by iKiz Studio.", "parent_note": "Master A-to-Z phonics from A for Apple to Z for Zebra! Singing each letter and picture word together builds strong early reading readiness.", "age_group": "Ages 1\u20135", "skills": ["A\u2013Z Alphabet", "Phonics Awareness", "Pre-Reading"], "bilingual_phrases": [], "lyrics": "A is for Apple, B is for Ball,\nC is for Cat, D is for Dog,\nE is for Elephant, F is for Frog,\nG is for Giraffe, H is for Horse,\nI is for Ice Cream, J is for Jar,\nK is for Kite, L is for Lion,\nM is for Mango, N is for Nest,\nO is for Owl, P is for Peacock,\nQ is for Queen, R is for Rabbit,\nS is for Snake, T is for Turtle,\nU is for Umbrella, V is for Van,\nW is for Watch, X is for Xmas tree,\nY is for Yak, Z is for Zebra!", "iso_duration": "PT3M17S"}], "shorts": [{"id": "hBfiB4qLnqo", "type": "short", "title": "You Can Be a Hero Too! \u2728 | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes", "url": "https://www.youtube.com/shorts/hBfiB4qLnqo", "embed_url": "https://www.youtube.com/embed/hBfiB4qLnqo?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/hBfiB4qLnqo/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLD0datnnivuAZkzEo3lxqXU6eCY0A", "duration_seconds": null, "duration": "0:30", "views_raw": 222, "views": "222 views"}, {"id": "Qivk4jvtcOw", "type": "short", "title": "Maya's Animal Groups Adventure! \ud83d\udc30\ud83d\udc26\ud83d\udc1f\ud83d\udc22 | Kids Educational Story", "url": "https://www.youtube.com/shorts/Qivk4jvtcOw", "embed_url": "https://www.youtube.com/embed/Qivk4jvtcOw?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/Qivk4jvtcOw/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDyui3Qh-IVhCIuuiA8J3tfTYho6A", "duration_seconds": null, "duration": "0:30", "views_raw": 298, "views": "298 views"}, {"id": "UCpIx_njEo4", "type": "short", "title": "Little Leo's Screen Time Lesson! \ud83d\udc40\u2728 | Healthy Habits for Kids | Moral Story", "url": "https://www.youtube.com/shorts/UCpIx_njEo4", "embed_url": "https://www.youtube.com/embed/UCpIx_njEo4?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/UCpIx_njEo4/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLA9vK-a35HvbzyGh0yAUXnLWKy_Sw", "duration_seconds": null, "duration": "0:30", "views_raw": 35, "views": "35 views"}, {"id": "0aUT0ZyIPB8", "type": "short", "title": "Little Star Twinkle & The Kind Moon! \u2728\ud83c\udf19 | Kids Moral Story #shorts", "url": "https://www.youtube.com/shorts/0aUT0ZyIPB8", "embed_url": "https://www.youtube.com/embed/0aUT0ZyIPB8?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/0aUT0ZyIPB8/oar1.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLCQ_8bKTYKFezYEMloWtHMKFL739w", "duration_seconds": null, "duration": "0:30", "views_raw": 25, "views": "25 views"}, {"id": "JBhpDSOamdc", "type": "short", "title": "Time to Clean Up! \ud83e\uddf8 Learn Counting & Tidying Up for Toddlers #shorts", "url": "https://www.youtube.com/shorts/JBhpDSOamdc", "embed_url": "https://www.youtube.com/embed/JBhpDSOamdc?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/JBhpDSOamdc/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDoUzaCeoIRQT9iH5GWGuONi4jjkw", "duration_seconds": null, "duration": "0:30", "views_raw": 51, "views": "51 views"}, {"id": "KHBG3CSyP6Y", "type": "short", "title": "Twinkle Twinkle Little Star \u2b50 | 3D Nursery Rhymes for Kids | iKiz Studio", "url": "https://www.youtube.com/shorts/KHBG3CSyP6Y", "embed_url": "https://www.youtube.com/embed/KHBG3CSyP6Y?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/KHBG3CSyP6Y/oar3.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLD86HMgj3egQ4lgADezyAvxVGcFpw", "duration_seconds": null, "duration": "0:30", "views_raw": 46, "views": "46 views"}, {"id": "SfqWc2USk6E", "type": "short", "title": "Happy Diwali | Sparkling Diwali Fun For Little Ones!", "url": "https://www.youtube.com/shorts/SfqWc2USk6E", "embed_url": "https://www.youtube.com/embed/SfqWc2USk6E?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/SfqWc2USk6E/oar3.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLBMvwl2SBeaK2IwwfdpAKUxr2kJUg", "duration_seconds": null, "duration": "0:30", "views_raw": 30, "views": "30 views"}, {"id": "SGZD4FIoCY4", "type": "short", "title": "Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong", "url": "https://www.youtube.com/shorts/SGZD4FIoCY4", "embed_url": "https://www.youtube.com/embed/SGZD4FIoCY4?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/SGZD4FIoCY4/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLCYRaKaPH9GbgOFD2EddY53B_WxLQ", "duration_seconds": null, "duration": "0:30", "views_raw": 48, "views": "48 views"}, {"id": "BB14cY9f9Q0", "type": "short", "title": "Happy Little Cow| \u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f | Moo Moo Magic! \ud83d\udc2e| Fun Nursery Rhymes for Kids | IKIZ #studio", "url": "https://www.youtube.com/shorts/BB14cY9f9Q0", "embed_url": "https://www.youtube.com/embed/BB14cY9f9Q0?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/BB14cY9f9Q0/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDCPCoO2jxNauNCA_g6EDzYtYXmkw", "duration_seconds": null, "duration": "0:30", "views_raw": 44, "views": "44 views"}, {"id": "24Xngx_jQsY", "type": "short", "title": "Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning", "url": "https://www.youtube.com/shorts/24Xngx_jQsY", "embed_url": "https://www.youtube.com/embed/24Xngx_jQsY?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/24Xngx_jQsY/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLAbk4OiPEIh_bcXJ78Q36OEFhUzWQ", "duration_seconds": null, "duration": "0:30", "views_raw": 407, "views": "407 views"}, {"id": "5d-s7GxZG6Q", "type": "short", "title": "Five Little Puppies Jumping On The Bed | Naughty Puppies", "url": "https://www.youtube.com/shorts/5d-s7GxZG6Q", "embed_url": "https://www.youtube.com/embed/5d-s7GxZG6Q?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/5d-s7GxZG6Q/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDqcIGMmk-c5zQrJZ9akDSxbo5HNQ", "duration_seconds": null, "duration": "0:30", "views_raw": 324, "views": "324 views"}, {"id": "U1t9Qn-eZrA", "type": "short", "title": "Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya", "url": "https://www.youtube.com/shorts/U1t9Qn-eZrA", "embed_url": "https://www.youtube.com/embed/U1t9Qn-eZrA?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/U1t9Qn-eZrA/hq720.jpg?sqp=-oaymwEdCJUDENAFSFXyq4qpAw8IARUAAIhCcAHAAQbQAQE=&rs=AOn4CLA3dfgP3jRlDhM44BBLQuW8eYKOiA", "duration_seconds": null, "duration": "0:30", "views_raw": 288, "views": "288 views"}, {"id": "QMuHHOlXQU0", "type": "short", "title": "Go step-by-step | I DID IT! \ud83d\udc51 Mini Champion | Toddler Victory Moment \ud83c\udfc6", "url": "https://www.youtube.com/shorts/QMuHHOlXQU0", "embed_url": "https://www.youtube.com/embed/QMuHHOlXQU0?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/QMuHHOlXQU0/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLAc8ACkD_nZSg2asChSfDgthkSzKA", "duration_seconds": null, "duration": "0:30", "views_raw": 150, "views": "150 views"}, {"id": "lzkpbTsW52M", "type": "short", "title": "Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "url": "https://www.youtube.com/shorts/lzkpbTsW52M", "embed_url": "https://www.youtube.com/embed/lzkpbTsW52M?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/lzkpbTsW52M/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLCd5GD4NCDQJQYpRfinSBlmNwF6ig", "duration_seconds": null, "duration": "0:30", "views_raw": 185, "views": "185 views"}, {"id": "KLEQxaZ8iRk", "type": "short", "title": "Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels", "url": "https://www.youtube.com/shorts/KLEQxaZ8iRk", "embed_url": "https://www.youtube.com/embed/KLEQxaZ8iRk?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/KLEQxaZ8iRk/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLCwAHDHuppG6s_3sjZsqttuv0LiAw", "duration_seconds": null, "duration": "0:30", "views_raw": 46, "views": "46 views"}, {"id": "-nQxa3gbU9U", "type": "short", "title": "Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "url": "https://www.youtube.com/shorts/-nQxa3gbU9U", "embed_url": "https://www.youtube.com/embed/-nQxa3gbU9U?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/-nQxa3gbU9U/oar2.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDWtufb8WF5uoBb2N0GetlwMjyjzA", "duration_seconds": null, "duration": "0:30", "views_raw": 45, "views": "45 views"}, {"id": "WLrbtirgsYA", "type": "short", "title": "ABC Song U to Z for Kids #shorts   | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/WLrbtirgsYA", "embed_url": "https://www.youtube.com/embed/WLrbtirgsYA?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/WLrbtirgsYA/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLAmpmTbHUp7uiG4CTStoC_mK1nFPg", "duration_seconds": null, "duration": "0:30", "views_raw": 393, "views": "393 views"}, {"id": "UBQdhPiuiso", "type": "short", "title": "ABC Song P to T for Kids #shorts   | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/UBQdhPiuiso", "embed_url": "https://www.youtube.com/embed/UBQdhPiuiso?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/UBQdhPiuiso/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLBGDSetY8OMsGVy68Ds0MCMi-gwNw", "duration_seconds": null, "duration": "0:30", "views_raw": 1100, "views": "1.1K views"}, {"id": "lIxkOfr6JZQ", "type": "short", "title": "ABC Song K to O for Kids #shorts   | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/lIxkOfr6JZQ", "embed_url": "https://www.youtube.com/embed/lIxkOfr6JZQ?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/lIxkOfr6JZQ/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLB9K1wBpjQP9TrWc8j0SX5IJsJnDg", "duration_seconds": null, "duration": "0:30", "views_raw": 667, "views": "667 views"}, {"id": "D_AsMpJZ118", "type": "short", "title": "ABC Song F to J for Kids #shorts   | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/D_AsMpJZ118", "embed_url": "https://www.youtube.com/embed/D_AsMpJZ118?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/D_AsMpJZ118/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLD423nZcsLg1KOUretQS55VwWOzPw", "duration_seconds": null, "duration": "0:30", "views_raw": 516, "views": "516 views"}, {"id": "MxHHmglqj7s", "type": "short", "title": "ABC Song A to E for Kids #shorts   | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/MxHHmglqj7s", "embed_url": "https://www.youtube.com/embed/MxHHmglqj7s?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/MxHHmglqj7s/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLD4kemlJBdccCNPx_V23yRLecT-qg", "duration_seconds": null, "duration": "0:30", "views_raw": 1200, "views": "1.2K views"}, {"id": "grAJemb1zzg", "type": "short", "title": "Rain Rain Go Away", "url": "https://www.youtube.com/shorts/grAJemb1zzg", "embed_url": "https://www.youtube.com/embed/grAJemb1zzg?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/grAJemb1zzg/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLBZy52r0Aj_qFH1SUweX2SGdpPWEA", "duration_seconds": null, "duration": "0:30", "views_raw": 61, "views": "61 views"}, {"id": "IDkivmNtaDI", "type": "short", "title": "Hickory Dickory Dock \ud83d\udc2d\u23f0 | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes", "url": "https://www.youtube.com/shorts/IDkivmNtaDI", "embed_url": "https://www.youtube.com/embed/IDkivmNtaDI?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/IDkivmNtaDI/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLD7HjzOuH55--BxYJFsx0NqgB-_ow", "duration_seconds": null, "duration": "0:30", "views_raw": 160, "views": "160 views"}, {"id": "sAILEOCZM2M", "type": "short", "title": "Let's Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #\u091d\u0942\u0932\u093e #jhula #shorts", "url": "https://www.youtube.com/shorts/sAILEOCZM2M", "embed_url": "https://www.youtube.com/embed/sAILEOCZM2M?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/sAILEOCZM2M/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLCS5BUAEr9GdVrz38_qZhVIYt8GzQ", "duration_seconds": null, "duration": "0:30", "views_raw": 677, "views": "677 views"}, {"id": "AixfFCueWHQ", "type": "short", "title": "Color with bobo", "url": "https://www.youtube.com/shorts/AixfFCueWHQ", "embed_url": "https://www.youtube.com/embed/AixfFCueWHQ?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/AixfFCueWHQ/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLAyZ_M8F8C2DzdAydMA8Z_scExJjw", "duration_seconds": null, "duration": "0:30", "views_raw": 92, "views": "92 views"}, {"id": "drPTT10ukO4", "type": "short", "title": "Learn Colors with Fun ! Color Recognition for Toddlers & Preschoolers #rhymes #shorts", "url": "https://www.youtube.com/shorts/drPTT10ukO4", "embed_url": "https://www.youtube.com/embed/drPTT10ukO4?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/drPTT10ukO4/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLBMTBJdD6fPlhT0jCqCAqY-s-dnHw", "duration_seconds": null, "duration": "0:30", "views_raw": 142, "views": "142 views"}, {"id": "le_fdTDE9i0", "type": "short", "title": "Fun Shapes Song & Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts", "url": "https://www.youtube.com/shorts/le_fdTDE9i0", "embed_url": "https://www.youtube.com/embed/le_fdTDE9i0?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/le_fdTDE9i0/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLBPn9gaavdTqcMmSUFTyrPITJhJHg", "duration_seconds": null, "duration": "0:30", "views_raw": 117, "views": "117 views"}, {"id": "E6h67OhzuBY", "type": "short", "title": "ABC Song for Kids #shorts | Learn the Alphabet & Phonics | #nurseryrhymes #reels #shorts", "url": "https://www.youtube.com/shorts/E6h67OhzuBY", "embed_url": "https://www.youtube.com/embed/E6h67OhzuBY?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/E6h67OhzuBY/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLAQa4sq2rmYENbAhpTnkcIZKKjGxQ", "duration_seconds": null, "duration": "0:30", "views_raw": 910, "views": "910 views"}, {"id": "VX4wMvaVYmM", "type": "short", "title": "Fun Shapes Song & Lesson for Toddlers #reels  Learn #2D Shapes Easily", "url": "https://www.youtube.com/shorts/VX4wMvaVYmM", "embed_url": "https://www.youtube.com/embed/VX4wMvaVYmM?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/VX4wMvaVYmM/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLDVyqqgmTEKOompBqPxBd6sokm56A", "duration_seconds": null, "duration": "0:30", "views_raw": 153, "views": "153 views"}, {"id": "t04C5VE93hw", "type": "short", "title": "Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! \ud83d\ude8c", "url": "https://www.youtube.com/shorts/t04C5VE93hw", "embed_url": "https://www.youtube.com/embed/t04C5VE93hw?autoplay=1", "thumbnail": "https://i.ytimg.com/vi/t04C5VE93hw/sardefault.jpg?sqp=-oaymwEgCJUDEOAESFWQAgHyq4qpAw8IARUAAIhCcAHAAQbIAQE=&rs=AOn4CLACtRftgfrNrQ-VlGAhyAq0KkhHXA", "duration_seconds": null, "duration": "0:30", "views_raw": 1400, "views": "1.4K views"}], "counts": {"videos": 21, "shorts": 30, "total": 51}, "is_updating": true}</script>
+
+    <!-- JAVASCRIPT LOGIC & DYNAMIC YT-DLP FETCH -->
+    <script>
+        let liveVideos = [];
+        let liveShorts = [];
+        let featuredVideoUrl = '';
+
+        // Hydrate immediately from server-side rendered state if present
+        try {
+            const rawInit = document.getElementById('serverState')?.textContent;
+            if (rawInit && rawInit.trim()) {
+                const initData = JSON.parse(rawInit);
+                if (initData.videos && initData.videos.length > 0) {
+                    liveVideos = initData.videos;
+                    featuredVideoUrl = liveVideos[0].embed_url;
+                }
+                if (initData.shorts && initData.shorts.length > 0) {
+                    liveShorts = initData.shorts;
+                }
+            }
+        } catch (e) {
+            console.warn('Initial server state parse skipped:', e);
+        }
+
+        /* Fetch Live yt-dlp Data on Page Load / Reload */
+        async function fetchChannelData(retryCount = 0) {
+            try {
+                const response = await fetch('/data/channel.json');
+                const data = await response.json();
+
+                if (data.videos && data.videos.length > 0) {
+                    liveVideos = data.videos;
+                }
+                if (data.shorts && data.shorts.length > 0) {
+                    liveShorts = data.shorts;
+                }
+
+                // Update Hero Stats if available
+                if (data.channel && data.channel.followers_formatted) {
+                    document.getElementById('statFollowers').textContent = data.channel.followers_formatted.replace(' Subscribers', '+');
+                }
+                if (data.counts) {
+                    document.getElementById('statVideos').textContent = (data.counts.videos || liveVideos.length) + '+';
+                    document.getElementById('statShorts').textContent = (data.counts.shorts || liveShorts.length) + '+';
+                }
+
+                // Update Hero Featured Card with latest video
+                if (liveVideos.length > 0) {
+                    const topVideo = liveVideos[0];
+                    featuredVideoUrl = topVideo.embed_url;
+                    document.getElementById('heroThumbnail').src = topVideo.thumbnail;
+                    document.getElementById('heroTitle').textContent = topVideo.title;
+                    document.getElementById('heroViews').textContent = topVideo.views;
+                }
+
+                renderVideos();
+                renderShorts();
+
+                // If server is still syncing in background, poll until fresh data arrives
+                if (data.is_updating && retryCount < 6) {
+                    setTimeout(() => fetchChannelData(retryCount + 1), 3000);
+                }
+
+            } catch (err) {
+                console.error('Error fetching live channel content:', err);
+            }
+        }
+
+        /* =========================================================================
+           1. SCALABLE VIDEOS ENGINE (Paginated & Lazy Loaded)
+           ========================================================================= */
+        let currentVideoFilter = 'all';
+        let currentVideoPage = 1;
+        const VIDEOS_PER_PAGE = 6;
+
+        function getFilteredVideos(filter = currentVideoFilter) {
+            let filtered = [...liveVideos];
+            if (filter === 'popular') {
+                filtered.sort((a, b) => (b.views_raw || 0) - (a.views_raw || 0));
+            } else if (filter === 'rhymes') {
+                filtered = filtered.filter(v => v.category === 'rhymes');
+            } else if (filter === 'learning') {
+                filtered = filtered.filter(v => v.category === 'learning');
+            }
+            return filtered;
+        }
+
+        function renderVideos(filter = currentVideoFilter, resetPage = true) {
+            if (resetPage) {
+                currentVideoPage = 1;
+                currentVideoFilter = filter;
+            }
+            const grid = document.getElementById('videoGrid');
+            const loadMoreContainer = document.getElementById('loadMoreVideosContainer');
+            const loadMoreBtn = document.getElementById('loadMoreVideosBtn');
+            if (!grid) return;
+
+            if (resetPage) {
+                grid.innerHTML = '';
+            }
+
+            const filtered = getFilteredVideos(currentVideoFilter);
+            const totalCount = filtered.length;
+            const startIndex = (currentVideoPage - 1) * VIDEOS_PER_PAGE;
+            const endIndex = Math.min(currentVideoPage * VIDEOS_PER_PAGE, totalCount);
+            const visibleVideos = filtered.slice(startIndex, endIndex);
+
+            visibleVideos.forEach(video => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col cursor-pointer';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                const cleanTitle = (video.title || 'Video').replace(/"/g, '&quot;');
+                card.setAttribute('aria-label', 'Watch video: ' + cleanTitle);
+                card.onclick = () => openModal(video.embed_url, video.title, false, video.page_path);
+                card.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(video.embed_url, video.title, false, video.page_path);
+                    }
+                };
+
+                const pageHref = video.page_path || '/videos';
+                card.innerHTML = `
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="${video.thumbnail}" alt="${cleanTitle}" width="480" height="270" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-ikiz-orange text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-black/80 text-white text-xs font-mono font-medium">
+                            ${video.duration}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base font-playful line-clamp-2 group-hover:text-ikiz-blue transition-colors text-slate-900 dark:text-slate-100">
+                                ${video.title}
+                            </h3>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            <span><i class="fa-regular fa-eye mr-1 text-ikiz-blue"></i>${video.views}</span>
+                            <a href="${pageHref}" onclick="event.stopPropagation()" class="text-ikiz-blue hover:underline font-bold">Lyrics &amp; Page →</a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Handle Load More Button Visibility
+            if (loadMoreContainer && loadMoreBtn) {
+                const remaining = totalCount - endIndex;
+                if (remaining > 0) {
+                    loadMoreContainer.classList.remove('hidden');
+                    loadMoreBtn.innerHTML = `
+                        <span>Load More Episodes (${remaining} remaining)</span>
+                        <i class="fa-solid fa-arrow-down transform group-hover:translate-y-1 transition-transform"></i>
+                    `;
+                } else {
+                    loadMoreContainer.classList.add('hidden');
+                }
+            }
+        }
+
+        function loadMoreVideos() {
+            currentVideoPage++;
+            renderVideos(currentVideoFilter, false);
+        }
+
+
+        /* =========================================================================
+           2. REELS & SHORTS (Vertical 9:16, Infinite Snap Feed, Touch/Mouse Swipe & View All)
+           ========================================================================= */
+        let isShortsGridView = false;
+        let currentActiveReelIndex = 0;
+        let reelsObserver = null;
+        let reelsRendered = false;
+        let isMouseDown = false;
+        let mouseStartX = 0;
+        let mouseScrollStart = 0;
+        let hasSwiped = false;
+
+        function renderShorts() {
+            const container = document.getElementById('shortsContainer');
+            const viewAllText = document.getElementById('shortsViewAllText');
+            if (!container) return;
+
+            if (viewAllText && liveShorts.length > 0 && !isShortsGridView) {
+                viewAllText.textContent = `View All (${liveShorts.length})`;
+            }
+
+            container.innerHTML = '';
+
+            liveShorts.forEach((short, idx) => {
+                const card = document.createElement('div');
+                if (isShortsGridView) {
+                    card.className = 'w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300';
+                } else {
+                    card.className = 'flex-none w-44 sm:w-52 md:w-60 aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md snap-start transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl';
+                }
+
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                const cleanShortTitle = (short.title || 'Short').replace(/"/g, '&quot;');
+                card.setAttribute('aria-label', 'Play reel: ' + cleanShortTitle);
+                card.onclick = (e) => {
+                    if (hasSwiped) return;
+                    openReelsFeed(idx);
+                };
+                card.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openReelsFeed(idx);
+                    }
+                };
+
+                card.innerHTML = `
+                    <div class="relative w-full h-full overflow-hidden bg-slate-900">
+                        <img src="${short.thumbnail}" alt="${cleanShortTitle}" width="360" height="640" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
+                            <i class="fa-solid fa-bolt text-ikiz-yellow"></i>
+                            <span>9:16</span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-lg shadow-xl transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-4 left-3 right-3 text-white pointer-events-none">
+                            <p class="text-xs sm:text-sm font-bold font-playful line-clamp-2 leading-snug drop-shadow">${short.title}</p>
+                            <p class="text-[11px] text-gray-200 mt-1 flex items-center font-medium drop-shadow">
+                                <i class="fa-solid fa-fire text-ikiz-yellow mr-1"></i> ${short.views}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleShortsViewAll() {
+            isShortsGridView = !isShortsGridView;
+            const container = document.getElementById('shortsContainer');
+            const text = document.getElementById('shortsViewAllText');
+            const icon = document.getElementById('shortsViewAllIcon');
+            const navButtons = document.getElementById('shortsNavButtons');
+
+            if (isShortsGridView) {
+                container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 pt-2 pb-6 transition-all duration-300';
+                container.style.overflowX = 'visible';
+                text.textContent = 'Carousel View';
+                icon.className = 'fa-solid fa-arrows-left-right text-xs';
+                if (navButtons) navButtons.classList.add('hidden');
+            } else {
+                container.className = 'flex space-x-6 overflow-x-auto scroll-smooth pb-6 pt-2 snap-x scrollbar-none select-none cursor-grab active:cursor-grabbing';
+                container.style.overflowX = 'auto';
+                text.textContent = `View All (${liveShorts.length})`;
+                icon.className = 'fa-solid fa-border-all text-xs';
+                if (navButtons) navButtons.classList.remove('hidden');
+            }
+            renderShorts();
+        }
+
+        /* -------------------------------------------------------------------------
+           INFINITE VERTICAL SNAP FEED ENGINE (Active YouTube iFrame on Snapped Slide)
+           ------------------------------------------------------------------------- */
+        function buildReelsFeedSlides() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+
+            scroller.innerHTML = '';
+            const total = liveShorts.length;
+
+            liveShorts.forEach((short, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'reel-snap-item w-full h-[100dvh] flex-shrink-0 relative flex items-center justify-center bg-black overflow-hidden';
+                slide.dataset.index = idx;
+                slide.dataset.id = short.id;
+                slide.dataset.title = short.title;
+                slide.dataset.url = short.url;
+
+                slide.innerHTML = `
+                    <!-- 9:16 Frame -->
+                    <div class="relative w-full h-full max-h-[100dvh] aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
+                        
+                        <!-- Poster Preview (Shown before player mounts / when unmounted) -->
+                        <img src="${short.thumbnail}" alt="${short.title}" width="360" height="640" class="reel-poster absolute inset-0 w-full h-full object-cover filter brightness-95 transition-opacity duration-300" loading="lazy" decoding="async">
+
+                        <!-- YouTube Iframe Mount (Active ONLY on currently snapped slide) -->
+                        <div class="reel-iframe-container absolute inset-0 w-full h-full"></div>
+
+                        <!-- Bottom Vignette Gradient -->
+                        <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none z-10"></div>
+
+                        <!-- Left Bottom Meta & Actions -->
+                        <div class="absolute bottom-6 left-4 right-16 text-white pointer-events-none z-20 space-y-2">
+                            <!-- Channel Badge -->
+                            <div class="flex items-center space-x-2 pointer-events-auto">
+                                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 group">
+                                    <img src="/static/images/logo.png" alt="iKiz Studio" width="32" height="32" class="w-8 h-8 rounded-full object-cover bg-white p-0.5 shadow">
+                                    <div>
+                                        <span class="text-xs font-bold text-white group-hover:text-ikiz-blue transition-colors drop-shadow">iKiz Studio</span>
+                                        <span class="text-[10px] text-slate-300 block leading-none font-medium">@IkizStudio</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="ml-2 px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition-all shadow-md">
+                                    Subscribe
+                                </a>
+                            </div>
+
+                            <!-- Short Title -->
+                            <p class="text-xs sm:text-sm font-bold font-playful text-white leading-snug drop-shadow line-clamp-2">
+                                ${short.title}
+                            </p>
+
+                            <!-- Views & Direct Link -->
+                            <div class="flex items-center space-x-3 text-xs text-slate-300 pointer-events-auto pt-1">
+                                <span class="font-semibold text-ikiz-yellow flex items-center">
+                                    <i class="fa-solid fa-fire mr-1 text-ikiz-orange"></i> ${short.views}
+                                </span>
+                                <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold inline-flex items-center space-x-1 backdrop-blur-sm transition-all" title="Open directly on YouTube" aria-label="Open short on YouTube">
+                                    <span>Watch on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Side Action Bar -->
+                        <div class="absolute right-3 bottom-8 z-30 flex flex-col items-center space-y-4">
+                            
+                            <!-- Heart Like Button -->
+                            <button onclick="toggleReelLike(this, '${short.id}')" class="flex flex-col items-center group cursor-pointer" title="Like this Short" aria-label="Like this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all transform active:scale-125 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-heart text-lg text-white group-hover:text-red-500 transition-colors"></i>
+                                </div>
+                            </button>
+
+                            <!-- Share Button -->
+                            <button onclick="shareReel(this)" data-title="${short.title.replace(/"/g, '&quot;')}" data-url="${short.url}" class="flex flex-col items-center group cursor-pointer" title="Share Short" aria-label="Share this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-share text-lg text-white group-hover:text-ikiz-blue transition-colors"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">Share</span>
+                            </button>
+
+                            <!-- Official YouTube Short Button -->
+                            <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group cursor-pointer" title="Open in YouTube" aria-label="Open short on YouTube">
+                                <div class="w-11 h-11 rounded-full bg-red-600/80 hover:bg-red-600 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-brands fa-youtube text-lg text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">YT</span>
+                            </a>
+                        </div>
+
+                    </div>
+                `;
+
+                scroller.appendChild(slide);
+            });
+
+            reelsRendered = true;
+            initReelsObserver();
+            setupReelsFeedInfiniteScroll();
+        }
+
+        function initReelsObserver() {
+            if (reelsObserver) {
+                reelsObserver.disconnect();
+            }
+
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+
+            const options = {
+                root: scroller,
+                rootMargin: '0px',
+                threshold: 0.60
+            };
+
+            reelsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const slide = entry.target;
+                    const index = parseInt(slide.dataset.index, 10);
+
+                    if (entry.isIntersecting) {
+                        currentActiveReelIndex = index;
+                        updateReelsFeedCounter(index);
+                        mountReelIframe(slide);
+                    } else {
+                        unmountReelIframe(slide);
+                    }
+                });
+            }, options);
+
+            const slides = scroller.querySelectorAll('.reel-snap-item');
+            slides.forEach(slide => reelsObserver.observe(slide));
+        }
+
+        function mountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            const shortId = slideElement.dataset.id;
+            if (!container || !shortId) return;
+
+            // Don't recreate if already mounted
+            if (container.querySelector('iframe')) return;
+
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full object-cover';
+            iframe.src = `https://www.youtube.com/embed/${shortId}?autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
+            iframe.title = slideElement.dataset.title || 'iKiz Studio Short';
+            iframe.frameBorder = '0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+
+            iframe.onload = () => {
+                if (poster) poster.classList.add('opacity-0');
+            };
+
+            container.appendChild(iframe);
+        }
+
+        function unmountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            if (container && container.innerHTML !== '') {
+                container.innerHTML = '';
+            }
+            if (poster) {
+                poster.classList.remove('opacity-0');
+            }
+        }
+
+        function updateReelsFeedCounter(index) {
+            const counter = document.getElementById('reelsFeedCounter');
+            if (counter && liveShorts.length > 0) {
+                counter.textContent = `Reel ${index + 1} of ${liveShorts.length}`;
+            }
+        }
+
+        function openReelsFeed(index = 0) {
+            if (!liveShorts || liveShorts.length === 0) return;
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!modal || !scroller) return;
+
+            if (!reelsRendered || scroller.children.length !== liveShorts.length) {
+                buildReelsFeedSlides();
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const safeIndex = Math.max(0, Math.min(liveShorts.length - 1, index));
+            const targetSlide = scroller.children[safeIndex];
+            if (targetSlide) {
+                currentActiveReelIndex = safeIndex;
+                updateReelsFeedCounter(safeIndex);
+                targetSlide.scrollIntoView({ behavior: 'auto' });
+                mountReelIframe(targetSlide);
+            }
+        }
+
+        function closeReelsFeed() {
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+
+            // Dismount all iframes immediately so sound stops cleanly
+            if (scroller) {
+                const mountedContainers = scroller.querySelectorAll('.reel-iframe-container');
+                mountedContainers.forEach(c => c.innerHTML = '');
+                const posters = scroller.querySelectorAll('.reel-poster');
+                posters.forEach(p => p.classList.remove('opacity-0'));
+            }
+        }
+
+        let isLoopingReels = false;
+
+        function setupReelsFeedInfiniteScroll() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || scroller.dataset.loopSetup === 'true') return;
+            scroller.dataset.loopSetup = 'true';
+
+            // When reaching bottom of scroller on last reel, loop back smoothly to Reel 1
+            scroller.addEventListener('scroll', () => {
+                if (isLoopingReels || !liveShorts || liveShorts.length === 0) return;
+                const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
+                if (atBottom && currentActiveReelIndex === liveShorts.length - 1) {
+                    isLoopingReels = true;
+                    setTimeout(() => {
+                        if (scroller.children[0]) {
+                            scroller.children[0].scrollIntoView({ behavior: 'smooth' });
+                        }
+                        setTimeout(() => { isLoopingReels = false; }, 900);
+                    }, 400);
+                }
+            }, { passive: true });
+
+            // Wheel listener on last reel (uses passive listener for optimal smooth scroll performance)
+            scroller.addEventListener('wheel', (e) => {
+                if (isLoopingReels) return;
+                if (e.deltaY > 15 && currentActiveReelIndex === liveShorts.length - 1) {
+                    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 10;
+                    if (atBottom) {
+                        navigateReelSlide(1);
+                    }
+                }
+            }, { passive: true });
+        }
+
+        function navigateReelSlide(delta) {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || !liveShorts || liveShorts.length === 0) return;
+
+            let nextIndex = currentActiveReelIndex + delta;
+            // Infinite loop: after last short, loop back to Reel 1 (index 0)
+            if (nextIndex >= liveShorts.length) {
+                nextIndex = 0;
+            } else if (nextIndex < 0) {
+                nextIndex = liveShorts.length - 1;
+            }
+
+            const targetSlide = scroller.children[nextIndex];
+            if (targetSlide) {
+                targetSlide.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function openReelModal(index) {
+            openReelsFeed(index);
+        }
+
+        function navigateReel(direction) {
+            navigateReelSlide(direction);
+        }
+
+        function toggleReelAudioHint() {
+            showToast("🔊 Tap on the video frame anytime to adjust volume or unmute!", "success");
+        }
+
+        function toggleReelLike(button, id) {
+            const heart = button.querySelector('.fa-heart');
+            if (!heart) return;
+
+            if (heart.classList.contains('text-red-500')) {
+                heart.classList.remove('text-red-500');
+                heart.classList.add('text-white');
+            } else {
+                heart.classList.remove('text-white');
+                heart.classList.add('text-red-500');
+                heart.classList.add('scale-125');
+                setTimeout(() => heart.classList.remove('scale-125'), 200);
+                showToast("❤️ Liked! Added to your favorites.", "success");
+            }
+        }
+
+        async function shareReel(buttonEl) {
+            const title = buttonEl ? buttonEl.dataset.title : 'iKiz Studio Short';
+            const url = buttonEl ? buttonEl.dataset.url : window.location.href;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `${title} - iKiz Studio Shorts`,
+                        text: `Check out this fun rhyme on iKiz Studio: ${title}`,
+                        url: url
+                    });
+                    return;
+                } catch (e) {}
+            }
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast("🔗 Reel link copied to clipboard!", "success");
+                }).catch(() => {
+                    showToast("Reel link: " + url, "success");
+                });
+            } else {
+                showToast("Reel link: " + url, "success");
+            }
+        }
+
+        function initSwipeableReels() {
+            const container = document.getElementById('shortsContainer');
+            if (!container) return;
+
+            container.addEventListener('mousedown', (e) => {
+                if (isShortsGridView) return;
+                isMouseDown = true;
+                hasSwiped = false;
+                mouseStartX = e.pageX - container.offsetLeft;
+                mouseScrollStart = container.scrollLeft;
+                container.classList.add('cursor-grabbing');
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isMouseDown) return;
+                isMouseDown = false;
+                const c = document.getElementById('shortsContainer');
+                if (c) c.classList.remove('cursor-grabbing');
+                setTimeout(() => { hasSwiped = false; }, 80);
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                if (!isMouseDown || isShortsGridView) return;
+                e.preventDefault();
+                const currentX = e.pageX - container.offsetLeft;
+                const walk = (currentX - mouseStartX) * 1.4;
+                if (Math.abs(currentX - mouseStartX) > 6) {
+                    hasSwiped = true;
+                }
+                container.scrollLeft = mouseScrollStart - walk;
+            });
+        }
+
+
+        /* =========================================================================
+           3. MODAL VIDEO & REEL PLAYER
+           ========================================================================= */
+        function openModal(videoUrl, title = 'iKiz Studio Video Player', isShort = false, pagePath = '') {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('modalIframe');
+            const titleEl = document.getElementById('modalTitle');
+            const wrapper = document.getElementById('modalPlayerWrapper');
+            const modalBox = document.getElementById('modalBox');
+            const reelBadge = document.getElementById('modalBadge');
+            const prevReelBtn = document.getElementById('modalPrevReelBtn');
+            const nextReelBtn = document.getElementById('modalNextReelBtn');
+            const pageLinkEl = document.getElementById('modalPageLink');
+
+            if (titleEl) titleEl.textContent = title;
+            if (pageLinkEl) {
+                pageLinkEl.href = pagePath || '/videos';
+                pageLinkEl.classList.toggle('hidden', isShort);
+            }
+
+            if (isShort) {
+                if (modalBox) modalBox.className = 'relative w-full max-w-[400px] bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 transition-all duration-300';
+                if (wrapper) wrapper.className = 'relative aspect-[9/16] w-full max-h-[78vh] mx-auto bg-black';
+                if (reelBadge) reelBadge.classList.remove('hidden');
+                if (prevReelBtn) prevReelBtn.classList.remove('hidden');
+                if (nextReelBtn) nextReelBtn.classList.remove('hidden');
+            } else {
+                currentReelIndex = -1;
+                if (modalBox) modalBox.className = 'relative w-full max-w-4xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 transition-all duration-300';
+                if (wrapper) wrapper.className = 'relative aspect-video w-full bg-black';
+                if (reelBadge) reelBadge.classList.add('hidden');
+                if (prevReelBtn) prevReelBtn.classList.add('hidden');
+                if (nextReelBtn) nextReelBtn.classList.add('hidden');
+            }
+
+            const embedUrl = videoUrl.includes('?') ? `${videoUrl}&autoplay=1` : `${videoUrl}?autoplay=1`;
+            iframe.src = embedUrl;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openHeroModal() {
+            if (featuredVideoUrl) {
+                const heroTitle = document.getElementById('heroTitle').textContent;
+                const heroPage = (liveVideos && liveVideos[0] && liveVideos[0].page_path) ? liveVideos[0].page_path : '/videos';
+                openModal(featuredVideoUrl, heroTitle, false, heroPage);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('modalIframe');
+            iframe.src = '';
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            currentReelIndex = -1;
+        }
+
+
+        /* =========================================================================
+           4. CONTACT SUBMIT WITH EMAIL VERIFICATION & 5-EMAIL DAILY LIMIT
+           ========================================================================= */
+        const CLIENT_TEMP_DOMAINS = [
+            "tempmail.com", "temp-mail.org", "temp-mail.io", "tempmail.net", "tempmailo.com",
+            "10minutemail.com", "10minutemail.net", "10minute.email", "10mail.org", "minuteinbox.com",
+            "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "guerrillamail.biz", "guerrillamail.de",
+            "sharklasers.com", "spam4.me", "pokemail.net", "mailinator.com", "mailinator2.com",
+            "yopmail.com", "yopmail.fr", "yopmail.net", "trashmail.com", "dispostable.com",
+            "burnermail.io", "crazymailing.com", "mohmal.com", "maildrop.cc", "inboxkitten.com",
+            "throwawaymail.com", "fakeinbox.com", "generator.email", "mytemp.email", "emailondeck.com",
+            "fakemailgenerator.com", "nada.ltd", "tempail.com", "getnada.com", "disposablemail.com"
+        ];
+
+        const CLIENT_DUMMY_DOMAINS = [
+            "abc.in", "abc.com", "abc.org", "abc.co", "abc.net",
+            "xyz.in", "xyz.com", "xyz.org", "xyz.co", "xyz.net",
+            "test.com", "test.in", "test.org", "test.net", "test.co",
+            "example.com", "example.org", "example.net", "example.in",
+            "sample.com", "sample.org", "sample.in", "sample.net",
+            "invalid.com", "dummy.com", "fake.com", "fakemail.com",
+            "asdf.com", "asdf.in", "asdfgh.com", "qwerty.com", "zxcv.com",
+            "123.com", "1234.com", "none.com", "nothing.com", "noemail.com",
+            "user.com", "admin.com", "someone.com", "domain.com", "email.com"
+        ];
+
+        function isClientTempMail(email) {
+            if (!email || !email.includes('@')) return false;
+            const domain = email.split('@')[1].trim().toLowerCase();
+            if (CLIENT_TEMP_DOMAINS.includes(domain)) return true;
+            const keywords = ['tempmail', 'throwaway', 'fakeinbox', 'burnermail', 'disposable', '10minute', 'guerrilla', 'trashmail'];
+            return keywords.some(k => domain.includes(k));
+        }
+
+        function isClientDummyOrGibberish(email) {
+            if (!email || !email.includes('@')) return false;
+            const parts = email.split('@');
+            if (parts.length !== 2) return true;
+            const domain = parts[1].trim().toLowerCase();
+            if (CLIENT_DUMMY_DOMAINS.includes(domain)) return true;
+
+            const label = domain.split('.')[0];
+            const keyboardWalks = [
+                'asdf', 'sdfg', 'dfgh', 'fghj', 'ghjk', 'hjkl',
+                'qwerty', 'werty', 'ertyu', 'rtyui', 'tyuio', 'yuiop',
+                'zxcvb', 'xcvbn', 'cvbnm',
+                'akgl', 'kglj', 'ljad', 'adsg', 'dsgk', 'lkjh', 'kjhg', 'jhgf'
+            ];
+            if (keyboardWalks.some(walk => label.includes(walk))) return true;
+
+            const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'y']);
+            let maxCons = 0, currCons = 0;
+            for (let char of label) {
+                if (/[a-z]/.test(char)) {
+                    if (!vowels.has(char)) {
+                        currCons++;
+                        if (currCons > maxCons) maxCons = currCons;
+                    } else {
+                        currCons = 0;
+                    }
+                } else {
+                    currCons = 0;
+                }
+            }
+            if (maxCons >= 4 && label.length >= 6) return true;
+
+            if (label.length >= 7) {
+                let vCount = 0;
+                for (let char of label) { if (vowels.has(char)) vCount++; }
+                if (vCount / label.length < 0.18) return true;
+            }
+
+            return false;
+        }
+
+        async function handleContactSubmit(e, formType) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const alertBox = document.getElementById(formType === 'modal' ? 'modalFormAlert' : 'mainFormAlert');
+
+            const nameInput = form.querySelector('input[name="name"]');
+            const emailInput = form.querySelector('input[name="email"]');
+            const messageInput = form.querySelector('textarea[name="message"]');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const email = emailInput ? emailInput.value.trim() : '';
+            const message = messageInput ? messageInput.value.trim() : '';
+
+            const originalBtnHtml = btn.innerHTML;
+            const originalBtnClasses = btn.className;
+
+            // Fast Client-side Temp Email check
+            const isTemp = isClientTempMail(email);
+            const isDummy = isClientDummyOrGibberish(email);
+
+            if (isTemp || isDummy) {
+                const failText = isTemp 
+                    ? "Temporary or disposable emails are not allowed. Please try again with another email."
+                    : "The email domain appears invalid or dummy. Please use a real email address (e.g. Gmail, Yahoo, Outlook, or your personal/business domain).";
+                
+                btn.disabled = false;
+                btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold text-sm font-playful flex items-center justify-center space-x-2 transition-all shadow-md";
+                btn.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                    <span>Try Another Email</span>
+                `;
+
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 flex items-start space-x-2 mt-2';
+                    alertBox.innerHTML = `
+                        <i class="fa-solid fa-triangle-exclamation text-base flex-shrink-0 mt-0.5"></i>
+                        <span>${failText}</span>
+                    `;
+                }
+                showToast(`⚠️ ${failText}`, "error");
+                if (emailInput) {
+                    emailInput.focus();
+                    emailInput.classList.add('border-red-500');
+                    setTimeout(() => emailInput.classList.remove('border-red-500'), 4000);
+                }
+                setTimeout(() => {
+                    btn.innerHTML = originalBtnHtml;
+                    btn.className = originalBtnClasses;
+                }, 4000);
+                return;
+            }
+
+            // 1. Loading State
+            btn.disabled = true;
+            btn.className = originalBtnClasses + ' opacity-90 cursor-wait';
+            btn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <span>Verifying & Sending...</span>
+            `;
+
+            if (alertBox) {
+                alertBox.className = 'hidden';
+                alertBox.innerHTML = '';
+            }
+
+            try {
+                // Post to our backend verification endpoint
+                let response = await fetch("https://formsubmit.co/ajax/teamikizstudio@gmail.com", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `iKiz Studio Contact from ${name}`,
+                        _template: "table"
+                    })
+                });
+
+                let result = {};
+                try {
+                    result = await response.json();
+                } catch (jsonErr) {
+                    result = { success: false, message: "Server response error." };
+                }
+
+                // If validation failed or rate limit exceeded on server
+                if (!response.ok || (result.success !== true && result.success !== 'true')) {
+                    const errorMsg = result.message || "Email validation failed. Please try again with another email.";
+                    btn.disabled = false;
+                    btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold text-sm font-playful flex items-center justify-center space-x-2 transition-all";
+                    btn.innerHTML = `
+                        <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                        <span>Try Another Email</span>
+                    `;
+
+                    if (alertBox) {
+                        alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 flex items-start space-x-2 mt-2';
+                        alertBox.innerHTML = `
+                            <i class="fa-solid fa-circle-exclamation text-base flex-shrink-0 mt-0.5"></i>
+                            <span>${errorMsg}</span>
+                        `;
+                    }
+                    showToast(`⚠️ ${errorMsg}`, "error");
+
+                    if (emailInput) {
+                        emailInput.focus();
+                        emailInput.classList.add('border-red-500');
+                        setTimeout(() => emailInput.classList.remove('border-red-500'), 5000);
+                    }
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalBtnHtml;
+                        btn.className = originalBtnClasses;
+                    }, 4000);
+                    return;
+                }
+
+                // 2. Success State on button: "Submitted! ✓"
+                btn.disabled = false;
+                btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-green-500/30 font-playful flex items-center justify-center space-x-2 transition-all";
+                btn.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-base mr-1.5 animate-bounce"></i>
+                    <span>Submitted! ✓</span>
+                `;
+
+                const remainingText = result.remaining_today !== undefined ? ` (${result.remaining_today} of 5 daily emails left)` : '';
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center space-x-2 mt-2';
+                    alertBox.innerHTML = `
+                        <i class="fa-solid fa-circle-check text-base flex-shrink-0"></i>
+                        <span>Thank you! Your message was submitted successfully.${remainingText}</span>
+                    `;
+                }
+
+                // 3. Floating Popup / Toast
+                showToast("✨ Message submitted successfully! Our team will get back to you soon.", "success");
+
+                form.reset();
+
+                // Revert button after 5 seconds
+                setTimeout(() => {
+                    btn.innerHTML = originalBtnHtml;
+                    btn.className = originalBtnClasses;
+                    if (alertBox) {
+                        setTimeout(() => { alertBox.className = 'hidden'; }, 5000);
+                    }
+                }, 5000);
+
+            } catch (err) {
+                console.error("Form submission error:", err);
+                btn.disabled = false;
+                btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold text-sm font-playful flex items-center justify-center space-x-2 transition-all";
+                btn.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                    <span>Submission Failed - Try Again</span>
+                `;
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-2xl text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 mt-2';
+                    alertBox.textContent = "Could not deliver message right now. Please check your internet connection or email teamikizstudio@gmail.com directly.";
+                }
+                showToast("⚠️ Could not send message. Please try again.", "error");
+
+                setTimeout(() => {
+                    btn.innerHTML = originalBtnHtml;
+                    btn.className = originalBtnClasses;
+                }, 4000);
+            }
+        }
+
+        /* Toast Popup Trigger */
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (type === 'success') {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-500 text-lg';
+            } else {
+                iconEl.className = 'fa-solid fa-triangle-exclamation text-rose-500 text-lg';
+            }
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4500);
+        }
+
+
+        /* =========================================================================
+           5. GENERIC & SPECIALTY MODALS LOGIC
+           ========================================================================= */
+        const APP_MODALS = ['videoModal', 'contactModal', 'imageModal', 'privacyModal', 'termsModal', 'kidsSafetyModal'];
+
+        function openModalById(id, e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModalById(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                const anyOpen = APP_MODALS.some(mId => {
+                    const el = document.getElementById(mId);
+                    return el && !el.classList.contains('hidden');
+                });
+                if (!anyOpen) {
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+
+        function openContactModal(e) {
+            openModalById('contactModal', e);
+        }
+
+        function openImageModal(imgSrc, title, desc) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('imageModalImg');
+            const titleEl = document.getElementById('imageModalTitle');
+            const descEl = document.getElementById('imageModalDesc');
+            if (img) img.src = imgSrc;
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = desc || '';
+            openModalById('imageModal');
+        }
+
+
+        /* =========================================================================
+           6. INITIALIZER & EVENT LISTENERS
+           ========================================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render immediately from initial server state if available
+            if (liveVideos.length > 0) renderVideos();
+            if (liveShorts.length > 0) renderShorts();
+
+            fetchChannelData();
+            initSwipeableReels();
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Theme Toggle Logic
+            const themeToggles = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')];
+            themeToggles.forEach(btn => {
+                if(btn) {
+                    btn.addEventListener('click', () => {
+                        document.documentElement.classList.toggle('dark');
+                    });
+                }
+            });
+
+            // Video Filter Buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.className = 'filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all';
+                    });
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-ikiz-blue text-white shadow-md transition-all';
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    renderVideos(filter, true);
+                });
+            });
+
+            // Shorts Horizontal Navigation Controls (Buttons)
+            const shortsContainer = document.getElementById('shortsContainer');
+            const prevBtn = document.getElementById('shortsPrev');
+            const nextBtn = document.getElementById('shortsNext');
+            if (prevBtn && shortsContainer) {
+                prevBtn.addEventListener('click', () => {
+                    shortsContainer.scrollBy({ left: -320, behavior: 'smooth' });
+                });
+            }
+            if (nextBtn && shortsContainer) {
+                nextBtn.addEventListener('click', () => {
+                    shortsContainer.scrollBy({ left: 320, behavior: 'smooth' });
+                });
+            }
+
+            // Modal Background Clicks for all modals
+            APP_MODALS.forEach(id => {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target.id === id) {
+                            if (id === 'videoModal') closeModal();
+                            else closeModalById(id);
+                        }
+                    });
+                }
+            });
+
+            // Reels Modal background click
+            const reelsModalEl = document.getElementById('reelsFeedModal');
+            if (reelsModalEl) {
+                reelsModalEl.addEventListener('click', (e) => {
+                    if (e.target.id === 'reelsFeedModal') {
+                        closeReelsFeed();
+                    }
+                });
+            }
+
+            // Keyboard navigation (ESC to close, Up/Down arrow to scroll reels)
+            document.addEventListener('keydown', (e) => {
+                const reelsModal = document.getElementById('reelsFeedModal');
+                const isReelsOpen = reelsModal && !reelsModal.classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    if (isReelsOpen) closeReelsFeed();
+                    closeModal();
+                    APP_MODALS.forEach(id => closeModalById(id));
+                } else if (isReelsOpen) {
+                    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        navigateReelSlide(1);
+                    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        navigateReelSlide(-1);
+                    }
+                } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    if (currentReelIndex !== -1) navigateReel(1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    if (currentReelIndex !== -1) navigateReel(-1);
+                }
+            });
+
+            // Check initial modal from server template or hash
+            const initialModal = "privacyModal";
+            if (initialModal) {
+                openModalById(initialModal);
+            } else {
+                const hash = window.location.hash;
+                if (hash === '#contact') openContactModal();
+                else if (hash === '#privacy') openModalById('privacyModal');
+                else if (hash === '#terms') openModalById('termsModal');
+                else if (hash === '#kids-safety') openModalById('kidsSafetyModal');
+            }
+        });
+    </script>
+</body>
+</html>
