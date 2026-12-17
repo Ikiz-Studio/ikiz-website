@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import os
 import sys
+import urllib.request
 from xml.sax.saxutils import escape as xml_escape
 
 from flask import Flask, render_template
@@ -109,6 +110,21 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def pick_webp_thumbnail(yt_id: str) -> str:
+    """Pick crispest YouTube WebP thumbnail <= 100 KB (sddefault 640x480, else hqdefault 480x360)."""
+    for variant in ("sddefault.webp", "hqdefault.webp"):
+        url = f"https://i.ytimg.com/vi_webp/{yt_id}/{variant}"
+        try:
+            req = urllib.request.Request(url, method="HEAD")
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                size = int(resp.headers.get("Content-Length", 0))
+                if size <= 100 * 1024:
+                    return url
+        except Exception:
+            continue
+    return f"https://i.ytimg.com/vi_webp/{yt_id}/hqdefault.webp"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sync", action="store_true", help="Refresh cache.json from YouTube before rendering")
@@ -127,7 +143,7 @@ def main() -> None:
     for v in raw_videos:
         vid = v.get("id")
         if vid:
-            v["thumbnail"] = f"https://i.ytimg.com/vi_webp/{vid}/mqdefault.webp"
+            v["thumbnail"] = pick_webp_thumbnail(vid)
 
     enriched = enrich_videos_for_web(raw_videos)
     slim_videos = slim_videos_for_json(enriched)
@@ -135,7 +151,7 @@ def main() -> None:
     for s in shorts:
         sid = s.get("id")
         if sid:
-            s["thumbnail"] = f"https://i.ytimg.com/vi_webp/{sid}/mqdefault.webp"
+            s["thumbnail"] = pick_webp_thumbnail(sid)
     counts = cache_data.get("counts") or {
         "videos": len(enriched),
         "shorts": len(shorts),

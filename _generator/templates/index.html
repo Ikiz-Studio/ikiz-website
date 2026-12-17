@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Preload Hero LCP Featured Thumbnail -->
-    <link rel="preload" as="image" href="{{ videos[0].thumbnail if videos and videos[0] else 'https://i.ytimg.com/vi_webp/ZhKdrsGPSWc/mqdefault.webp' }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ videos[0].thumbnail if videos and videos[0] else 'https://i.ytimg.com/vi_webp/ZhKdrsGPSWc/sddefault.webp' }}" fetchpriority="high">
 
     <!-- Favicon & Brand Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
@@ -281,7 +281,7 @@
                     <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl p-3 glass-panel animate-pulse-glow shadow-2xl">
                         <div id="heroFeaturedCard" role="button" tabindex="0" aria-label="Play featured episode: {{ videos[0].title if videos and videos[0] else 'Latest Episode' }}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHeroModal();}" class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer shadow-lg" onclick="openHeroModal()">
                             <!-- Hero Featured Thumbnail (Preloaded for optimal LCP) -->
-                            <img id="heroThumbnail" src="{{ videos[0].thumbnail if videos and videos[0] else 'https://i.ytimg.com/vi_webp/ZhKdrsGPSWc/mqdefault.webp' }}" alt="iKiz Featured Rhyme: {{ videos[0].title if videos and videos[0] else 'Latest Episode' }}" width="640" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img id="heroThumbnail" src="{{ videos[0].thumbnail if videos and videos[0] else 'https://i.ytimg.com/vi_webp/ZhKdrsGPSWc/sddefault.webp' }}" alt="iKiz Featured Rhyme: {{ videos[0].title if videos and videos[0] else 'Latest Episode' }}" width="640" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                             
                             <!-- Play Button Overlay -->
