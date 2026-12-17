@@ -8,9 +8,12 @@ import argparse
 from datetime import datetime, timezone
 import json
 import os
+import re
 import sys
 import urllib.request
 from xml.sax.saxutils import escape as xml_escape
+
+import requests
 
 from flask import Flask, render_template
 
@@ -31,14 +34,52 @@ def load_cache() -> dict:
         return json.load(f)
 
 
+def fetch_youtube_subscribers(channel_url: str) -> tuple[int | None, str | None]:
+    """Fallback HTML scrape for subscriber count when yt-dlp returns None."""
+    try:
+        resp = requests.get(
+            channel_url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+            cookies={"CONSENT": "YES+cb.20210328-17-p0.en+FX+678"},
+            timeout=10,
+        )
+        m = re.search(r"([0-9.,]+[KMB]?)\s+subscribers", resp.text, re.I)
+        if m:
+            raw = m.group(1).strip()
+            formatted = f"{raw} Subscribers"
+            num = None
+            try:
+                num = int(raw.replace(",", ""))
+            except ValueError:
+                pass
+            return num, formatted
+    except Exception:
+        pass
+    return None, None
+
+
 def sync_cache_from_youtube(cache_data: dict) -> dict:
     """Try refreshing cache.json from YouTube; keep existing cache if scrape fails."""
     known = {v.get("id"): v for v in (cache_data.get("videos") or []) if v.get("id")}
+    prev_channel = cache_data.get("channel") or {}
     try:
         fresh = fetch_channel_content(CHANNEL_URL, known_videos_by_id=known)
         if fresh and (fresh.get("videos") or fresh.get("shorts")):
+            ch = dict(fresh.get("channel") or prev_channel)
+            if not ch.get("followers_formatted"):
+                num, fmt = fetch_youtube_subscribers(CHANNEL_URL)
+                if fmt:
+                    ch["followers"] = num
+                    ch["followers_formatted"] = fmt
+                elif prev_channel.get("followers_formatted"):
+                    ch["followers"] = prev_channel.get("followers")
+                    ch["followers_formatted"] = prev_channel.get("followers_formatted")
+
             updated = {
-                "channel": fresh.get("channel") or cache_data.get("channel") or {},
+                "channel": ch,
                 "videos": fresh.get("videos") or cache_data.get("videos") or [],
                 "shorts": fresh.get("shorts") or cache_data.get("shorts") or [],
                 "counts": fresh.get("counts") or cache_data.get("counts") or {},
@@ -46,7 +87,7 @@ def sync_cache_from_youtube(cache_data: dict) -> dict:
             }
             with open(CACHE_PATH, "w", encoding="utf-8") as f:
                 json.dump(updated, f, indent=2, ensure_ascii=False)
-            print(f"Synced YouTube cache: {len(updated['videos'])} videos, {len(updated['shorts'])} shorts")
+            print(f"Synced YouTube cache: {len(updated['videos'])} videos, {len(updated['shorts'])} shorts, subs={ch.get('followers_formatted')}")
             return updated
     except Exception as exc:
         print(f"YouTube sync skipped (using existing cache.json): {exc}")
