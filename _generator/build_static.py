@@ -1,0 +1,191 @@
+"""
+build_static.py - Secret-free static site generator for ikiz.in (GitHub Pages + GitHub Actions).
+Usage:
+  python _generator/build_static.py          # Build static HTML/JSON/XML from cache.json
+  python _generator/build_static.py --sync   # Sync @IkizStudio via yt-dlp first, then build
+"""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+import sys
+from xml.sax.saxutils import escape as xml_escape
+
+from flask import Flask, render_template
+
+GEN_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(GEN_DIR)
+CACHE_PATH = os.path.join(GEN_DIR, "cache.json")
+
+sys.path.insert(0, GEN_DIR)
+from scraper import CHANNEL_URL, fetch_channel_content  # noqa: E402
+from seo_utils import SITE_URL, enrich_videos_for_web  # noqa: E402
+
+app = Flask(__name__, template_folder=os.path.join(GEN_DIR, "templates"))
+
+
+def load_cache() -> dict:
+    with open(CACHE_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sync_cache_from_youtube(cache_data: dict) -> dict:
+    """Try refreshing cache.json from YouTube; keep existing cache if scrape fails."""
+    known = {v.get("id"): v for v in (cache_data.get("videos") or []) if v.get("id")}
+    try:
+        fresh = fetch_channel_content(CHANNEL_URL, known_videos_by_id=known)
+        if fresh and (fresh.get("videos") or fresh.get("shorts")):
+            updated = {
+                "channel": fresh.get("channel") or cache_data.get("channel") or {},
+                "videos": fresh.get("videos") or cache_data.get("videos") or [],
+                "shorts": fresh.get("shorts") or cache_data.get("shorts") or [],
+                "counts": fresh.get("counts") or cache_data.get("counts") or {},
+                "last_updated": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            }
+            with open(CACHE_PATH, "w", encoding="utf-8") as f:
+                json.dump(updated, f, indent=2, ensure_ascii=False)
+            print(f"Synced YouTube cache: {len(updated['videos'])} videos, {len(updated['shorts'])} shorts")
+            return updated
+    except Exception as exc:
+        print(f"YouTube sync skipped (using existing cache.json): {exc}")
+    return cache_data
+
+
+def slim_videos_for_json(enriched_videos: list[dict]) -> list[dict]:
+    drop_keys = ("video_schema_json", "breadcrumb_schema_json", "description_paragraphs", "description")
+    return [{k: val for k, val in v.items() if k not in drop_keys} for v in enriched_videos]
+
+
+def write_text(rel_path: str, content: str) -> None:
+    target = os.path.join(ROOT_DIR, rel_path)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def build_sitemap(enriched_videos: list[dict]) -> str:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = [
+        {"loc": f"{SITE_URL}/", "lastmod": today, "changefreq": "daily", "priority": "1.0"},
+        {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
+        {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
+        {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
+        {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
+        {"loc": f"{SITE_URL}/terms", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
+    ]
+    for v in enriched_videos:
+        urls.append({
+            "loc": v["page_url"],
+            "lastmod": v.get("upload_date_iso") or today,
+            "changefreq": "weekly",
+            "priority": "0.85",
+            "thumbnail": v.get("thumbnail") or "",
+            "title": v.get("title") or "",
+            "description": v.get("seo_description") or v.get("title") or "",
+            "embed_url": v.get("embed_url") or "",
+        })
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
+    ]
+    for u in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{xml_escape(u['loc'])}</loc>")
+        lines.append(f"    <lastmod>{xml_escape(u['lastmod'])}</lastmod>")
+        lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
+        lines.append(f"    <priority>{u['priority']}</priority>")
+        if u.get("thumbnail") and u.get("embed_url"):
+            lines.append("    <video:video>")
+            lines.append(f"      <video:thumbnail_loc>{xml_escape(u['thumbnail'])}</video:thumbnail_loc>")
+            lines.append(f"      <video:title>{xml_escape(u['title'])}</video:title>")
+            lines.append(f"      <video:description>{xml_escape(u['description'][:2000])}</video:description>")
+            lines.append(f"      <video:player_loc>{xml_escape(u['embed_url'])}</video:player_loc>")
+            lines.append("    </video:video>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sync", action="store_true", help="Refresh cache.json from YouTube before rendering")
+    args = parser.parse_args()
+
+    cache_data = load_cache()
+    if args.sync:
+        cache_data = sync_cache_from_youtube(cache_data)
+
+    channel = cache_data.get("channel") or {}
+    enriched = enrich_videos_for_web(cache_data.get("videos") or [])
+    slim_videos = slim_videos_for_json(enriched)
+    shorts = cache_data.get("shorts") or []
+    counts = cache_data.get("counts") or {
+        "videos": len(enriched),
+        "shorts": len(shorts),
+        "total": len(enriched) + len(shorts),
+    }
+    payload = {
+        "channel": channel,
+        "videos": slim_videos,
+        "shorts": shorts,
+        "counts": counts,
+        "is_updating": False,
+    }
+    initial_data = json.dumps(payload)
+
+    with app.app_context():
+        for modal, out_rel in [
+            (None, "index.html"),
+            ("contact", os.path.join("contact", "index.html")),
+            ("privacy", os.path.join("privacy", "index.html")),
+            ("terms", os.path.join("terms", "index.html")),
+            ("kids-safety", os.path.join("kids-safety", "index.html")),
+        ]:
+            html_out = render_template(
+                "index.html",
+                initial_modal=modal,
+                channel=channel,
+                videos=slim_videos,
+                shorts=shorts,
+                counts=counts,
+                initial_data=initial_data,
+                site_url=SITE_URL,
+                google_site_verification="",
+            )
+            write_text(out_rel, html_out)
+
+        videos_list_html = render_template(
+            "videos_list.html",
+            videos=enriched,
+            site_url=SITE_URL,
+            google_site_verification="",
+        )
+        write_text(os.path.join("videos", "index.html"), videos_list_html)
+
+        for v in enriched:
+            page_path = v.get("page_path", "").strip("/")
+            if not page_path:
+                continue
+            related = [item for item in enriched if item.get("id") != v.get("id")][:6]
+            detail_html = render_template(
+                "video_detail.html",
+                video=v,
+                related_videos=related,
+                site_url=SITE_URL,
+                google_site_verification="",
+            )
+            write_text(os.path.join(page_path.replace("/", os.sep), "index.html"), detail_html)
+
+    write_text(os.path.join("data", "channel.json"), json.dumps(payload))
+    write_text(
+        "robots.txt",
+        f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+    )
+    write_text("sitemap.xml", build_sitemap(enriched))
+    print(f"Built static site: {len(enriched)} video pages, {len(shorts)} shorts.")
+
+
+if __name__ == "__main__":
+    main()

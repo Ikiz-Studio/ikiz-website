@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Nursery Rhymes, Lyrics &amp; Learning Videos | iKiz Studio</title>
+    <meta name="description" content="Explore all Bobo &amp; Zia 3D nursery rhymes, Hindi-English poems, phonics songs, and toddler learning videos with lyrics and parent notes from iKiz Studio.">
+    <link rel="canonical" href="{{ site_url }}/videos">
+    {% if google_site_verification %}
+    <meta name="google-site-verification" content="{{ google_site_verification }}">
+    {% endif %}
+
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=3">
+
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=3">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-playful { font-family: 'Fredoka', 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 136, 255, 0.15);
+        }
+        .dark .glass-panel {
+            background: rgba(22, 31, 56, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 left-0 w-full z-50 glass-panel shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center space-x-3 group py-1" aria-label="iKiz Studio Home">
+                    <picture>
+                        <source srcset="/static/images/rocket.webp" type="image/webp">
+                        <img src="/static/images/rocket.png" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow">
+                    </picture>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black tracking-wide font-playful leading-none">
+                            <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                        </span>
+                        <span class="text-xs font-bold tracking-widest text-ikiz-blue uppercase">studio</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <a href="/" class="hover:text-ikiz-blue transition-colors">Home</a>
+                    <a href="/videos" class="text-ikiz-blue font-bold">All Videos</a>
+                    <a href="/#shorts" class="hover:text-ikiz-blue transition-colors">Shorts</a>
+                    <a href="/#media" class="hover:text-ikiz-blue transition-colors">Gallery</a>
+                    <a href="/contact" class="hover:text-ikiz-blue transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm shadow-md">
+                        <i class="fa-brands fa-youtube text-base"></i>
+                        <span>Subscribe</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-10 text-center max-w-3xl mx-auto">
+            <span class="text-ikiz-orange text-sm font-bold tracking-widest uppercase font-playful">Complete Episode Library</span>
+            <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight mt-2 text-slate-900 dark:text-white">
+                Bobo &amp; Zia Videos, Rhymes &amp; Lyrics
+            </h1>
+            <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+                Browse every iKiz Studio nursery rhyme, Hindi-English song, and toddler learning episode with full parent notes and sing-along lyrics.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for v in videos %}
+            <article class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                <a href="{{ v.page_path }}" class="block relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                    <img src="{{ v.thumbnail }}" alt="{{ v.title }}" width="480" height="270" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-black/80 text-white text-xs font-mono">{{ v.duration }}</span>
+                </a>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-ikiz-blue/15 text-ikiz-blue text-[11px] font-bold">{{ v.age_group }}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-ikiz-orange/15 text-ikiz-orange text-[11px] font-bold uppercase">{{ v.category }}</span>
+                        </div>
+                        <h2 class="font-bold text-base font-playful line-clamp-2 group-hover:text-ikiz-blue transition-colors text-slate-900 dark:text-slate-100">
+                            <a href="{{ v.page_path }}">{{ v.title }}</a>
+                        </h2>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 line-clamp-2">{{ v.meta_description }}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>{{ v.views }}</span>
+                        <a href="{{ v.page_path }}" class="font-bold text-ikiz-blue hover:underline">Watch &amp; Lyrics →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="py-10 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <a href="/" class="flex items-center space-x-2">
+                <span class="text-lg font-black font-playful"><span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span></span>
+                <span class="text-xs font-bold text-ikiz-blue uppercase">studio</span>
+                <span class="text-xs">© 2026 iKiz Studio</span>
+            </a>
+            <div class="flex flex-wrap gap-5 text-xs font-medium">
+                <a href="/" class="hover:text-ikiz-blue">Home</a>
+                <a href="/privacy" class="hover:text-ikiz-blue">Privacy Policy</a>
+                <a href="/terms" class="hover:text-ikiz-blue">Terms of Service</a>
+                <a href="/kids-safety" class="hover:text-ikiz-blue">Kids Safety</a>
+                <a href="/contact" class="hover:text-ikiz-blue">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>
