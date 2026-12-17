@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://ikiz.in/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/5-magical-surprise-eggs-colors-for-kids</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kOgmvjR6f6M/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAjAg4D1FjHW1plPGkHJgw80eeaMg</video:thumbnail_loc>
+      <video:title>The 5 Magical Surprise Eggs 🥚🌈 | Fun Colors &amp; Surprise Toys for Kids | Bobo &amp; Zia</video:title>
+      <video:description>Open 5 Magical Surprise Eggs with Bobo &amp; Zia! Learn colors, Wheels on the Bus, Twinkle Twinkle, Finger Family, Cow Moo, and ABCD.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kOgmvjR6f6M</video:player_loc>
+      <video:duration>247</video:duration>
+      <video:publication_date>2026-12-12T10:00:08+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/acchi-aadatein-learn-good-habits-with-fun</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/wJgiwXrdrvU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLBpLqyBoRTp_r8Xx6a6wcmwKP2tqg</video:thumbnail_loc>
+      <video:title>Learn Good Habits with Fun! 🌟 | Good Habits for Kids | Bobo &amp; Zia | IKIZ Studio</video:title>
+      <video:description>Sing along to Learn Good Habits with Bobo &amp; Zia! Read full Hindi lyrics (उठो सुबह हो गई, ब्रश करो, नहाना, हेल्दी खाना) and parent tips.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/wJgiwXrdrvU</video:player_loc>
+      <video:duration>181</video:duration>
+      <video:publication_date>2026-12-07T19:00:18+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/twinkle-twinkle-little-star</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/svBPgOdQ2Gc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLBGCKaxMpRRk6SE5V5-_LR7p64zZg</video:thumbnail_loc>
+      <video:title>Twinkle Twinkle Little Star ⭐ | 3D Nursery Rhymes for Kids | iKiz Studio</video:title>
+      <video:description>Watch the full 5-verse Twinkle Twinkle Little Star 3D nursery rhyme with Bobo &amp; Zia! Read complete lyrics &amp; help toddlers relax at bedtime.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/svBPgOdQ2Gc</video:player_loc>
+      <video:duration>360</video:duration>
+      <video:publication_date>2026-11-27T18:26:11+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/wheels-on-the-bus-12-mins-full-version</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/1FoVUTMp7RM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLD0qVOTvZNGPbLdMRAnlA5rWsvKJw</video:thumbnail_loc>
+      <video:title>12 Mins Wheels on the Bus full version🚍 | Nursery Rhyme for Kids | Bobo &amp; Zia | IKIZ Studio</video:title>
+      <video:description>Sing along to iKiz Studio's 12-min Wheels on the Bus with Bobo &amp; Zia! Full lyrics including farm sounds, fruits, colors, traffic lights &amp; shapes.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/1FoVUTMp7RM</video:player_loc>
+      <video:duration>663</video:duration>
+      <video:publication_date>2026-11-22T15:01:15+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/wheels-on-the-bus-go-round-and-round</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ZhKdrsGPSWc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLD1oBP1qp4c511L-0shssP41PR4Bg</video:thumbnail_loc>
+      <video:title>Wheels On The Bus Go Round and Round 🚌 | Fun Kids Songs &amp; Nursery Rhymes</video:title>
+      <video:description>Watch Wheels On The Bus Go Round and Round with Bobo &amp; Zia! Read the exact iKiz Studio sing-along lyrics for toddlers and preschoolers.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ZhKdrsGPSWc</video:player_loc>
+      <video:duration>162</video:duration>
+      <video:publication_date>2026-11-16T20:23:30+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/60-mins-kids-learning-marathon</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/5yQ9MTp68jY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLBRf_S4fn9KEDdQ4M9BqMQIo2ZqqA</video:thumbnail_loc>
+      <video:title>60 Mins Kids Learning Marathon | 1 Hour non stop fun | ABC Phonics, Counting 1-10 &amp; Toddler Rhymes</video:title>
+      <video:description>1-hour non-stop kids learning marathon by iKiz Studio! Includes ABC phonics, Wheels on the Bus, Finger Family, 5 Puppies, Shapes, Colors &amp; Rabbit Coloring.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/5yQ9MTp68jY</video:player_loc>
+      <video:duration>4392</video:duration>
+      <video:publication_date>2026-11-14T11:53:04+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/ek-pyari-gaay-happy-little-cow-rhyme</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UMV236A7N6k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLBj7iDsruEWdzl_C0kOfM5rqljl6w</video:thumbnail_loc>
+      <video:title>Happy Little Cow| एक प्यारी गाय | Moo Moo Magic! 🐮| Fun Nursery Rhymes for Kids | IKIZ #studio</video:title>
+      <video:description>Watch Ek Pyari Gaay (एक प्यारी गाय) Happy Little Cow Hindi rhyme with Bobo &amp; Zia! Cute farm animation, friendship story, and learning fun.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/UMV236A7N6k</video:player_loc>
+      <video:duration>104</video:duration>
+      <video:publication_date>2026-10-31T16:30:35+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/22-mins-fun-learning-rhymes-compilation</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/enzu1UzR1ls/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLA5qwLq-yz7NsmefqoLHyjahTzv3w</video:thumbnail_loc>
+      <video:title>22 Mins of Fun Learning! 🚌 Wheels on the Bus, ABC Phonics &amp; Counting Songs</video:title>
+      <video:description>22 minutes of fun learning with Bobo &amp; Zia! Watch Wheels on the Bus Zoom Zoom, Finger Family, ABC Phonics, Colors, Shapes, Five Puppies &amp; Counting.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/enzu1UzR1ls</video:player_loc>
+      <video:duration>1362</video:duration>
+      <video:publication_date>2026-10-30T13:08:15+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/finger-family-song-where-are-you-mom</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/gAO1EAP3W9Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLBQ5e0SLfbdmMnLcN5-eA0XtMXfCQ</video:thumbnail_loc>
+      <video:title>Where Are You, Mom? 👩💕 | Finger Family Song for Kids | IKIZ Studio</video:title>
+      <video:description>Sing iKiz Studio's Finger Family Song (1 2 3 4 5 Finger Family Here With Me!) with Bobo &amp; Zia. Read full lyrics for toddler finger play.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/gAO1EAP3W9Y</video:player_loc>
+      <video:duration>111</video:duration>
+      <video:publication_date>2026-10-23T17:14:45+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/how-to-color-a-rabbit-learn-colors</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/KSNlcYC53zA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAPeZR2Ig2rhPkqbVb-Ad7tc8S5cA</video:thumbnail_loc>
+      <video:title>Rabbit Color | How to Color a Rabbit | Fun Color Learning for Kids #coloring #colors #rabbit #bunny</video:title>
+      <video:description>Color a cute rabbit (खरगोश / Bunny) with Pink, Yellow, Brown, Orange, Red &amp; Green in Hindi &amp; English! Creative kids art lesson by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/KSNlcYC53zA</video:player_loc>
+      <video:duration>298</video:duration>
+      <video:publication_date>2026-10-18T20:59:42+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/five-puppies-jumping-on-the-bed-english</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Uz2hZMURKFM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLA0IieSx_j9Ohu0csBx5xOzqei_Vg</video:thumbnail_loc>
+      <video:title>Five Puppies Jumping On The Bed (English) | Naughty Puppies | #kids #toddlers #rhymes  #learning</video:title>
+      <video:description>Watch Five Puppies Jumping On The Bed! Fun English counting nursery rhyme &amp; exact sing-along lyrics for toddlers by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Uz2hZMURKFM</video:player_loc>
+      <video:duration>99</video:duration>
+      <video:publication_date>2026-10-17T20:00:21+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/five-puppies-jumping-on-the-bed-hindi</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/-A5-nFuwYoc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAGi8jdMFT4kAuRFu9pUPhgZovCcw</video:thumbnail_loc>
+      <video:title>Five Puppies Jumping On The Bed (Hindi) | Naughty Puppies | #kids #toddlers #rhymes  #learning</video:title>
+      <video:description>Read &amp; sing Five Puppies Jumping On The Bed in Hindi (पाँच पप्पी कूद रहे थे बेड पर)! Fun Hindi counting rhyme by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-A5-nFuwYoc</video:player_loc>
+      <video:duration>165</video:duration>
+      <video:publication_date>2026-10-17T20:00:12+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/rain-rain-go-away-chali-jao-bobo-zia</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/C8PkE0D9bzo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLDytyn6jHYWrDj3DpCepkbyGLAXMA</video:thumbnail_loc>
+      <video:title>Rain Rain Go Away | Rain Rain Chali Jao | Rain Fun &amp; Masti with Bobo &amp; Zia | Kids Rhymes</video:title>
+      <video:description>Watch Rain Rain Go Away (Rain Rain Chali Jao) with Bobo &amp; Zia! Playful bilingual rainy-day nursery rhyme adventure by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/C8PkE0D9bzo</video:player_loc>
+      <video:duration>112</video:duration>
+      <video:publication_date>2026-10-03T10:22:30+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/mega-rhymes-bus-shapes-colors-jhula</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/qjKvf9vNQOE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAOC4Fd4UrlA4De790MMjTRTpTf5g</video:thumbnail_loc>
+      <video:title>Mega Rhymes | Wheels on the Bus Song | Fun Shapes Song for Kids | Colors | Let's Swing #झूला #jhula</video:title>
+      <video:description>Watch Mega Rhymes by iKiz Studio! Enjoy Wheels on the Bus Zoom Zoom, Let's Swing (आओ झूला झूलें), Colors &amp; 2D Shapes in one bundle.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/qjKvf9vNQOE</video:player_loc>
+      <video:duration>286</video:duration>
+      <video:publication_date>2026-10-01T14:05:29+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/aao-jhula-jhulen-lets-swing-jhula-song</loc>
+    <lastmod>2026-09-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/C-VH_aT0ebs/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAP4B06Bm_1SGHDWEW-dcXMj_ztSg</video:thumbnail_loc>
+      <video:title>Let's Swing! 🛝Aao jhula jhulen | Jhula Song | Nursery Rhymes for Toddlers #rhymes #झूला #jhula</video:title>
+      <video:description>Sing Let's Swing! Aao Jhula Jhulen (आओ बच्चों आओ ना, प्यारा झूला झूलो ना) with Bobo &amp; Zia. Read full Hindi lyrics for toddlers.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/C-VH_aT0ebs</video:player_loc>
+      <video:duration>127</video:duration>
+      <video:publication_date>2026-09-24T20:24:30+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/learn-colors-with-fun-for-toddlers</loc>
+    <lastmod>2026-09-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/G3LFGjbr1VU/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLCYpO6EfLdlxZM0xbijhoGJl35Vgg</video:thumbnail_loc>
+      <video:title>Learn Colors with Fun ! Color Recognition for Toddlers &amp; Preschoolers #rhymes</video:title>
+      <video:description>Teach Red, Yellow, Blue, Green, Purple, and Orange to toddlers &amp; preschoolers! Simple, visual color recognition lesson by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/G3LFGjbr1VU</video:player_loc>
+      <video:duration>140</video:duration>
+      <video:publication_date>2026-09-18T21:38:10+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/count-1-to-10-with-us-kids-learning</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/dJK9df3dSQw/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLDEChHfYqvcegTAkWJvQod_EdY6OQ</video:thumbnail_loc>
+      <video:title>Count 1 to 10 with Us! | Fun Early Learning Video for Kids.</video:title>
+      <video:description>Count from 1 to 10 and jump together with iKiz Studio! Read the sing-along jump &amp; count verses for active toddler math learning.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/dJK9df3dSQw</video:player_loc>
+      <video:duration>163</video:duration>
+      <video:publication_date>2026-09-13T07:00:38+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/fun-shapes-song-learn-2d-shapes</loc>
+    <lastmod>2026-09-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kumiRSCW3Ik/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLDje0Xw7pT0SQADZcRfyWt1QWpJzA</video:thumbnail_loc>
+      <video:title>Fun Shapes Song &amp; Lesson for Toddlers | Learn #2D Shapes Easily</video:title>
+      <video:description>Learn Circle, Rectangle, Oval, Square, Pentagon, Triangle &amp; Hexagon in under a minute! Catchy 2D shapes song for toddlers by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kumiRSCW3Ik</video:player_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-09-12T20:15:19+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/wheels-on-the-bus-zoom-zoom-zoom</loc>
+    <lastmod>2026-09-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Ln7nETNsf74/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLCOAYI4RdW_-3LU17SM5SkIRNsQyA</video:thumbnail_loc>
+      <video:title>Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! 🚌</video:title>
+      <video:description>Sing along: Shiny bright bus goes zoom, zoom, zoom! Read the exact Bobo &amp; Zia Wheels on the Bus Kids Song lyrics at iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Ln7nETNsf74</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-09-12T07:00:23+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/fun-shapes-song-2d-shapes-lesson</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/zXPVdWta7eA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLDVXu-7mJhAqNG-_TaW5Aof6-YnSg</video:thumbnail_loc>
+      <video:title>Fun Shapes Song &amp; Lesson for Toddlers | Learn #2D Shapes Easily</video:title>
+      <video:description>Easy 2D Shapes song covering Circle, Rectangle, Oval, Square, Pentagon, Triangle &amp; Hexagon for toddlers and preschoolers by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/zXPVdWta7eA</video:player_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-09-10T21:19:57+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ikiz.in/videos/abc-song-for-kids-alphabet-phonics</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/pAaF1aznB5k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&amp;rs=AOn4CLAwCTQ6I1km_3rBUyQnYmeoX646gw</video:thumbnail_loc>
+      <video:title>ABC Song for Kids | Learn the Alphabet &amp; Phonics | #nurseryrhymes</video:title>
+      <video:description>Sing A is for Apple to Z is for Zebra! Read full A-to-Z ABC Phonics Song lyrics for toddlers and preschoolers by iKiz Studio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/pAaF1aznB5k</video:player_loc>
+      <video:duration>197</video:duration>
+      <video:publication_date>2026-09-10T21:19:18+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+</urlset>
