@@ -25,6 +25,10 @@
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
 
+    {% if videos_list_schema_json %}
+    <script type="application/ld+json">{{ videos_list_schema_json | safe }}</script>
+    {% endif %}
+
     <style>
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, .font-playful { font-family: 'Fredoka', 'Inter', sans-serif; }
@@ -50,7 +54,7 @@
                 <a href="/" class="flex items-center space-x-3 group py-1" aria-label="iKiz Studio Home">
                     <picture>
                         <source srcset="/static/images/rocket.webp" type="image/webp">
-                        <img src="/static/images/rocket.png" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow">
+                        <img src="/static/images/rocket.webp" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow">
                     </picture>
                     <div class="flex flex-col">
                         <span class="text-2xl font-black tracking-wide font-playful leading-none">

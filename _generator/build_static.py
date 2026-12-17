@@ -135,6 +135,92 @@ def main() -> None:
     }
     initial_data = json.dumps(payload)
 
+    org_id = f"{SITE_URL}/#organization"
+    website_id = f"{SITE_URL}/#website"
+    home_schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": org_id,
+                "name": "iKiz Studio",
+                "url": f"{SITE_URL}/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{SITE_URL}/static/images/logo.webp",
+                },
+                "email": "teamikizstudio@gmail.com",
+                "sameAs": [CHANNEL_URL],
+            },
+            {
+                "@type": "WebSite",
+                "@id": website_id,
+                "url": f"{SITE_URL}/",
+                "name": "iKiz Studio",
+                "description": "3D animated nursery rhymes, Hindi-English poems, phonics songs, and kids learning videos with Bobo & Zia.",
+                "publisher": {"@id": org_id},
+            },
+            {
+                "@type": "WebPage",
+                "@id": f"{SITE_URL}/#webpage",
+                "url": f"{SITE_URL}/",
+                "name": "iKiz Studio | 3D Nursery Rhymes, Lyrics & Kids Learning Hub",
+                "isPartOf": {"@id": website_id},
+                "about": {"@id": org_id},
+                "inLanguage": "en",
+            },
+            {
+                "@type": "ItemList",
+                "name": "Latest iKiz Studio Videos",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": idx + 1,
+                        "url": v["page_url"],
+                        "name": v.get("title") or "",
+                    }
+                    for idx, v in enumerate(enriched[:12])
+                ],
+            },
+        ],
+    }
+    home_schema_json = json.dumps(home_schema, ensure_ascii=False)
+
+    videos_list_schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "url": f"{SITE_URL}/videos",
+                "name": "Kids Nursery Rhymes, Lyrics & Learning Videos | iKiz Studio",
+                "isPartOf": {"@id": website_id},
+                "inLanguage": "en",
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Videos", "item": f"{SITE_URL}/videos"},
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "name": "All iKiz Studio Nursery Rhymes & Learning Videos",
+                "numberOfItems": len(enriched),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": idx + 1,
+                        "url": v["page_url"],
+                        "name": v.get("title") or "",
+                    }
+                    for idx, v in enumerate(enriched)
+                ],
+            },
+        ],
+    }
+    videos_list_schema_json = json.dumps(videos_list_schema, ensure_ascii=False)
+
     with app.app_context():
         for modal, out_rel in [
             (None, "index.html"),
@@ -153,6 +239,7 @@ def main() -> None:
                 initial_data=initial_data,
                 site_url=SITE_URL,
                 google_site_verification="",
+                home_schema_json=home_schema_json,
             )
             write_text(out_rel, html_out)
 
@@ -161,6 +248,7 @@ def main() -> None:
             videos=enriched,
             site_url=SITE_URL,
             google_site_verification="",
+            videos_list_schema_json=videos_list_schema_json,
         )
         write_text(os.path.join("videos", "index.html"), videos_list_html)
 
@@ -175,6 +263,7 @@ def main() -> None:
                 related_videos=related,
                 site_url=SITE_URL,
                 google_site_verification="",
+                home_schema_json=home_schema_json,
             )
             write_text(os.path.join(page_path.replace("/", os.sep), "index.html"), detail_html)
 
