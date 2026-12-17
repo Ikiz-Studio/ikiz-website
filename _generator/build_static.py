@@ -12,75 +12,17 @@ import sys
 from xml.sax.saxutils import escape as xml_escape
 
 from flask import Flask, render_template
-from PIL import Image
 
 GEN_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(GEN_DIR)
 CACHE_PATH = os.path.join(GEN_DIR, "cache.json")
 
 sys.path.insert(0, GEN_DIR)
+from compress_images import compress_directory  # noqa: E402
 from scraper import CHANNEL_URL, fetch_channel_content  # noqa: E402
 from seo_utils import SITE_URL, enrich_videos_for_web  # noqa: E402
 
 app = Flask(__name__, template_folder=os.path.join(GEN_DIR, "templates"))
-
-
-def compress_site_images(max_kb: int = 100) -> None:
-    """
-    Automatically convert new JPG/PNG assets to WebP and losslessly/visually-losslessly
-    optimize images in static/images without inflating already-compressed files.
-    """
-    img_root = os.path.join(ROOT_DIR, "static", "images")
-    if not os.path.isdir(img_root):
-        return
-
-    icon_names = {"favicon.png", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "logo.png"}
-    converted = 0
-    optimized = 0
-
-    for root, _, files in os.walk(img_root):
-        for fname in files:
-            path = os.path.join(root, fname)
-            lower = fname.lower()
-            ext = os.path.splitext(lower)[1]
-
-            if ext in (".jpg", ".jpeg", ".png") and lower not in icon_names:
-                webp_path = os.path.splitext(path)[0] + ".webp"
-                with Image.open(path) as im:
-                    mode = "RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB"
-                    im = im.convert(mode)
-                    im.save(webp_path, format="WEBP", quality=90, method=6)
-                os.remove(path)
-                converted += 1
-            elif ext == ".png" and lower in icon_names:
-                orig_size = os.path.getsize(path)
-                if orig_size > max_kb * 1024:
-                    tmp_path = path + ".tmp.png"
-                    with Image.open(path) as im:
-                        im = im.convert("RGBA")
-                        q = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE)
-                        q.save(tmp_path, format="PNG", optimize=True)
-                    if os.path.getsize(tmp_path) < orig_size:
-                        os.replace(tmp_path, path)
-                        optimized += 1
-                    else:
-                        os.remove(tmp_path)
-            elif ext == ".webp":
-                orig_size = os.path.getsize(path)
-                if orig_size > max_kb * 1024:
-                    tmp_path = path + ".tmp.webp"
-                    with Image.open(path) as im:
-                        mode = "RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB"
-                        im = im.convert(mode)
-                        im.save(tmp_path, format="WEBP", quality=88, method=6)
-                    if os.path.getsize(tmp_path) < orig_size:
-                        os.replace(tmp_path, path)
-                        optimized += 1
-                    else:
-                        os.remove(tmp_path)
-
-    if converted or optimized:
-        print(f"Image compression: {converted} converted to WebP, {optimized} optimized.")
 
 
 def load_cache() -> dict:
@@ -171,6 +113,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sync", action="store_true", help="Refresh cache.json from YouTube before rendering")
     args = parser.parse_args()
+
+    compressed = compress_directory(os.path.join(ROOT_DIR, "static", "images"))
+    for item in compressed:
+        print("Auto-compressed:", item)
 
     cache_data = load_cache()
     if args.sync:
@@ -332,7 +278,6 @@ def main() -> None:
         f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n",
     )
     write_text("sitemap.xml", build_sitemap(enriched))
-    compress_site_images()
     print(f"Built static site: {len(enriched)} video pages, {len(shorts)} shorts.")
 
 
