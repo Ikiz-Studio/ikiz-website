@@ -123,9 +123,19 @@ def main() -> None:
         cache_data = sync_cache_from_youtube(cache_data)
 
     channel = cache_data.get("channel") or {}
-    enriched = enrich_videos_for_web(cache_data.get("videos") or [])
+    raw_videos = cache_data.get("videos") or []
+    for v in raw_videos:
+        vid = v.get("id")
+        if vid:
+            v["thumbnail"] = f"https://i.ytimg.com/vi_webp/{vid}/mqdefault.webp"
+
+    enriched = enrich_videos_for_web(raw_videos)
     slim_videos = slim_videos_for_json(enriched)
     shorts = cache_data.get("shorts") or []
+    for s in shorts:
+        sid = s.get("id")
+        if sid:
+            s["thumbnail"] = f"https://i.ytimg.com/vi_webp/{sid}/mqdefault.webp"
     counts = cache_data.get("counts") or {
         "videos": len(enriched),
         "shorts": len(shorts),
