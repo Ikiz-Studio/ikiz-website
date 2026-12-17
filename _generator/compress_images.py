@@ -1,13 +1,13 @@
 """
-compress_images.py - Automatic high-quality image compression targeting <= 50 KB.
+compress_images.py - Automatic high-quality image compression targeting <= 100 KB.
 Preserves visual quality by trying lossless/high-quality WebP first, then binary-searching
-the highest quality (and gentle dimension scaling only if needed) to stay under 50 KB.
+the highest quality (and gentle dimension scaling only if needed) to stay under 100 KB.
 """
 import io
 import os
 from PIL import Image
 
-MAX_BYTES = 50 * 1024  # 50 KB
+MAX_BYTES = 100 * 1024  # 100 KB
 
 
 def _encode_webp(im: Image.Image, quality: int, lossless: bool = False) -> bytes:
@@ -94,7 +94,7 @@ def compress_directory(images_dir: str, max_bytes: int = MAX_BYTES) -> list[str]
                             f.write(data)
                         updated.append(f"{fname}: {orig_size/1024:.1f}KB -> {len(data)/1024:.1f}KB")
                 else:
-                    # Convert oversized JPG/JPEG to WebP <= 50KB
+                    # Convert oversized JPG/JPEG to WebP <= 100KB
                     webp_path = os.path.splitext(path)[0] + ".webp"
                     data = _compress_webp_bytes(im, max_bytes=max_bytes)
                     with open(webp_path, "wb") as f:
@@ -112,4 +112,4 @@ if __name__ == "__main__":
     for line in changes:
         print("Compressed:", line)
     if not changes:
-        print("All images are already <= 50 KB.")
+        print("All images are already <= 100 KB.")
