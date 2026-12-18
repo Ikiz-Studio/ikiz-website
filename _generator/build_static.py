@@ -62,14 +62,19 @@ def fetch_youtube_subscribers(channel_url: str) -> tuple[int | None, str | None]
 
 
 def _merge_by_id(fresh_items: list[dict], prev_items: list[dict]) -> list[dict]:
-    """Merge fresh YouTube items with previous cache by id so partial scrapes never drop items."""
+    """Merge fresh YouTube items with previous cache by id, preserving non-empty fields."""
+    prev_by_id = {p.get("id"): p for p in (prev_items or []) if p.get("id")}
     merged: list[dict] = []
     seen: set[str] = set()
     for item in fresh_items or []:
         item_id = item.get("id")
         if item_id and item_id not in seen:
             seen.add(item_id)
-            merged.append(item)
+            combined = dict(prev_by_id.get(item_id) or {})
+            for k, val in item.items():
+                if val not in (None, "", []):
+                    combined[k] = val
+            merged.append(combined)
     for item in prev_items or []:
         item_id = item.get("id")
         if item_id and item_id not in seen:
@@ -87,15 +92,15 @@ def sync_cache_from_youtube(cache_data: dict) -> dict:
     try:
         fresh = fetch_channel_content(CHANNEL_URL, known_videos_by_id=known)
         if fresh and (fresh.get("videos") or fresh.get("shorts")):
-            ch = dict(fresh.get("channel") or prev_channel)
-            if not ch.get("followers_formatted"):
+            ch = dict(prev_channel)
+            for k, val in (fresh.get("channel") or {}).items():
+                if val not in (None, ""):
+                    ch[k] = val
+            if not (fresh.get("channel") or {}).get("followers_formatted"):
                 num, fmt = fetch_youtube_subscribers(CHANNEL_URL)
                 if fmt:
                     ch["followers"] = num
                     ch["followers_formatted"] = fmt
-                elif prev_channel.get("followers_formatted"):
-                    ch["followers"] = prev_channel.get("followers")
-                    ch["followers_formatted"] = prev_channel.get("followers_formatted")
 
             videos = _merge_by_id(fresh.get("videos") or [], prev_videos)
             shorts = _merge_by_id(fresh.get("shorts") or [], prev_shorts)
