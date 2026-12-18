@@ -61,9 +61,28 @@ def fetch_youtube_subscribers(channel_url: str) -> tuple[int | None, str | None]
     return None, None
 
 
+def _merge_by_id(fresh_items: list[dict], prev_items: list[dict]) -> list[dict]:
+    """Merge fresh YouTube items with previous cache by id so partial scrapes never drop items."""
+    merged: list[dict] = []
+    seen: set[str] = set()
+    for item in fresh_items or []:
+        item_id = item.get("id")
+        if item_id and item_id not in seen:
+            seen.add(item_id)
+            merged.append(item)
+    for item in prev_items or []:
+        item_id = item.get("id")
+        if item_id and item_id not in seen:
+            seen.add(item_id)
+            merged.append(item)
+    return merged
+
+
 def sync_cache_from_youtube(cache_data: dict) -> dict:
-    """Try refreshing cache.json from YouTube; keep existing cache if scrape fails."""
-    known = {v.get("id"): v for v in (cache_data.get("videos") or []) if v.get("id")}
+    """Try refreshing cache.json from YouTube; preserve existing items if scrape is partial."""
+    prev_videos = cache_data.get("videos") or []
+    prev_shorts = cache_data.get("shorts") or []
+    known = {v.get("id"): v for v in prev_videos if v.get("id")}
     prev_channel = cache_data.get("channel") or {}
     try:
         fresh = fetch_channel_content(CHANNEL_URL, known_videos_by_id=known)
@@ -78,11 +97,17 @@ def sync_cache_from_youtube(cache_data: dict) -> dict:
                     ch["followers"] = prev_channel.get("followers")
                     ch["followers_formatted"] = prev_channel.get("followers_formatted")
 
+            videos = _merge_by_id(fresh.get("videos") or [], prev_videos)
+            shorts = _merge_by_id(fresh.get("shorts") or [], prev_shorts)
             updated = {
                 "channel": ch,
-                "videos": fresh.get("videos") or cache_data.get("videos") or [],
-                "shorts": fresh.get("shorts") or cache_data.get("shorts") or [],
-                "counts": fresh.get("counts") or cache_data.get("counts") or {},
+                "videos": videos,
+                "shorts": shorts,
+                "counts": {
+                    "videos": len(videos),
+                    "shorts": len(shorts),
+                    "total": len(videos) + len(shorts),
+                },
                 "last_updated": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
             }
             with open(CACHE_PATH, "w", encoding="utf-8") as f:
