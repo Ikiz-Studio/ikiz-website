@@ -359,7 +359,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 229,
-      "views": "229 views"
+      "views": "229 views",
+      "upload_date": "2026-12-10T18:00:04+05:30"
     },
     {
       "id": "Qivk4jvtcOw",
@@ -371,7 +372,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 302,
-      "views": "302 views"
+      "views": "302 views",
+      "upload_date": "2026-12-09T18:00:34+05:30"
     },
     {
       "id": "UCpIx_njEo4",
@@ -383,7 +385,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 44,
-      "views": "44 views"
+      "views": "44 views",
+      "upload_date": "2026-12-08T07:00:20+05:30"
     },
     {
       "id": "0aUT0ZyIPB8",
@@ -395,7 +398,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 31,
-      "views": "31 views"
+      "views": "31 views",
+      "upload_date": "2026-12-07T19:00:35+05:30"
     },
     {
       "id": "JBhpDSOamdc",
@@ -407,7 +411,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 53,
-      "views": "53 views"
+      "views": "53 views",
+      "upload_date": "2026-12-04T18:36:02+05:30"
     },
     {
       "id": "KHBG3CSyP6Y",
@@ -419,7 +424,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 50,
-      "views": "50 views"
+      "views": "50 views",
+      "upload_date": "2026-12-01T23:17:01+05:30"
     },
     {
       "id": "SfqWc2USk6E",
@@ -431,7 +437,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 32,
-      "views": "32 views"
+      "views": "32 views",
+      "upload_date": "2026-11-08T14:51:55+05:30"
     },
     {
       "id": "SGZD4FIoCY4",
@@ -443,7 +450,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 50,
-      "views": "50 views"
+      "views": "50 views",
+      "upload_date": "2026-11-07T11:26:49+05:30"
     },
     {
       "id": "BB14cY9f9Q0",
@@ -455,7 +463,8 @@
       "duration_seconds": null,
       "duration": "0:30",
       "views_raw": 45,
-      "views": "45 views"
+      "views": "45 views",
+      "upload_date": "2026-11-07T11:26:42+05:30"
     },
     {
       "id": "24Xngx_jQsY",
@@ -715,5 +724,5 @@
     "shorts": 30,
     "total": 51
   },
-  "last_updated": "2026-12-18T17:09:43.958706Z"
+  "last_updated": "2026-12-18T17:11:41.677168Z"
 }

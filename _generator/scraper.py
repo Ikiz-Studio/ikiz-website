@@ -287,10 +287,11 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
             continue
         views_raw = _parse_view_count_text(views_text) or (rss_map.get(sid) or {}).get("views_raw")
         views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "0 views")
+        rss_info = rss_map.get(sid) or {}
         shorts.append({
             "id": sid,
             "type": "short",
-            "title": title or (rss_map.get(sid) or {}).get("title") or "iKiz Short",
+            "title": title or rss_info.get("title") or "iKiz Short",
             "url": f"https://www.youtube.com/shorts/{sid}",
             "embed_url": f"https://www.youtube.com/embed/{sid}?autoplay=1",
             "thumbnail": f"https://i.ytimg.com/vi_webp/{sid}/sddefault.webp",
@@ -298,6 +299,7 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
             "duration": "0:30",
             "views_raw": views_raw,
             "views": views_fmt,
+            "upload_date": rss_info.get("upload_date") or "",
         })
 
     channel = {
