@@ -103,6 +103,8 @@ def sync_cache_from_youtube(cache_data: dict) -> dict:
                     ch["followers_formatted"] = fmt
 
             videos = _merge_by_id(fresh.get("videos") or [], prev_videos)
+            # Keep videos strictly ordered newest-first by upload_date (preserving order when None)
+            videos.sort(key=lambda v: str(v.get("upload_date") or ""), reverse=True)
             shorts = _merge_by_id(fresh.get("shorts") or [], prev_shorts)
             updated = {
                 "channel": ch,
