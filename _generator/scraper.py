@@ -1,20 +1,27 @@
 """
-scraper.py - YouTube channel video & shorts extractor using yt-dlp
-Tailored for @IkizStudio.
+scraper.py - Direct YouTube channel video & shorts extractor (no yt-dlp, no YouTube Data API v3).
+Uses YouTube's public RSS feed + ytInitialData JSON embedded in @IkizStudio/videos and /shorts.
 """
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 import json
 import logging
 import os
 import re
+import xml.etree.ElementTree as ET
 import requests
-import yt_dlp
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-CHANNEL_URL = os.environ.get("CHANNEL_URL", "https://www.youtube.com/@IkizStudio")
+CHANNEL_URL = os.environ.get("CHANNEL_URL", "https://www.youtube.com/@IkizStudio").rstrip("/")
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "UCE0Vcx2GvRCMy3pWxZnwIrQ")
+IST = timezone(timedelta(hours=5, minutes=30))
+
+_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+_COOKIES = {"CONSENT": "YES+cb.20210328-17-p0.en+FX+678"}
 
 
 def format_views(count):
@@ -25,7 +32,6 @@ def format_views(count):
         count = int(count)
     except (ValueError, TypeError):
         return str(count)
-
     if count >= 1_000_000_000:
         return f"{count / 1_000_000_000:.1f}B"
     if count >= 1_000_000:
@@ -70,16 +76,6 @@ def format_iso_duration(seconds):
     return out
 
 
-def get_best_thumbnail(thumbnails, video_id):
-    """Find highest resolution thumbnail or fallback to standard YouTube URL."""
-    if thumbnails and isinstance(thumbnails, list):
-        for thumb in reversed(thumbnails):
-            url = thumb.get("url")
-            if url:
-                return url
-    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-
-
 def detect_category(title):
     """Classify video into categories matching user UI filters."""
     t = (title or "").lower()
@@ -95,320 +91,226 @@ def _parse_view_count_text(text: str) -> int | None:
     if not text:
         return None
     lower = text.lower()
-    matches = re.findall(
-        r"(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|[kmb])?\s+views?\b",
-        lower,
-    )
-    if matches:
-        num_str, unit = matches[-1]
-        try:
-            val = float(num_str.replace(",", ""))
-            mult = {
-                "k": 1_000,
-                "thousand": 1_000,
-                "m": 1_000_000,
-                "million": 1_000_000,
-                "b": 1_000_000_000,
-                "billion": 1_000_000_000,
-            }.get(unit or "", 1)
-            return int(round(val * mult))
-        except (ValueError, TypeError):
-            return None
-    if re.search(r"\bno views?\b", lower):
-        return 0
-    return None
-
-
-def fetch_shorts_view_counts(base_url: str) -> dict[str, int]:
-    """
-    Fetch view counts for Shorts from YouTube's /shorts tab ytInitialData.
-    Used as fallback when yt-dlp extract_flat omits view_count on shortsLockupViewModel.
-    """
-    counts: dict[str, int] = {}
+    matches = re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|[kmb])?\s+views?\b", lower)
+    if not matches:
+        return None
+    num_str, unit = matches[-1]
     try:
-        headers = {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-            ),
-            "Accept-Language": "en-US,en;q=0.9",
-        }
-        resp = requests.get(
-            f"{base_url}/shorts",
-            headers=headers,
-            cookies={"CONSENT": "YES+1"},
-            timeout=15,
-        )
+        val = float(num_str.replace(",", ""))
+        mult = {"k": 1_000, "thousand": 1_000, "m": 1_000_000, "million": 1_000_000, "b": 1_000_000_000, "billion": 1_000_000_000}.get(unit or "", 1)
+        return int(round(val * mult))
+    except (ValueError, TypeError):
+        return None
+
+
+def _parse_duration_text(text: str) -> tuple[int | None, str]:
+    """Parse '12:05' or '1:02:10' into (seconds, formatted)."""
+    if not text:
+        return None, ""
+    parts = [p.strip() for p in text.strip().split(":")]
+    try:
+        nums = [int(p) for p in parts]
+        if len(nums) == 2:
+            sec = nums[0] * 60 + nums[1]
+            return sec, f"{nums[0]:02d}:{nums[1]:02d}"
+        if len(nums) == 3:
+            sec = nums[0] * 3600 + nums[1] * 60 + nums[2]
+            return sec, f"{nums[0]}:{nums[1]:02d}:{nums[2]:02d}"
+    except ValueError:
+        pass
+    return None, text.strip()
+
+
+def _text_from_runs(obj) -> str:
+    if isinstance(obj, dict):
+        if "simpleText" in obj:
+            return str(obj["simpleText"])
+        if "runs" in obj:
+            return "".join(str(r.get("text", "")) for r in obj["runs"])
+    return ""
+
+
+def _fetch_rss_metadata(channel_id: str) -> dict[str, dict]:
+    """Fetch latest 15 uploads from YouTube's official Atom RSS feed."""
+    out: dict[str, dict] = {}
+    try:
+        resp = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", timeout=10)
         if resp.status_code != 200:
-            return counts
-        m = re.search(r"var ytInitialData = (\{.*?\});</script>", resp.text)
-        if not m:
-            return counts
-        data = json.loads(m.group(1))
-
-        def walk(obj):
-            if isinstance(obj, dict):
-                if "shortsLockupViewModel" in obj:
-                    item = obj["shortsLockupViewModel"]
-                    vid = (
-                        item.get("onTap", {})
-                        .get("innertubeCommand", {})
-                        .get("reelWatchEndpoint", {})
-                        .get("videoId")
-                    )
-                    if not vid:
-                        eid = item.get("entityId", "")
-                        if eid.startswith("shorts-shelf-item-"):
-                            vid = eid[len("shorts-shelf-item-"):]
-                    if vid:
-                        sec = (item.get("overlayMetadata", {}).get("secondaryText") or {}).get("content") or ""
-                        parsed = _parse_view_count_text(sec)
-                        if parsed is None:
-                            parsed = _parse_view_count_text(item.get("accessibilityText") or "")
-                        if parsed is not None:
-                            counts[vid] = parsed
-                for v in obj.values():
-                    walk(v)
-            elif isinstance(obj, list):
-                for v in obj:
-                    walk(v)
-
-        walk(data)
-        logger.info("Extracted view counts for %d shorts from ytInitialData", len(counts))
-    except Exception as e:
-        logger.warning("Fallback shorts view count fetch failed: %s", e)
-    return counts
-
-
-IST_TZ = timezone(timedelta(hours=5, minutes=30))
-
-
-def _normalize_iso_ist(raw_date: str | None) -> tuple[str | None, str | None]:
-    """Convert ISO timestamp to +05:30 IST ISO string and a readable short date."""
-    if not raw_date:
-        return None, None
-    try:
-        clean = raw_date.strip()
-        if clean.endswith("Z"):
-            clean = clean[:-1] + "+00:00"
-        dt = datetime.fromisoformat(clean)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=IST_TZ)
-        else:
-            dt = dt.astimezone(IST_TZ)
-        return dt.isoformat(timespec="seconds"), dt.strftime("%b %d, %Y")
-    except Exception:
-        return None, None
-
-
-def fetch_video_watch_metadata(video_id: str) -> dict:
-    """Fetch uploadDate and full YouTube description for a single watch page."""
-    meta = {"upload_date": None, "date_display": None, "description": ""}
-    try:
-        headers = {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-            ),
-            "Accept-Language": "en-US,en;q=0.9",
+            return out
+        root = ET.fromstring(resp.text)
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+            "media": "http://search.yahoo.com/mrss/",
         }
-        resp = requests.get(
-            f"https://www.youtube.com/watch?v={video_id}",
-            headers=headers,
-            cookies={"CONSENT": "YES+1"},
-            timeout=12,
-        )
-        if resp.status_code != 200:
-            return meta
-        html_text = resp.text
-
-        m_date = (
-            re.search(r'<meta itemprop="uploadDate" content="([^"]+)"', html_text)
-            or re.search(r'"uploadDate":"([^"]+)"', html_text)
-            or re.search(r'"publishDate":"([^"]+)"', html_text)
-        )
-        if m_date:
-            iso_ist, readable = _normalize_iso_ist(m_date.group(1))
-            meta["upload_date"] = iso_ist
-            meta["date_display"] = readable
-
-        m_desc = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"', html_text)
-        if m_desc:
-            try:
-                meta["description"] = json.loads(f'"{m_desc.group(1)}"').strip()
-            except Exception:
-                pass
-    except Exception as e:
-        logger.debug("Watch metadata fetch failed for %s: %s", video_id, e)
-    return meta
-
-
-def enrich_videos_metadata(videos: list[dict], known_by_id: dict | None = None) -> list[dict]:
-    """
-    Populate upload_date and description for videos using cached values first,
-    fetching watch pages in parallel only for newly discovered/missing videos.
-    """
-    known = known_by_id or {}
-    to_fetch = []
-    for v in videos:
-        vid = v.get("id")
-        prev = known.get(vid) if vid else None
-        if prev and prev.get("upload_date") and prev.get("description"):
-            v["upload_date"] = prev["upload_date"]
-            v["date"] = prev.get("date") or v.get("date", "Recent release")
-            v["description"] = prev["description"]
-        elif vid:
-            to_fetch.append(v)
-
-    if to_fetch:
-        logger.info("Fetching watch metadata (uploadDate & description) for %d video(s)", len(to_fetch))
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            futures = {pool.submit(fetch_video_watch_metadata, v["id"]): v for v in to_fetch}
-            for fut in as_completed(futures):
-                v = futures[fut]
+        for entry in root.findall("atom:entry", ns):
+            vid_el = entry.find("yt:videoId", ns)
+            if vid_el is None or not vid_el.text:
+                continue
+            vid = vid_el.text.strip()
+            pub_el = entry.find("atom:published", ns)
+            pub_iso = ""
+            date_str = ""
+            if pub_el is not None and pub_el.text:
                 try:
-                    info = fut.result()
-                    if info.get("upload_date"):
-                        v["upload_date"] = info["upload_date"]
-                    if info.get("date_display"):
-                        v["date"] = info["date_display"]
-                    if info.get("description"):
-                        v["description"] = info["description"]
-                except Exception:
-                    pass
-    return videos
+                    dt = datetime.fromisoformat(pub_el.text.replace("Z", "+00:00")).astimezone(IST)
+                    pub_iso = dt.isoformat()
+                    date_str = dt.strftime("%b %d, %Y")
+                except ValueError:
+                    pub_iso = pub_el.text
+            desc = ""
+            group = entry.find("media:group", ns)
+            views_raw = None
+            if group is not None:
+                desc_el = group.find("media:description", ns)
+                if desc_el is not None and desc_el.text:
+                    desc = desc_el.text.strip()
+                comm = group.find("media:community", ns)
+                if comm is not None:
+                    stats = comm.find("media:statistics", ns)
+                    if stats is not None and stats.attrib.get("views"):
+                        try:
+                            views_raw = int(stats.attrib["views"])
+                        except ValueError:
+                            pass
+            out[vid] = {
+                "title": (entry.findtext("atom:title", default="", namespaces=ns) or "").strip(),
+                "upload_date": pub_iso,
+                "date": date_str,
+                "description": desc,
+                "views_raw": views_raw,
+            }
+    except Exception as exc:
+        logger.warning("RSS fetch warning: %s", exc)
+    return out
+
+
+def _fetch_tab_items(tab_url: str) -> tuple[list[dict], str | None]:
+    """Fetch ytInitialData grid items and raw HTML from a YouTube channel tab."""
+    resp = requests.get(tab_url, headers=_HEADERS, cookies=_COOKIES, timeout=12)
+    if resp.status_code != 200:
+        return [], None
+    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});</script>", resp.text)
+    if not m:
+        return [], resp.text
+    data = json.loads(m.group(1))
+    tabs = data.get("contents", {}).get("twoColumnBrowseResultsRenderer", {}).get("tabs", [])
+    for t in tabs:
+        tr = t.get("tabRenderer") or {}
+        if tr.get("selected"):
+            grid = tr.get("content", {}).get("richGridRenderer", {})
+            return [c for c in grid.get("contents", []) if "richItemRenderer" in c], resp.text
+    return [], resp.text
+
+
+def _extract_subscriber_count(html_text: str | None) -> tuple[int | None, str | None]:
+    if not html_text:
+        return None, None
+    m = re.search(r"([0-9.,]+[KMB]?)\s+subscribers", html_text, re.I)
+    if not m:
+        return None, None
+    raw = m.group(1).strip()
+    num = None
+    try:
+        num = int(raw.replace(",", ""))
+    except ValueError:
+        pass
+    return num, f"{raw} Subscribers"
 
 
 def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | None = None):
-    """
-    Extracts full metadata, regular videos, and shorts using yt-dlp.
-    """
-    ydl_opts = {
-        "extract_flat": True,
-        "skip_download": True,
-        "quiet": True,
-        "no_warnings": True,
-        "ignoreerrors": True,
-        "socket_timeout": 15,
-    }
+    """Extract channel videos, shorts, and subscriber count directly from YouTube (no yt-dlp)."""
+    base_url = (channel_url or CHANNEL_URL).rstrip("/")
+    known = known_videos_by_id or {}
+    rss_map = _fetch_rss_metadata(CHANNEL_ID)
 
-    base_url = channel_url.rstrip("/")
+    video_items, videos_html = _fetch_tab_items(f"{base_url}/videos")
+    short_items, shorts_html = _fetch_tab_items(f"{base_url}/shorts")
+    sub_num, sub_fmt = _extract_subscriber_count(videos_html or shorts_html)
 
-    logger.info("Extracting channel details from: %s", base_url)
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        chan_info = ydl.extract_info(base_url, download=False) or {}
-        vids_info = ydl.extract_info(f"{base_url}/videos", download=False) or {}
-        shorts_info = ydl.extract_info(f"{base_url}/shorts", download=False) or {}
-
-    avatar = None
-    banner = None
-    for t in chan_info.get("thumbnails", []):
-        thumb_id = str(t.get("id", ""))
-        thumb_url = t.get("url")
-        if "avatar" in thumb_id or thumb_id == "avatar_uncropped":
-            avatar = thumb_url
-        elif "banner" in thumb_id or thumb_id == "banner_uncropped":
-            banner = thumb_url
-
-    if not avatar and chan_info.get("thumbnails"):
-        avatar = chan_info["thumbnails"][-1].get("url")
-
-    raw_followers = (
-        chan_info.get("channel_follower_count")
-        or vids_info.get("channel_follower_count")
-        or shorts_info.get("channel_follower_count")
-    )
-    followers = None
-    followers_formatted = None
-    if raw_followers is not None:
-        try:
-            parsed_followers = int(raw_followers)
-            if parsed_followers > 0:
-                followers = parsed_followers
-                followers_formatted = format_views(parsed_followers) + " Subscribers"
-        except (ValueError, TypeError):
-            followers = None
-            followers_formatted = None
-
-    channel_meta = {
-        "id": chan_info.get("channel_id") or chan_info.get("id"),
-        "title": chan_info.get("title") or chan_info.get("channel") or "Ikiz Studio",
-        "url": chan_info.get("webpage_url") or base_url,
-        "handle": "@" + base_url.split("/@")[-1] if "/@" in base_url else "@IkizStudio",
-        "description": chan_info.get("description", "").strip(),
-        "avatar": avatar or "https://yt3.googleusercontent.com/gF0p7hHKbQW9Ib7eDaqrIyDaqNHd4uxaNG6RCjX6enzX1MYNYyljud7XURcjH5q6-GtCJW6W=s0",
-        "banner": banner,
-        "followers": followers,
-        "followers_formatted": followers_formatted,
-    }
-
-    # Process Regular Videos
-    raw_videos = vids_info.get("entries") or []
-    videos = []
-    for entry in raw_videos:
-        if not entry or not entry.get("id"):
+    videos: list[dict] = []
+    for item in video_items:
+        vr = item.get("richItemRenderer", {}).get("content", {}).get("videoRenderer") or {}
+        vid = vr.get("videoId")
+        if not vid:
             continue
-        v_id = entry.get("id")
-        dur = entry.get("duration")
-        views = entry.get("view_count")
-        title = entry.get("title", "Untitled Video")
+        title = _text_from_runs(vr.get("title")) or (rss_map.get(vid) or {}).get("title") or "Untitled Video"
+        dur_text = _text_from_runs(vr.get("lengthText"))
+        dur_sec, dur_fmt = _parse_duration_text(dur_text)
+        views_text = _text_from_runs(vr.get("viewCountText"))
+        views_raw = _parse_view_count_text(views_text) or (rss_map.get(vid) or {}).get("views_raw")
+        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "0 views")
+
+        rss_info = rss_map.get(vid) or {}
+        prev_info = known.get(vid) or {}
         videos.append({
-            "id": v_id,
+            "id": vid,
             "type": "video",
             "title": title,
             "category": detect_category(title),
-            "url": f"https://www.youtube.com/watch?v={v_id}",
-            "embed_url": f"https://www.youtube.com/embed/{v_id}?autoplay=1",
-            "thumbnail": get_best_thumbnail(entry.get("thumbnails"), v_id),
-            "duration_seconds": dur,
-            "duration": format_duration(dur) or "05:00",
-            "views_raw": views or 0,
-            "views": format_views(views) + " views",
-            "date": "Recent release",
-            "upload_date": None,
-            "description": "",
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1",
+            "thumbnail": f"https://i.ytimg.com/vi_webp/{vid}/sddefault.webp",
+            "duration_seconds": dur_sec if dur_sec is not None else prev_info.get("duration_seconds"),
+            "duration": dur_fmt or prev_info.get("duration") or "",
+            "views_raw": views_raw if views_raw is not None else prev_info.get("views_raw"),
+            "views": views_fmt,
+            "date": rss_info.get("date") or prev_info.get("date") or "",
+            "upload_date": rss_info.get("upload_date") or prev_info.get("upload_date") or "",
+            "description": rss_info.get("description") or prev_info.get("description") or "",
         })
 
-    enrich_videos_metadata(videos, known_by_id=known_videos_by_id)
+    shorts: list[dict] = []
+    for item in short_items:
+        content = item.get("richItemRenderer", {}).get("content", {})
+        slm = content.get("shortsLockupViewModel") or {}
+        vr = content.get("videoRenderer") or {}
 
-    # Process Shorts
-    raw_shorts = shorts_info.get("entries") or []
-    needs_short_views = any(
-        e and e.get("id") and e.get("view_count") is None for e in raw_shorts
-    )
-    shorts_view_map = fetch_shorts_view_counts(base_url) if needs_short_views else {}
+        sid = None
+        title = ""
+        views_text = ""
+        if slm:
+            sid = (
+                slm.get("onTap", {})
+                .get("innertubeCommand", {})
+                .get("reelWatchEndpoint", {})
+                .get("videoId")
+            )
+            title = (slm.get("overlayMetadata", {}).get("primaryText", {}) or {}).get("content", "")
+            views_text = (slm.get("overlayMetadata", {}).get("secondaryText", {}) or {}).get("content", "")
+        elif vr:
+            sid = vr.get("videoId")
+            title = _text_from_runs(vr.get("title"))
+            views_text = _text_from_runs(vr.get("viewCountText"))
 
-    shorts = []
-    for entry in raw_shorts:
-        if not entry or not entry.get("id"):
+        if not sid:
             continue
-        s_id = entry.get("id")
-        dur = entry.get("duration")
-        views = entry.get("view_count")
-        if views is None:
-            views = shorts_view_map.get(s_id)
+        views_raw = _parse_view_count_text(views_text) or (rss_map.get(sid) or {}).get("views_raw")
+        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "0 views")
         shorts.append({
-            "id": s_id,
+            "id": sid,
             "type": "short",
-            "title": entry.get("title", "Untitled Short"),
-            "url": f"https://www.youtube.com/shorts/{s_id}",
-            "embed_url": f"https://www.youtube.com/embed/{s_id}?autoplay=1",
-            "thumbnail": get_best_thumbnail(entry.get("thumbnails"), s_id),
-            "duration_seconds": dur,
-            "duration": format_duration(dur) or "0:30",
-            "views_raw": views or 0,
-            "views": format_views(views) + " views",
+            "title": title or (rss_map.get(sid) or {}).get("title") or "iKiz Short",
+            "url": f"https://www.youtube.com/shorts/{sid}",
+            "embed_url": f"https://www.youtube.com/embed/{sid}?autoplay=1",
+            "thumbnail": f"https://i.ytimg.com/vi_webp/{sid}/sddefault.webp",
+            "duration_seconds": None,
+            "duration": "0:30",
+            "views_raw": views_raw,
+            "views": views_fmt,
         })
 
-    logger.info("Fetched %d videos and %d shorts for %s", len(videos), len(shorts), channel_meta["title"])
-
+    channel = {
+        "id": CHANNEL_ID,
+        "title": "Ikiz Studio",
+        "url": base_url,
+        "handle": "@IkizStudio",
+        "followers": sub_num,
+        "followers_formatted": sub_fmt,
+    }
     return {
-        "channel": channel_meta,
+        "channel": channel,
         "videos": videos,
         "shorts": shorts,
-        "counts": {
-            "videos": len(videos),
-            "shorts": len(shorts),
-            "total": len(videos) + len(shorts)
-        }
+        "counts": {"videos": len(videos), "shorts": len(shorts), "total": len(videos) + len(shorts)},
     }
