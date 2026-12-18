@@ -239,7 +239,7 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
         dur_sec, dur_fmt = _parse_duration_text(dur_text)
         views_text = _text_from_runs(vr.get("viewCountText"))
         views_raw = _parse_view_count_text(views_text) or (rss_map.get(vid) or {}).get("views_raw")
-        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "0 views")
+        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "")
 
         rss_info = rss_map.get(vid) or {}
         prev_info = known.get(vid) or {}
@@ -277,7 +277,7 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
                 .get("videoId")
             )
             title = (slm.get("overlayMetadata", {}).get("primaryText", {}) or {}).get("content", "")
-            views_text = (slm.get("overlayMetadata", {}).get("secondaryText", {}) or {}).get("content", "")
+            views_text = (slm.get("overlayMetadata", {}).get("secondaryText", {}) or {}).get("content", "") or slm.get("accessibilityText", "")
         elif vr:
             sid = vr.get("videoId")
             title = _text_from_runs(vr.get("title"))
@@ -286,7 +286,7 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
         if not sid:
             continue
         views_raw = _parse_view_count_text(views_text) or (rss_map.get(sid) or {}).get("views_raw")
-        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "0 views")
+        views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else ""
         rss_info = rss_map.get(sid) or {}
         shorts.append({
             "id": sid,
