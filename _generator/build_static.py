@@ -24,7 +24,13 @@ CACHE_PATH = os.path.join(GEN_DIR, "cache.json")
 sys.path.insert(0, GEN_DIR)
 from compress_images import compress_directory  # noqa: E402
 from scraper import CHANNEL_URL, fetch_channel_content  # noqa: E402
-from seo_utils import SITE_URL, enrich_videos_for_web  # noqa: E402
+from seo_utils import (  # noqa: E402
+    SEO_OVERRIDES_PATH,
+    SITE_URL,
+    clean_transcript_to_lyrics,
+    enrich_videos_for_web,
+    extract_lyrics_from_description,
+)
 
 app = Flask(__name__, template_folder=os.path.join(GEN_DIR, "templates"))
 
@@ -81,6 +87,48 @@ def _merge_by_id(fresh_items: list[dict], prev_items: list[dict]) -> list[dict]:
             seen.add(item_id)
             merged.append(item)
     return merged
+
+
+def auto_populate_lyrics(videos: list[dict]) -> None:
+    """Automatically generate & save cleaned Sing-Along Lyrics for new videos without overrides."""
+    try:
+        with open(SEO_OVERRIDES_PATH, "r", encoding="utf-8") as f:
+            overrides = json.load(f)
+    except Exception:
+        overrides = {}
+
+    changed = False
+    for v in videos:
+        vid = v.get("id")
+        if not vid:
+            continue
+        existing = overrides.get(vid) or {}
+        if (existing.get("lyrics") or "").strip():
+            continue
+
+        # 1. Check YouTube description for an explicit Lyrics: section (never IP-blocked)
+        lyrics = extract_lyrics_from_description(v.get("description") or "")
+
+        # 2. Fallback to YouTube transcript API + automatic cleaning
+        if not lyrics:
+            try:
+                from youtube_transcript_api import YouTubeTranscriptApi
+                fetched = YouTubeTranscriptApi().fetch(vid, languages=["en", "hi", "en-US", "en-IN"])
+                segments = [seg.text for seg in fetched]
+                lyrics = clean_transcript_to_lyrics(segments)
+            except Exception:
+                lyrics = ""
+
+        if lyrics:
+            entry = dict(existing)
+            entry["lyrics"] = lyrics
+            overrides[vid] = entry
+            changed = True
+            print(f"Auto-generated lyrics for {vid}")
+
+    if changed:
+        with open(SEO_OVERRIDES_PATH, "w", encoding="utf-8") as f:
+            json.dump(overrides, f, indent=2, ensure_ascii=False)
 
 
 def sync_cache_from_youtube(cache_data: dict) -> dict:
@@ -212,6 +260,7 @@ def main() -> None:
     cache_data = load_cache()
     if args.sync:
         cache_data = sync_cache_from_youtube(cache_data)
+        auto_populate_lyrics(cache_data.get("videos") or [])
 
     channel = cache_data.get("channel") or {}
     raw_videos = cache_data.get("videos") or []

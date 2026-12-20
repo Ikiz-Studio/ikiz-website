@@ -14,6 +14,48 @@ SITE_URL = os.environ.get("SITE_URL", "https://ikiz.in").rstrip("/")
 _overrides_cache = {"mtime": 0.0, "data": {}}
 
 
+def clean_transcript_to_lyrics(raw_lines: list[str]) -> str:
+    """Clean raw YouTube transcript segments into formatted Sing-Along Lyrics stanzas."""
+    cleaned_words: list[str] = []
+    for seg in raw_lines or []:
+        text = re.sub(r"\[[^\]]+\]", " ", str(seg))  # strip [Music], [Applause], etc.
+        text = re.sub(r"\s+", " ", text).strip()
+        if not text:
+            continue
+        for w in text.split(" "):
+            if cleaned_words and cleaned_words[-1].lower() == w.lower():
+                continue  # collapse stuttering ASR repeats
+            cleaned_words.append(w)
+
+    if not cleaned_words:
+        return ""
+
+    joined = " ".join(cleaned_words)
+    # Split into lines at punctuation or every ~8 words
+    raw_clauses = re.split(r"(?<=[.!?])\s+", joined)
+    lines: list[str] = []
+    for clause in raw_clauses:
+        words = clause.split()
+        while len(words) > 9:
+            lines.append(" ".join(words[:8]))
+            words = words[8:]
+        if words:
+            line = " ".join(words)
+            lines.append(line[0].upper() + line[1:] if line else line)
+
+    # Group into 4-line stanzas
+    stanzas = ["\n".join(lines[i : i + 4]) for i in range(0, len(lines), 4)]
+    return "\n\n".join(stanzas).strip()
+
+
+def extract_lyrics_from_description(description: str) -> str:
+    """Extract a 'Lyrics:' block if present in a YouTube video description."""
+    if not description:
+        return ""
+    m = re.search(r"(?:^|\n)\s*(?:sing[- ]?along\s+)?lyrics\s*[:\-]\s*\n+(.*?)(?:\n\s*(?:#|\*|subscribe|like,|follow|watch more)|\Z)", description, re.I | re.S)
+    return m.group(1).strip() if m else ""
+
+
 def load_video_seo_overrides() -> dict:
     """Load custom lyrics, parent notes, and SEO metadata from data/video_seo.json."""
     try:
