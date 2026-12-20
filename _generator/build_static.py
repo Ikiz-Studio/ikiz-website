@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.request
 from xml.sax.saxutils import escape as xml_escape
@@ -89,8 +90,27 @@ def _merge_by_id(fresh_items: list[dict], prev_items: list[dict]) -> list[dict]:
     return merged
 
 
-def auto_populate_lyrics(videos: list[dict]) -> None:
-    """Automatically generate & save cleaned Sing-Along Lyrics for new videos without overrides."""
+def _refresh_from_authoritative(fresh_items: list[dict], prev_items: list[dict]) -> list[dict]:
+    """Use fresh_items as the authoritative live list (so deleted items are removed), preserving non-empty cached fields."""
+    prev_by_id = {p.get("id"): p for p in (prev_items or []) if p.get("id")}
+    refreshed: list[dict] = []
+    seen: set[str] = set()
+    for item in fresh_items or []:
+        item_id = item.get("id")
+        if item_id and item_id not in seen:
+            seen.add(item_id)
+            combined = dict(prev_by_id.get(item_id) or {})
+            for k, val in item.items():
+                if val not in (None, "", []):
+                    combined[k] = val
+            refreshed.append(combined)
+    return refreshed
+
+
+def auto_populate_lyrics(videos: list[dict], target_ids: set[str] | None = None) -> None:
+    """Automatically generate & save cleaned Sing-Along Lyrics ONLY for newly added videos."""
+    if target_ids is not None and not target_ids:
+        return
     try:
         with open(SEO_OVERRIDES_PATH, "r", encoding="utf-8") as f:
             overrides = json.load(f)
@@ -101,6 +121,8 @@ def auto_populate_lyrics(videos: list[dict]) -> None:
     for v in videos:
         vid = v.get("id")
         if not vid:
+            continue
+        if target_ids is not None and vid not in target_ids:
             continue
         existing = overrides.get(vid) or {}
         if (existing.get("lyrics") or "").strip():
@@ -150,10 +172,17 @@ def sync_cache_from_youtube(cache_data: dict) -> dict:
                     ch["followers"] = num
                     ch["followers_formatted"] = fmt
 
-            videos = _merge_by_id(fresh.get("videos") or [], prev_videos)
+            if fresh.get("from_videos_tab"):
+                videos = _refresh_from_authoritative(fresh.get("videos") or [], prev_videos)
+            else:
+                videos = _merge_by_id(fresh.get("videos") or [], prev_videos)
             # Keep videos strictly ordered newest-first by upload_date (preserving order when None)
             videos.sort(key=lambda v: str(v.get("upload_date") or ""), reverse=True)
-            shorts = _merge_by_id(fresh.get("shorts") or [], prev_shorts)
+
+            if fresh.get("from_shorts_tab"):
+                shorts = _refresh_from_authoritative(fresh.get("shorts") or [], prev_shorts)
+            else:
+                shorts = _merge_by_id(fresh.get("shorts") or [], prev_shorts)
             # Keep shorts ordered newest-first by upload_date when available
             shorts.sort(key=lambda s: (1 if s.get("upload_date") else 0, str(s.get("upload_date") or "")), reverse=True)
             updated = {
@@ -259,8 +288,14 @@ def main() -> None:
 
     cache_data = load_cache()
     if args.sync:
+        prev_video_ids = {v.get("id") for v in (cache_data.get("videos") or []) if v.get("id")}
         cache_data = sync_cache_from_youtube(cache_data)
-        auto_populate_lyrics(cache_data.get("videos") or [])
+        new_video_ids = {
+            v.get("id")
+            for v in (cache_data.get("videos") or [])
+            if v.get("id") and v.get("id") not in prev_video_ids
+        }
+        auto_populate_lyrics(cache_data.get("videos") or [], target_ids=new_video_ids)
 
     channel = cache_data.get("channel") or {}
     raw_videos = cache_data.get("videos") or []
@@ -407,10 +442,12 @@ def main() -> None:
         )
         write_text(os.path.join("videos", "index.html"), videos_list_html)
 
+        active_slugs: set[str] = set()
         for v in enriched:
             page_path = v.get("page_path", "").strip("/")
             if not page_path:
                 continue
+            active_slugs.add(v["slug"])
             related = [item for item in enriched if item.get("id") != v.get("id")][:6]
             detail_html = render_template(
                 "video_detail.html",
@@ -421,6 +458,15 @@ def main() -> None:
                 home_schema_json=home_schema_json,
             )
             write_text(os.path.join(page_path.replace("/", os.sep), "index.html"), detail_html)
+
+        # Delete stale video folders if a video was removed from YouTube
+        videos_root = os.path.join(ROOT_DIR, "videos")
+        if os.path.isdir(videos_root):
+            for entry in os.listdir(videos_root):
+                entry_path = os.path.join(videos_root, entry)
+                if os.path.isdir(entry_path) and entry not in active_slugs:
+                    shutil.rmtree(entry_path)
+                    print(f"Removed deleted video page: videos/{entry}")
 
     write_text(os.path.join("data", "channel.json"), json.dumps(payload))
     write_text(

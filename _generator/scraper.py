@@ -411,5 +411,7 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
         "channel": channel,
         "videos": videos,
         "shorts": shorts,
+        "from_videos_tab": bool(video_items),
+        "from_shorts_tab": bool(short_items),
         "counts": {"videos": len(videos), "shorts": len(shorts), "total": len(videos) + len(shorts)},
     }

@@ -14,14 +14,36 @@ SITE_URL = os.environ.get("SITE_URL", "https://ikiz.in").rstrip("/")
 _overrides_cache = {"mtime": 0.0, "data": {}}
 
 
+_INTRO_OUTRO_PATTERNS = [
+    r"^\s*(?:hello|hi|hey)\s+(?:kids|friends|everyone|little ones)[!.,\s]*",
+    r"\b(?:welcome to ikiz studio|ikiz studio)\b",
+    r"\b(?:like,?\s*share,?\s*(?:and|&)\s*subscribe|don'?t forget to subscribe|subscribe to our channel|hit the bell icon|thanks for watching|thank you for watching|see you in the next video|see you next time)\b",
+]
+
+
+def _is_intro_or_outro(text: str) -> bool:
+    low = text.lower().strip()
+    return any(re.search(pat, low, re.I) for pat in _INTRO_OUTRO_PATTERNS)
+
+
 def clean_transcript_to_lyrics(raw_lines: list[str]) -> str:
-    """Clean raw YouTube transcript segments into formatted Sing-Along Lyrics stanzas."""
-    cleaned_words: list[str] = []
+    """Clean raw YouTube transcript segments: strip [tags], intro/outro chatter, and format stanzas."""
+    filtered_segs: list[str] = []
     for seg in raw_lines or []:
-        text = re.sub(r"\[[^\]]+\]", " ", str(seg))  # strip [Music], [Applause], etc.
+        text = re.sub(r"\[[^\]]*\]", " ", str(seg))  # strip [Music], [Applause], [ __ ], etc.
+        text = re.sub(r"\((?:music|singing|applause|laughter|cheering|kids)[^)]*\)", " ", text, flags=re.I)
         text = re.sub(r"\s+", " ", text).strip()
-        if not text:
-            continue
+        if text:
+            filtered_segs.append(text)
+
+    # Trim spoken intro / outro segments from start and end
+    while filtered_segs and _is_intro_or_outro(filtered_segs[0]):
+        filtered_segs.pop(0)
+    while filtered_segs and _is_intro_or_outro(filtered_segs[-1]):
+        filtered_segs.pop()
+
+    cleaned_words: list[str] = []
+    for text in filtered_segs:
         for w in text.split(" "):
             if cleaned_words and cleaned_words[-1].lower() == w.lower():
                 continue  # collapse stuttering ASR repeats
