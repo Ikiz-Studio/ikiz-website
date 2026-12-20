@@ -73,7 +73,11 @@ def extract_lyrics_from_description(description: str) -> str:
     """Extract a 'Lyrics:' block if present in a YouTube video description."""
     if not description:
         return ""
-    m = re.search(r"(?:^|\n)\s*(?:sing[- ]?along\s+)?lyrics\s*[:\-]\s*\n+(.*?)(?:\n\s*(?:#|\*|subscribe|like,|follow|watch more)|\Z)", description, re.I | re.S)
+    m = re.search(
+        r"(?:^|\n)\s*[^\w\n]*\**\s*(?:sing[- ]?along\s+)?lyrics\s*[:\-]\s*\**\s*\n+(.*?)(?:\n\s*(?:#|\*|❤️|👍|subscribe|like,|follow|watch more)|\Z)",
+        description,
+        re.I | re.S,
+    )
     return m.group(1).strip() if m else ""
 
 
