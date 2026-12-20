@@ -45,8 +45,6 @@ def clean_transcript_to_lyrics(raw_lines: list[str]) -> str:
     cleaned_words: list[str] = []
     for text in filtered_segs:
         for w in text.split(" "):
-            if cleaned_words and cleaned_words[-1].lower() == w.lower():
-                continue  # collapse stuttering ASR repeats
             cleaned_words.append(w)
 
     if not cleaned_words:
