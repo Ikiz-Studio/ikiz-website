@@ -185,22 +185,37 @@ def _fetch_rss_metadata(channel_id: str) -> dict[str, dict]:
     return out
 
 
+def _extract_yt_initial_data(html_text: str) -> dict | None:
+    """Extract ytInitialData JSON object reliably using raw_decode."""
+    m = re.search(r"(?:var\s+ytInitialData|window\[['\"]ytInitialData['\"]\])\s*=\s*", html_text)
+    if not m:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(html_text, m.end())
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
 def _fetch_tab_items(tab_url: str) -> tuple[list[dict], str | None]:
     """Fetch ytInitialData grid items and raw HTML from a YouTube channel tab."""
-    resp = requests.get(tab_url, headers=_HEADERS, cookies=_COOKIES, timeout=12)
-    if resp.status_code != 200:
-        return [], None
-    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});</script>", resp.text)
-    if not m:
+    for _ in range(2):
+        resp = requests.get(tab_url, headers=_HEADERS, cookies=_COOKIES, timeout=12)
+        if resp.status_code != 200:
+            continue
+        data = _extract_yt_initial_data(resp.text)
+        if not data:
+            continue
+        tabs = data.get("contents", {}).get("twoColumnBrowseResultsRenderer", {}).get("tabs", [])
+        for t in tabs:
+            tr = t.get("tabRenderer") or {}
+            if tr.get("selected"):
+                grid = tr.get("content", {}).get("richGridRenderer", {})
+                items = [c for c in grid.get("contents", []) if "richItemRenderer" in c]
+                if items:
+                    return items, resp.text
         return [], resp.text
-    data = json.loads(m.group(1))
-    tabs = data.get("contents", {}).get("twoColumnBrowseResultsRenderer", {}).get("tabs", [])
-    for t in tabs:
-        tr = t.get("tabRenderer") or {}
-        if tr.get("selected"):
-            grid = tr.get("content", {}).get("richGridRenderer", {})
-            return [c for c in grid.get("contents", []) if "richItemRenderer" in c], resp.text
-    return [], resp.text
+    return [], None
 
 
 def _extract_subscriber_count(html_text: str | None) -> tuple[int | None, str | None]:
