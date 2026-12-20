@@ -233,6 +233,48 @@ def _extract_subscriber_count(html_text: str | None) -> tuple[int | None, str | 
     return num, f"{raw} Subscribers"
 
 
+def _parse_video_item(item: dict) -> tuple[str | None, str, str, str]:
+    """Extract (video_id, title, duration_text, views_text) from videoRenderer or lockupViewModel."""
+    content = item.get("richItemRenderer", {}).get("content", {})
+    vr = content.get("videoRenderer") or {}
+    if vr:
+        return (
+            vr.get("videoId"),
+            _text_from_runs(vr.get("title")),
+            _text_from_runs(vr.get("lengthText")),
+            _text_from_runs(vr.get("viewCountText")),
+        )
+
+    lvm = content.get("lockupViewModel") or {}
+    if not lvm:
+        return None, "", "", ""
+
+    vid = lvm.get("contentId")
+    lmd = lvm.get("metadata", {}).get("lockupMetadataViewModel", {})
+    title = (lmd.get("title") or {}).get("content", "")
+
+    dur_text = ""
+    for ov in lvm.get("contentImage", {}).get("thumbnailViewModel", {}).get("overlays", []):
+        badges = ov.get("thumbnailBottomOverlayViewModel", {}).get("badges", [])
+        if badges:
+            dur_text = (badges[0].get("thumbnailBadgeViewModel") or {}).get("text", "")
+            if dur_text:
+                break
+
+    views_text = ""
+    rows = lmd.get("metadata", {}).get("contentMetadataViewModel", {}).get("metadataRows", [])
+    for row in rows:
+        for part in row.get("metadataParts", []):
+            label = part.get("accessibilityLabel") or (part.get("text") or {}).get("content", "")
+            if label and "view" in label.lower():
+                views_text = label
+                break
+        if views_text:
+            break
+
+    return vid, title, dur_text, views_text
+
+
 def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | None = None):
     """Extract channel videos, shorts, and subscriber count directly from YouTube (no yt-dlp)."""
     base_url = (channel_url or CHANNEL_URL).rstrip("/")
@@ -245,14 +287,11 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
 
     videos: list[dict] = []
     for item in video_items:
-        vr = item.get("richItemRenderer", {}).get("content", {}).get("videoRenderer") or {}
-        vid = vr.get("videoId")
+        vid, title, dur_text, views_text = _parse_video_item(item)
         if not vid:
             continue
-        title = _text_from_runs(vr.get("title")) or (rss_map.get(vid) or {}).get("title") or "Untitled Video"
-        dur_text = _text_from_runs(vr.get("lengthText"))
+        title = title or (rss_map.get(vid) or {}).get("title") or "Untitled Video"
         dur_sec, dur_fmt = _parse_duration_text(dur_text)
-        views_text = _text_from_runs(vr.get("viewCountText"))
         views_raw = _parse_view_count_text(views_text) or (rss_map.get(vid) or {}).get("views_raw")
         views_fmt = f"{format_views(views_raw)} views" if views_raw is not None else (views_text or "")
 

@@ -38,6 +38,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ikiz.in/videos/baa-baa-black-sheep</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi_webp/-olJWcImrHs/sddefault.webp</video:thumbnail_loc>
+      <video:title>Baa Baa Black Sheep 🐑 | Nursery Rhymes for Kids | 3D Animated Kids Songs | IKIZ Studio</video:title>
+      <video:description>Baa Baa Black Sheep 🐑 | Nursery Rhymes for Kids | 3D Animated Kids Songs | IKIZ Studio</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-olJWcImrHs?autoplay=1</video:player_loc>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ikiz.in/videos/5-magical-surprise-eggs-colors-for-kids</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
