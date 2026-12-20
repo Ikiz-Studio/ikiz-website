@@ -356,6 +356,49 @@ def fetch_channel_content(channel_url=CHANNEL_URL, known_videos_by_id: dict | No
             "upload_date": rss_info.get("upload_date") or "",
         })
 
+    # RSS fallback: if YouTube changes HTML tab layout, still capture any new RSS uploads
+    seen_video_ids = {v["id"] for v in videos}
+    seen_short_ids = {s["id"] for s in shorts}
+    for rid, rinfo in rss_map.items():
+        if rid in seen_video_ids or rid in seen_short_ids:
+            continue
+        rtitle = rinfo.get("title") or "iKiz Studio"
+        rdesc = rinfo.get("description") or ""
+        rviews = rinfo.get("views_raw")
+        rviews_fmt = f"{format_views(rviews)} views" if rviews is not None else ""
+        if "#short" in rtitle.lower() or "#short" in rdesc.lower():
+            shorts.append({
+                "id": rid,
+                "type": "short",
+                "title": rtitle,
+                "url": f"https://www.youtube.com/shorts/{rid}",
+                "embed_url": f"https://www.youtube.com/embed/{rid}?autoplay=1",
+                "thumbnail": f"https://i.ytimg.com/vi_webp/{rid}/sddefault.webp",
+                "duration_seconds": None,
+                "duration": "0:30",
+                "views_raw": rviews,
+                "views": rviews_fmt,
+                "upload_date": rinfo.get("upload_date") or "",
+            })
+        else:
+            prev_info = known.get(rid) or {}
+            videos.append({
+                "id": rid,
+                "type": "video",
+                "title": rtitle,
+                "category": detect_category(rtitle),
+                "url": f"https://www.youtube.com/watch?v={rid}",
+                "embed_url": f"https://www.youtube.com/embed/{rid}?autoplay=1",
+                "thumbnail": f"https://i.ytimg.com/vi_webp/{rid}/sddefault.webp",
+                "duration_seconds": prev_info.get("duration_seconds"),
+                "duration": prev_info.get("duration") or "",
+                "views_raw": rviews if rviews is not None else prev_info.get("views_raw"),
+                "views": rviews_fmt or prev_info.get("views") or "",
+                "date": rinfo.get("date") or prev_info.get("date") or "",
+                "upload_date": rinfo.get("upload_date") or prev_info.get("upload_date") or "",
+                "description": rdesc or prev_info.get("description") or "",
+            })
+
     channel = {
         "id": CHANNEL_ID,
         "title": "Ikiz Studio",
