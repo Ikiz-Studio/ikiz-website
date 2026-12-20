@@ -15,9 +15,10 @@ _overrides_cache = {"mtime": 0.0, "data": {}}
 
 
 _INTRO_OUTRO_PATTERNS = [
+    r"^\s*(?:t\s+is\s+fun|ikiz\s+(?:is\s+)?fun)[.!,\s]*$",
     r"^\s*(?:hello|hi|hey)\s+(?:kids|friends|everyone|little ones)[!.,\s]*",
     r"\b(?:welcome to ikiz studio|ikiz studio)\b",
-    r"\b(?:like,?\s*share,?\s*(?:and|&)\s*subscribe|don'?t forget to subscribe|subscribe to our channel|hit the bell icon|thanks for watching|thank you for watching|see you in the next video|see you next time)\b",
+    r"\b(?:if you loved our videos|please share it with all your friends|like,?\s*share,?\s*(?:and|&)\s*subscribe|don'?t forget to (?:subscribe|press the bell)|subscribe to our channel|press the bell icon|hit the bell icon|never miss a new video|thanks for watching|thank you for watching|see you in the next video|see you next time|bye-bye)\b",
 ]
 
 
