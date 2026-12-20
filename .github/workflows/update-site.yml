@@ -27,6 +27,8 @@ jobs:
         env:
           SITE_URL: https://ikiz.in
           CHANNEL_URL: https://www.youtube.com/@IkizStudio
+          WEBSHARE_PROXY_USERNAME: ${{ secrets.WEBSHARE_PROXY_USERNAME }}
+          WEBSHARE_PROXY_PASSWORD: ${{ secrets.WEBSHARE_PROXY_PASSWORD }}
         run: python _generator/build_static.py --sync
 
       - name: Commit and push if updated

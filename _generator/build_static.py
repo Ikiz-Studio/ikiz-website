@@ -131,11 +131,23 @@ def auto_populate_lyrics(videos: list[dict], target_ids: set[str] | None = None)
         # 1. Check YouTube description for an explicit Lyrics: section (never IP-blocked)
         lyrics = extract_lyrics_from_description(v.get("description") or "")
 
-        # 2. Fallback to YouTube transcript API + automatic cleaning
+        # 2. Fallback to YouTube transcript API + automatic cleaning (uses Webshare rotating residential proxy if configured)
         if not lyrics:
             try:
                 from youtube_transcript_api import YouTubeTranscriptApi
-                fetched = YouTubeTranscriptApi().fetch(vid, languages=["en", "hi", "en-US", "en-IN"])
+                proxy_user = os.environ.get("WEBSHARE_PROXY_USERNAME", "").strip()
+                proxy_pass = os.environ.get("WEBSHARE_PROXY_PASSWORD", "").strip()
+                if proxy_user and proxy_pass:
+                    from youtube_transcript_api.proxies import WebshareProxyConfig
+                    ytt_api = YouTubeTranscriptApi(
+                        proxy_config=WebshareProxyConfig(
+                            proxy_username=proxy_user,
+                            proxy_password=proxy_pass,
+                        )
+                    )
+                else:
+                    ytt_api = YouTubeTranscriptApi()
+                fetched = ytt_api.fetch(vid, languages=["en", "hi", "en-US", "en-IN"])
                 segments = [seg.text for seg in fetched]
                 lyrics = clean_transcript_to_lyrics(segments)
             except Exception:
