@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>Fun 2D Shapes Song for Toddlers | iKiz Studio</title>
     <meta name="description" content="Learn Circle, Rectangle, Oval, Square, Pentagon, Triangle &amp; Hexagon in under a minute! Catchy 2D shapes song for toddlers by iKiz Studio.">
     <link rel="canonical" href="https://ikiz.in/videos/fun-shapes-song-learn-2d-shapes">
@@ -403,7 +412,15 @@ Hexagon</div>
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

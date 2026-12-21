@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>Wheels On The Bus Go Round and Round Lyrics | iKiz Studio</title>
     <meta name="description" content="Watch Wheels On The Bus Go Round and Round with Bobo &amp; Zia! Read the exact iKiz Studio sing-along lyrics for toddlers and preschoolers.">
     <link rel="canonical" href="https://ikiz.in/videos/wheels-on-the-bus-go-round-and-round">
@@ -429,7 +438,15 @@ Now our big journey comes to an end!</div>
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

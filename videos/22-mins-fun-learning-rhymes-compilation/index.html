@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>22 Mins Fun Learning Rhymes Compilation | iKiz Studio</title>
     <meta name="description" content="22 minutes of fun learning with Bobo &amp; Zia! Watch Wheels on the Bus Zoom Zoom, Finger Family, ABC Phonics, Colors, Shapes, Five Puppies &amp; Counting.">
     <link rel="canonical" href="https://ikiz.in/videos/22-mins-fun-learning-rhymes-compilation">
@@ -381,7 +390,15 @@
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

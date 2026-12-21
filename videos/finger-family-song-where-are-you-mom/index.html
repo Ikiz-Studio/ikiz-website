@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>Finger Family Song Lyrics (Where Are You?) | iKiz Studio</title>
     <meta name="description" content="Sing iKiz Studio&#39;s Finger Family Song (1 2 3 4 5 Finger Family Here With Me!) with Bobo &amp; Zia. Read full lyrics for toddler finger play.">
     <link rel="canonical" href="https://ikiz.in/videos/finger-family-song-where-are-you-mom">
@@ -417,7 +426,15 @@ Dance around with pride!</div>
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

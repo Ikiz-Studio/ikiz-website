@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>60 Mins Kids Learning Marathon | ABC &amp; Rhymes | iKiz Studio</title>
     <meta name="description" content="1-hour non-stop kids learning marathon by iKiz Studio! Includes ABC phonics, Wheels on the Bus, Finger Family, 5 Puppies, Shapes, Colors &amp; Rabbit Coloring.">
     <link rel="canonical" href="https://ikiz.in/videos/60-mins-kids-learning-marathon">
@@ -385,7 +394,15 @@
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

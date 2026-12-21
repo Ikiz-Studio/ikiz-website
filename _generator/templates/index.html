@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>iKiz Studio | 3D Nursery Rhymes, Lyrics &amp; Kids Learning Hub</title>
     <meta name="description" content="Watch 3D animated nursery rhymes, Hindi-English poems, phonics songs, and learning videos with Bobo &amp; Zia at iKiz Studio. Read lyrics &amp; parent notes!">
     <link rel="canonical" href="{{ site_url | default('https://ikiz.in') }}/">
@@ -227,7 +236,6 @@
     <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
         <!-- Floating Stars & Rocket Ambient Glows -->
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-ikiz-blue/20 via-ikiz-orange/20 to-ikiz-yellow/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
-        <div class="absolute top-16 left-12 text-ikiz-yellow text-2xl animate-bounce pointer-events-none">✨</div>
         <div class="absolute top-40 right-20 text-ikiz-orange text-3xl animate-pulse pointer-events-none">⭐</div>
         <div class="absolute bottom-20 left-1/4 text-ikiz-blue text-2xl animate-float pointer-events-none">🚀</div>
 
@@ -1897,9 +1905,17 @@
             themeToggles.forEach(btn => {
                 if(btn) {
                     btn.addEventListener('click', () => {
-                        document.documentElement.classList.toggle('dark');
+                        const isDark = document.documentElement.classList.toggle('dark');
+                        try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
                     });
                 }
+            });
+            window.addEventListener('pageshow', () => {
+                try {
+                    const t = localStorage.getItem('ikiz-theme');
+                    if (t === 'light') document.documentElement.classList.remove('dark');
+                    else if (t === 'dark') document.documentElement.classList.add('dark');
+                } catch (e) {}
             });
 
             // Video Filter Buttons

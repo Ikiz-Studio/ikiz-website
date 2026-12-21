@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>Twinkle Twinkle Little Star 3D Rhyme &amp; Lyrics | iKiz Studio</title>
     <meta name="description" content="Watch the full 5-verse Twinkle Twinkle Little Star 3D nursery rhyme with Bobo &amp; Zia! Read complete lyrics &amp; help toddlers relax at bedtime.">
     <link rel="canonical" href="https://ikiz.in/videos/twinkle-twinkle-little-star">
@@ -420,7 +429,15 @@ Twinkle, twinkle, little star.</div>
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

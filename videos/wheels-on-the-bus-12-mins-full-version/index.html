@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>12 Mins Wheels on the Bus Full Song &amp; Lyrics | iKiz Studio</title>
     <meta name="description" content="Sing along to iKiz Studio&#39;s 12-min Wheels on the Bus with Bobo &amp; Zia! Full lyrics including farm sounds, fruits, colors, traffic lights &amp; shapes.">
     <link rel="canonical" href="https://ikiz.in/videos/wheels-on-the-bus-12-mins-full-version">
@@ -445,7 +454,15 @@ It&#39;s time to go home and sleep, sleep, sleep.</div>
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>

@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <title>Aao Jhula Jhulen (आओ झूला झूलें) Lyrics | iKiz Studio</title>
     <meta name="description" content="Sing Let&#39;s Swing! Aao Jhula Jhulen (आओ बच्चों आओ ना, प्यारा झूला झूलो ना) with Bobo &amp; Zia. Read full Hindi lyrics for toddlers.">
     <link rel="canonical" href="https://ikiz.in/videos/aao-jhula-jhulen-lets-swing-jhula-song">
@@ -424,7 +433,15 @@
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const t = localStorage.getItem('ikiz-theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else if (t === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
         });
     </script>
 </body>
