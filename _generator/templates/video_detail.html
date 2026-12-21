@@ -75,6 +75,15 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
+        /* Ensure theme toggle icons respect light/dark mode over FontAwesome .fa-solid display */
+        html:not(.dark) .theme-icon-sun,
+        html.dark .theme-icon-moon {
+            display: none !important;
+        }
+        html:not(.dark) .theme-icon-moon,
+        html.dark .theme-icon-sun {
+            display: inline-block !important;
+        }
     </style>
 </head>
 <body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
@@ -106,8 +115,8 @@
 
                 <div class="flex items-center space-x-3">
                     <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-colors" aria-label="Toggle Theme">
-                        <i class="fa-solid fa-moon dark:hidden text-indigo-600"></i>
-                        <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                        <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
                     </button>
                     <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm hover:opacity-95 transition-all shadow-md">
                         <i class="fa-brands fa-youtube text-base sm:text-lg"></i>
