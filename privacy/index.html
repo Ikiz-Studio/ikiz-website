@@ -807,12 +807,12 @@
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="relative py-6 bg-slate-950 flex flex-col md:flex-row items-center gap-5" style="padding-left: 3.5rem; padding-right: 3.5rem;">
+            <div class="relative py-8 bg-slate-950 flex flex-col md:flex-row items-center gap-5" style="padding-left: 3.5rem; padding-right: 3.5rem;">
                 <button type="button" onclick="navigateGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-ikiz-blue hover:text-white flex items-center justify-center transition-colors shadow-lg" title="Previous (Left Arrow)" aria-label="Previous image">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
                 <div class="w-full flex-1 flex items-center justify-center">
-                    <img id="imageModalImg" src="" alt="Gallery Preview" class="w-full rounded-2xl object-cover shadow-lg" style="height: 360px;" loading="lazy" decoding="async">
+                    <img id="imageModalImg" src="" alt="Gallery Preview" class="w-full rounded-2xl object-cover shadow-lg" style="height: 440px; max-height: 68vh;" loading="lazy" decoding="async">
                 </div>
                 <div class="w-full flex-1 flex flex-col justify-center text-left">
                     <p id="imageModalDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
