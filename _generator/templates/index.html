@@ -125,9 +125,15 @@
             scroll-snap-align: start;
             scroll-snap-stop: always;
         }
-        /* Universe Stars & Glitters (Dark Theme Only) */
+        /* Universe Stars & Glitters (Dark Theme Only, Site-Wide Fixed Backdrop) */
         html:not(.dark) .universe-backdrop {
             display: none;
+        }
+        body > section,
+        body > main,
+        body > footer {
+            position: relative;
+            z-index: 1;
         }
         .universe-nebula-left {
             background:
@@ -259,6 +265,14 @@
 </head>
 <body id="top" class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300">
 
+    <!-- Site-Wide Universe Backdrop (Dark Theme Only) -->
+    <div class="universe-backdrop fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;" aria-hidden="true">
+        <div class="absolute inset-0 universe-nebula-left"></div>
+        <div class="absolute inset-0 universe-nebula-right"></div>
+        <div class="absolute inset-0 universe-void-center"></div>
+        <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
     <!-- NAVIGATION BAR -->
     <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel shadow-sm" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -331,14 +345,7 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden" style="isolation: isolate;">
-        <!-- Universe Backdrop: Horizontal Nebula Clouds & Dense Starfield (Dark Theme Only) -->
-        <div class="universe-backdrop absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div class="absolute inset-0 universe-nebula-left"></div>
-            <div class="absolute inset-0 universe-nebula-right"></div>
-            <div class="absolute inset-0 universe-void-center"></div>
-            <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
-        </div>
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden">
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

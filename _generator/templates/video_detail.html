@@ -83,6 +83,43 @@
         html.dark .theme-icon-sun {
             display: inline-block !important;
         }
+        /* Universe Backdrop (Dark Theme Only, Site-Wide) */
+        html:not(.dark) .universe-backdrop {
+            display: none;
+        }
+        body > main,
+        body > footer {
+            position: relative;
+            z-index: 1;
+        }
+        .universe-nebula-left {
+            background:
+                radial-gradient(circle at 2% 52%, rgba(186, 230, 253, 0.42) 0%, rgba(56, 189, 248, 0.22) 22%, transparent 52%),
+                radial-gradient(ellipse 46% 80% at 0% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.16) 38%, rgba(30, 58, 138, 0.10) 62%, transparent 82%);
+            transform-origin: left center;
+            animation: nebulaBreathe 9s ease-in-out infinite;
+        }
+        .universe-nebula-right {
+            background:
+                radial-gradient(circle at 98% 48%, rgba(186, 230, 253, 0.42) 0%, rgba(56, 189, 248, 0.22) 22%, transparent 52%),
+                radial-gradient(ellipse 46% 80% at 100% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.16) 38%, rgba(30, 58, 138, 0.10) 62%, transparent 82%);
+            transform-origin: right center;
+            animation: nebulaBreathe 9s ease-in-out infinite;
+            animation-delay: -4.5s;
+        }
+        .universe-void-center {
+            background: radial-gradient(ellipse 52% 78% at 50% 50%, rgba(2, 6, 23, 0.65) 0%, transparent 85%);
+        }
+        @keyframes nebulaBreathe {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .universe-nebula-left,
+            .universe-nebula-right {
+                animation: none;
+            }
+        }
         /* Global Button Hover Rule */
         button:hover {
             background-image: none !important;
@@ -96,6 +133,14 @@
     </style>
 </head>
 <body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Site-Wide Universe Backdrop (Dark Theme Only) -->
+    <div class="universe-backdrop fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;" aria-hidden="true">
+        <div class="absolute inset-0 universe-nebula-left"></div>
+        <div class="absolute inset-0 universe-nebula-right"></div>
+        <div class="absolute inset-0 universe-void-center"></div>
+        <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
 
     <!-- NAVIGATION BAR -->
     <header class="sticky top-0 left-0 w-full z-50 glass-panel shadow-sm">
@@ -368,6 +413,81 @@
                 else document.documentElement.classList.remove('dark');
             } catch (e) {}
         });
+        (function initUniverseStarfield() {
+            const canvas = document.getElementById('universeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let stars = [], width = 0, height = 0, lastTime = 0;
+            function buildStars() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = Math.max(1, Math.floor(rect.width));
+                height = Math.max(1, Math.floor(rect.height));
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                stars = [];
+                const total = Math.min(240, Math.max(120, Math.floor((width * height) / 4200)));
+                for (let i = 0; i < total; i++) {
+                    const isBright = i < 16;
+                    stars.push({
+                        x: Math.random() * width,
+                        y: 84 + Math.random() * Math.max(40, height - 84),
+                        r: isBright ? (1.4 + Math.random() * 1.4) : (0.45 + Math.random() * 0.95),
+                        baseAlpha: isBright ? (0.65 + Math.random() * 0.35) : (0.25 + Math.random() * 0.55),
+                        speed: 0.6 + Math.random() * 1.8,
+                        phase: Math.random() * Math.PI * 2,
+                        glow: isBright,
+                        tint: Math.random() < 0.35 ? '186, 230, 253' : '255, 255, 255'
+                    });
+                }
+            }
+            function draw(time) {
+                if (!document.documentElement.classList.contains('dark')) {
+                    ctx.clearRect(0, 0, width, height);
+                    if (!prefersReduced) requestAnimationFrame(draw);
+                    return;
+                }
+                ctx.clearRect(0, 0, width, height);
+                const t = time * 0.001;
+                const dt = Math.min(0.05, Math.max(0, t - lastTime));
+                lastTime = t;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    if (!prefersReduced) {
+                        const drift = dt * (s.glow ? 0.07 : 0.035);
+                        s.x += (s.x - width / 2) * drift;
+                        s.y += (s.y - height / 2) * drift;
+                        if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+                            s.x = width * (0.25 + Math.random() * 0.5);
+                            s.y = height * (0.25 + Math.random() * 0.5);
+                        }
+                    }
+                    const twinkle = prefersReduced ? 1 : (0.55 + 0.45 * Math.sin(t * s.speed + s.phase));
+                    const alpha = s.baseAlpha * twinkle;
+                    if (s.glow) {
+                        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+                        grad.addColorStop(0, `rgba(${s.tint}, ${alpha})`);
+                        grad.addColorStop(0.35, `rgba(125, 211, 252, ${alpha * 0.45})`);
+                        grad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                if (!prefersReduced) requestAnimationFrame(draw);
+            }
+            buildStars();
+            window.addEventListener('resize', buildStars);
+            requestAnimationFrame(draw);
+        })();
     </script>
 </body>
 </html>
