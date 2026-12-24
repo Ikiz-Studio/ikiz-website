@@ -6,8 +6,13 @@
     <script>
         (function() {
             try {
-                if (localStorage.getItem('ikiz-theme') === 'dark') document.documentElement.classList.add('dark');
-                else document.documentElement.classList.remove('dark');
+                if (localStorage.getItem('ikiz-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.backgroundColor = '#0B1120';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.backgroundColor = '#F8FAFC';
+                }
             } catch (e) {}
         })();
     </script>
@@ -130,7 +135,7 @@
         }
     </style>
 </head>
-<body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+<body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
 
     <!-- Site-Wide Universe Backdrop (Dark Theme Only) -->
     <div class="universe-backdrop fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;" aria-hidden="true">
@@ -459,13 +464,17 @@
             }
         }
         document.getElementById('themeToggle')?.addEventListener('click', () => {
+            document.body.classList.add('transition-colors', 'duration-300');
             const isDark = document.documentElement.classList.toggle('dark');
+            document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
             try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         });
         window.addEventListener('pageshow', () => {
             try {
-                if (localStorage.getItem('ikiz-theme') === 'dark') document.documentElement.classList.add('dark');
+                const isDark = localStorage.getItem('ikiz-theme') === 'dark';
+                if (isDark) document.documentElement.classList.add('dark');
                 else document.documentElement.classList.remove('dark');
+                document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
             } catch (e) {}
         });
         (function initUniverseStarfield() {
