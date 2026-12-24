@@ -126,6 +126,18 @@
         button:hover i {
             color: #ffffff !important;
         }
+        .character-photo {
+            width: 100%;
+            height: 280px;
+            flex-shrink: 0;
+        }
+        @media (min-width: 768px) {
+            .character-photo {
+                width: 210px;
+                height: auto;
+                min-height: 290px;
+            }
+        }
     </style>
 </head>
 <body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
@@ -215,24 +227,28 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div class="p-8 rounded-3xl glass-panel feature-card-blue transition-all group shadow-sm">
-                    <div class="w-14 h-14 rounded-2xl bg-ikiz-blue/10 text-ikiz-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-compass"></i>
+                <div class="rounded-3xl glass-panel feature-card-blue transition-all group shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="character-photo overflow-hidden">
+                        <img src="/static/images/bobo.webp" alt="Bobo from iKiz Studio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style="object-position: center 20%;" loading="lazy" decoding="async">
                     </div>
-                    <h3 class="text-xl font-bold font-playful mb-3 text-ikiz-blue">Bobo</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                        Curious, energetic, and always ready for the next big discovery! Bobo loves steering the bus through town, building towering block castles, trying fun playroom experiments, and helping young viewers learn numbers, shapes, and everyday routines with a big smile.
-                    </p>
+                    <div class="p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold font-playful mb-3 text-ikiz-blue">Bobo</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Curious, energetic, and always ready for the next big discovery! Bobo loves steering the bus through town, building towering block castles, trying fun playroom experiments, and helping young viewers learn numbers, shapes, and everyday routines with a big smile.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="p-8 rounded-3xl glass-panel feature-card-orange transition-all group shadow-sm">
-                    <div class="w-14 h-14 rounded-2xl bg-ikiz-orange/10 text-ikiz-orange flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-star"></i>
+                <div class="rounded-3xl glass-panel feature-card-orange transition-all group shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="character-photo overflow-hidden">
+                        <img src="/static/images/zia.webp" alt="Zia from iKiz Studio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style="object-position: center 20%;" loading="lazy" decoding="async">
                     </div>
-                    <h3 class="text-xl font-bold font-playful mb-3 text-ikiz-orange">Zia</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                        Cheerful, imaginative, and full of warmth! Zia loves singing along to classic and bilingual nursery rhymes, painting bright colors, putting on puppet shows, and modeling kindness, sharing, and teamwork in every episode on our channel.
-                    </p>
+                    <div class="p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold font-playful mb-3 text-ikiz-orange">Zia</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Cheerful, imaginative, and full of warmth! Zia loves singing along to classic and bilingual nursery rhymes, painting bright colors, putting on puppet shows, and modeling kindness, sharing, and teamwork in every episode on our channel.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
