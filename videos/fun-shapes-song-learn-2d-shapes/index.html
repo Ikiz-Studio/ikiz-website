@@ -117,12 +117,6 @@
             0%, 100% { opacity: 0.7; transform: scale(1); }
             50% { opacity: 1; transform: scale(1.12); }
         }
-        @media (prefers-reduced-motion: reduce) {
-            .universe-nebula-left,
-            .universe-nebula-right {
-                animation: none;
-            }
-        }
         /* Global Button Hover Rule */
         button:hover {
             background-image: none !important;
@@ -500,7 +494,6 @@ Hexagon</div>
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
-            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let stars = [], width = 0, height = 0, lastTime = 0;
             function buildStars() {
                 width = Math.max(1, window.innerWidth);
@@ -529,7 +522,7 @@ Hexagon</div>
                 if (!document.documentElement.classList.contains('dark')) {
                     lastTime = time * 0.001;
                     ctx.clearRect(0, 0, width, height);
-                    if (!prefersReduced) requestAnimationFrame(draw);
+                    requestAnimationFrame(draw);
                     return;
                 }
                 if (width <= 1 || height <= 1) buildStars();
@@ -539,16 +532,16 @@ Hexagon</div>
                 lastTime = t;
                 for (let i = 0; i < stars.length; i++) {
                     const s = stars[i];
-                    if (!prefersReduced) {
-                        const drift = dt * (s.glow ? 0.07 : 0.035);
-                        s.x += (s.x - width / 2) * drift;
-                        s.y += (s.y - height / 2) * drift;
-                        if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
-                            s.x = width * (0.25 + Math.random() * 0.5);
-                            s.y = height * (0.25 + Math.random() * 0.5);
-                        }
+                    const drift = dt * (s.glow ? 0.22 : 0.12);
+                    const dx = s.x - width / 2;
+                    const dy = s.y - height / 2;
+                    s.x += dx * drift + (dx >= 0 ? 4 : -4) * dt;
+                    s.y += dy * drift + (dy >= 0 ? 2 : -2) * dt;
+                    if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+                        s.x = width * (0.25 + Math.random() * 0.5);
+                        s.y = height * (0.25 + Math.random() * 0.5);
                     }
-                    const twinkle = prefersReduced ? 1 : (0.55 + 0.45 * Math.sin(t * s.speed + s.phase));
+                    const twinkle = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
                     const alpha = s.baseAlpha * twinkle;
                     if (s.glow) {
                         const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
@@ -565,7 +558,7 @@ Hexagon</div>
                     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                if (!prefersReduced) requestAnimationFrame(draw);
+                requestAnimationFrame(draw);
             }
             buildStars();
             window.addEventListener('resize', () => { buildStars(); draw(performance.now()); });
