@@ -125,7 +125,10 @@
             scroll-snap-align: start;
             scroll-snap-stop: always;
         }
-        /* Universe Stars & Glitters */
+        /* Universe Stars & Glitters (Dark Theme Only) */
+        html:not(.dark) .universe-backdrop {
+            display: none;
+        }
         @keyframes universeTwinkle {
             0%, 100% { opacity: 0.25; transform: scale(0.8); }
             50% { opacity: 1; transform: scale(1.25); }
@@ -276,7 +279,7 @@
     <!-- HERO SECTION -->
     <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden">
         <!-- Universe Backdrop: Nebula Glows, Twinkling Stars & Glitters -->
-        <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="universe-backdrop absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
             <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-ikiz-blue/20 via-purple-500/15 to-ikiz-orange/20 blur-[120px] rounded-full"></div>
             <div class="absolute bottom-0 right-1/4 w-[380px] h-[380px] bg-gradient-to-tr from-indigo-500/15 via-ikiz-blue/15 to-ikiz-yellow/15 blur-[110px] rounded-full"></div>
 
