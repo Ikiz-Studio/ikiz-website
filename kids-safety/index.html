@@ -367,7 +367,7 @@
 
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#videos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-ikiz-blue to-ikiz-orange hover:opacity-95 text-white font-bold text-center shadow-lg hover:shadow-ikiz-blue/30 transition-all transform hover:-translate-y-0.5 font-playful text-lg">
+                        <a href="/videos" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-ikiz-blue to-ikiz-orange hover:opacity-95 text-white font-bold text-center shadow-lg hover:shadow-ikiz-blue/30 transition-all transform hover:-translate-y-0.5 font-playful text-lg">
                             Watch Videos <i class="fa-solid fa-play ml-2 text-sm"></i>
                         </a>
                         <a href="#shorts" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-slate-800 dark:text-white font-bold text-center border border-ikiz-orange/40 transition-all font-playful text-lg hover:bg-ikiz-orange/10">
@@ -425,54 +425,6 @@
                     <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Shorts</div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- MAIN YOUTUBE VIDEOS SHOWCASE -->
-    <section id="videos" class="pt-6 pb-6">
-        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8" style="max-width: min(92vw, 1680px);">
-            
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
-                    <div class="text-ikiz-orange text-sm font-bold tracking-widest uppercase mb-2 font-playful">Official Episodes</div>
-                    <h2 class="text-3xl sm:text-4xl font-black font-playful tracking-tight">Latest Videos &amp; Song Streams</h2>
-                    <a href="/videos" class="inline-flex items-center text-xs sm:text-sm font-bold text-ikiz-blue hover:underline mt-2">
-                        <span>Browse All Episodes, Lyrics &amp; Parent Notes</span>
-                        <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Category Filters -->
-                <div class="flex flex-wrap gap-2" id="categoryFilters">
-                    <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-ikiz-blue text-white shadow-md transition-all">
-                        All Videos
-                    </button>
-                    <button data-filter="rhymes" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
-                        Rhymes & Songs
-                    </button>
-                    <button data-filter="learning" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
-                        Fun Learning
-                    </button>
-                    <button data-filter="popular" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold glass-panel text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-all">
-                        Most Popular
-                    </button>
-                </div>
-            </div>
-
-            <!-- YouTube Videos Grid (Populated dynamically via yt-dlp API with Lazy Loading) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="videoGrid">
-                <!-- Dynamically rendered -->
-            </div>
-
-            <!-- Scalable Load More Pagination (Ensures fast load as video payload grows) -->
-            <div id="loadMoreVideosContainer" class="mt-12 text-center hidden">
-                <button id="loadMoreVideosBtn" onclick="loadMoreVideos()" aria-label="Load More Episodes" class="px-8 py-3.5 rounded-2xl glass-panel text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-ikiz-blue/40 hover:bg-ikiz-blue hover:text-white transition-all shadow-md font-playful inline-flex items-center justify-center space-x-2 group">
-                    <span>Load More Episodes</span>
-                    <i class="fa-solid fa-arrow-down transform group-hover:translate-y-1 transition-transform"></i>
-                </button>
-            </div>
-
         </div>
     </section>
 
