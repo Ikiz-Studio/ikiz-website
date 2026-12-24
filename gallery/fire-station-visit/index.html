@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('ikiz-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.backgroundColor = '#0B1120';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.backgroundColor = '#F8FAFC';
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <title>Fire Station Visit | Bobo &amp; Zia Gallery | iKiz Studio</title>
+    <meta name="description" content="Wearing bright yellow firefighter helmets, Bobo and Zia wave happily in front of a shiny red Engine Co. 1 fire truck alongside a friendly firefighter.">
+    <link rel="canonical" href="https://ikiz.in/gallery/fire-station-visit">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="iKiz Studio">
+    <meta property="og:title" content="Fire Station Visit | Bobo &amp; Zia Gallery">
+    <meta property="og:description" content="Wearing bright yellow firefighter helmets, Bobo and Zia wave happily in front of a shiny red Engine Co. 1 fire truck alongside a friendly firefighter.">
+    <meta property="og:url" content="https://ikiz.in/gallery/fire-station-visit">
+    <meta property="og:image" content="https://ikiz.in/static/images/gallery/bobo-zia-firestation.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=3">
+
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=3">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-playful { font-family: 'Fredoka', 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 136, 255, 0.15);
+        }
+        .dark .glass-panel {
+            background: rgba(22, 31, 56, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        html:not(.dark) .theme-icon-sun,
+        html.dark .theme-icon-moon {
+            display: none !important;
+        }
+        html:not(.dark) .theme-icon-moon,
+        html.dark .theme-icon-sun {
+            display: inline-block !important;
+        }
+        html:not(.dark) .universe-backdrop {
+            display: none;
+        }
+        body > main,
+        body > footer {
+            position: relative;
+            z-index: 1;
+        }
+        button:hover {
+            background-image: none !important;
+            background-color: #0088FF !important;
+            color: #ffffff !important;
+            border-color: #0088FF !important;
+        }
+        button:hover i {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Site-Wide Universe Backdrop (Dark Theme Only) -->
+    <div class="universe-backdrop fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;" aria-hidden="true">
+        <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <header class="sticky top-0 left-0 w-full z-50 glass-panel shadow-sm">
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8" style="max-width: min(92vw, 1680px);">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center space-x-3 group py-1" aria-label="iKiz Studio Home">
+                    <picture>
+                        <source srcset="/static/images/rocket.webp" type="image/webp">
+                        <img src="/static/images/rocket.webp" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow">
+                    </picture>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black tracking-wide font-playful leading-none">
+                            <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                        </span>
+                        <span class="text-xs font-bold tracking-widest text-ikiz-blue uppercase">studio</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <a href="/" class="hover:text-ikiz-blue transition-colors">Home</a>
+                    <a href="/about" class="hover:text-ikiz-blue transition-colors">About</a>
+                    <a href="/videos" class="hover:text-ikiz-blue transition-colors">Videos</a>
+                    <a href="/shorts" class="hover:text-ikiz-blue transition-colors">Shorts</a>
+                    <a href="/gallery" class="text-ikiz-blue font-bold">Gallery</a>
+                    <a href="/contact" class="hover:text-ikiz-blue transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm shadow-md">
+                        <i class="fa-brands fa-youtube text-base"></i>
+                        <span>Subscribe</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
+            <a href="/" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Home</a>
+            <a href="/about" class="block py-2 text-base font-semibold hover:text-ikiz-blue">About</a>
+            <a href="/videos" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Videos</a>
+            <a href="/shorts" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Shorts</a>
+            <a href="/gallery" class="block py-2 text-base font-semibold text-ikiz-blue">Gallery</a>
+            <a href="/contact" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Contact</a>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12" style="max-width: min(92vw, 1680px);">
+        <nav class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-ikiz-blue">Home</a>
+            <span>/</span>
+            <a href="/gallery" class="hover:text-ikiz-blue">Gallery</a>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-slate-100 font-semibold">Fire Station Visit</span>
+        </nav>
+
+        <article class="glass-panel rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl mb-12">
+            <div class="bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6">
+                <img src="/static/images/gallery/bobo-zia-firestation.webp" alt="Fire Station Visit" class="w-full max-w-5xl rounded-2xl object-contain shadow-lg" style="max-height: 75vh;">
+            </div>
+            <div class="p-6 sm:p-10 space-y-4">
+                <span class="text-ikiz-blue text-xs sm:text-sm font-bold tracking-widest uppercase font-playful">Bobo &amp; Zia Scene</span>
+                <h1 class="text-2xl sm:text-4xl font-black font-playful text-slate-900 dark:text-white leading-tight">
+                    Fire Station Visit
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+                    Wearing bright yellow firefighter helmets, Bobo and Zia wave happily in front of a shiny red Engine Co. 1 fire truck alongside a friendly firefighter.
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+                    <a href="/gallery/bowling-alley-strike" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                        <span>Previous: Bowling Alley Strike!</span>
+                    </a>
+                    <a href="/gallery" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-ikiz-blue text-white text-sm font-bold shadow">
+                        <i class="fa-solid fa-images text-xs"></i>
+                        <span>All Gallery Images</span>
+                    </a>
+                    <a href="/gallery/airplane-sky-adventure" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
+                        <span>Next: Airplane Sky Adventure</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <section>
+            <h2 class="text-2xl font-black font-playful mb-6 text-slate-900 dark:text-white">More from Bobo &amp; Zia Gallery</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <a href="/gallery/grocery-shopping-adventure" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-supermarket.webp" alt="Grocery Shopping Adventure" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">Grocery Shopping Adventure</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Bobo pushes a shopping cart stocked with bananas, cereal, and juice while Zia excitedly points out colorful cereal boxes in the supermarket aisle.</p>
+                    </div>
+                </a>
+                
+                <a href="/gallery/bowling-alley-strike" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-bowling.webp" alt="Bowling Alley Strike!" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">Bowling Alley Strike!</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Zia cheers with both hands in the air as a colorful bowling ball knocks down every pin for a big strike while Bobo smiles holding his bowling ball.</p>
+                    </div>
+                </a>
+                
+                <a href="/gallery/airplane-sky-adventure" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-airplane.webp" alt="Airplane Sky Adventure" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">Airplane Sky Adventure</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Buckled in with cozy neck pillows, Bobo and Zia look out the airplane window in wonder at the fluffy clouds and green fields far below.</p>
+                    </div>
+                </a>
+                
+                <a href="/gallery/nighttime-stargazing" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-stargazing.webp" alt="Nighttime Stargazing" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">Nighttime Stargazing</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Sitting on a cozy plaid picnic blanket under a glowing full moon and starry night sky, Bobo points to the constellations while Zia peeks through a telescope.</p>
+                    </div>
+                </a>
+                
+                <a href="/gallery/3d-movie-night" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-movienight.webp" alt="3D Movie Night" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">3D Movie Night</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Wearing retro 3D glasses on the living room couch, Bobo and Zia share a giant striped bucket of popcorn during a fun family movie night.</p>
+                    </div>
+                </a>
+                
+                <a href="/gallery/toy-shop-fun" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                    <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img src="/static/images/gallery/bobo-zia-toyshop.webp" alt="Toy Shop Fun" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">Toy Shop Fun</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2">Inside a colorful toy store filled with teddy bears, trains, and building sets, Bobo and Zia proudly hold up a Space Builder rocket box and an Animal Park playset.</p>
+                    </div>
+                </a>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 glass-panel shadow-sm border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4" style="max-width: min(92vw, 1680px);">
+            <a href="/" class="flex items-center space-x-2">
+                <span class="text-lg font-black font-playful"><span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span></span>
+                <span class="text-xs font-bold text-ikiz-blue uppercase">studio</span>
+                <span class="text-xs">© 2026 iKiz Studio</span>
+            </a>
+            <div class="flex flex-wrap gap-5 text-xs font-medium">
+                <a href="/" class="hover:text-ikiz-blue">Home</a>
+                <a href="/about" class="hover:text-ikiz-blue">About</a>
+                <a href="/videos" class="hover:text-ikiz-blue">Videos</a>
+                <a href="/shorts" class="hover:text-ikiz-blue">Shorts</a>
+                <a href="/gallery" class="hover:text-ikiz-blue">Gallery</a>
+                <a href="/privacy" class="hover:text-ikiz-blue">Privacy Policy</a>
+                <a href="/terms" class="hover:text-ikiz-blue">Terms of Service</a>
+                <a href="/kids-safety" class="hover:text-ikiz-blue">Kids Safety</a>
+                <a href="/contact" class="hover:text-ikiz-blue">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        });
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            document.body.classList.add('transition-colors', 'duration-300');
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
+            if (isDark && window._renderUniverseStars) window._renderUniverseStars();
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const isDark = localStorage.getItem('ikiz-theme') === 'dark';
+                if (isDark) document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+                document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
+            } catch (e) {}
+        });
+        (function initUniverseStarfield() {
+            const canvas = document.getElementById('universeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            let stars = [], width = 0, height = 0, lastTime = 0;
+            function buildStars() {
+                width = Math.max(1, window.innerWidth);
+                height = Math.max(1, window.innerHeight);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                stars = [];
+                const total = Math.min(240, Math.max(120, Math.floor((width * height) / 4200)));
+                for (let i = 0; i < total; i++) {
+                    const isBright = i < 16;
+                    stars.push({
+                        x: Math.random() * width,
+                        y: 84 + Math.random() * Math.max(40, height - 84),
+                        r: isBright ? (1.8 + Math.random() * 1.4) : (0.85 + Math.random() * 1.1),
+                        baseAlpha: isBright ? (0.75 + Math.random() * 0.25) : (0.45 + Math.random() * 0.5),
+                        speed: 0.6 + Math.random() * 1.8,
+                        phase: Math.random() * Math.PI * 2,
+                        glow: isBright,
+                        tint: Math.random() < 0.35 ? '186, 230, 253' : '255, 255, 255'
+                    });
+                }
+            }
+            function draw(time) {
+                if (!document.documentElement.classList.contains('dark')) {
+                    lastTime = time * 0.001;
+                    ctx.clearRect(0, 0, width, height);
+                    requestAnimationFrame(draw);
+                    return;
+                }
+                if (width <= 1 || height <= 1) buildStars();
+                ctx.clearRect(0, 0, width, height);
+                const t = time * 0.001;
+                const dt = Math.min(0.05, Math.max(0, t - lastTime));
+                lastTime = t;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const drift = dt * (s.glow ? 0.22 : 0.12);
+                    const dx = s.x - width / 2;
+                    const dy = s.y - height / 2;
+                    s.x += dx * drift + (dx >= 0 ? 4 : -4) * dt;
+                    s.y += dy * drift + (dy >= 0 ? 2 : -2) * dt;
+                    if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+                        s.x = width * (0.25 + Math.random() * 0.5);
+                        s.y = height * (0.25 + Math.random() * 0.5);
+                    }
+                    const twinkle = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+                    const alpha = s.baseAlpha * twinkle;
+                    if (s.glow) {
+                        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+                        grad.addColorStop(0, `rgba(${s.tint}, ${alpha})`);
+                        grad.addColorStop(0.35, `rgba(125, 211, 252, ${alpha * 0.45})`);
+                        grad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            buildStars();
+            window.addEventListener('resize', () => { buildStars(); draw(performance.now()); });
+            window._renderUniverseStars = () => draw(performance.now());
+            requestAnimationFrame(draw);
+        })();
+    </script>
+</body>
+</html>

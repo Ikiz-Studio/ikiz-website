@@ -35,6 +35,27 @@ from seo_utils import (  # noqa: E402
 
 app = Flask(__name__, template_folder=os.path.join(GEN_DIR, "templates"))
 
+GALLERY_ITEMS = [
+    {"slug": "grocery-shopping-adventure", "src": "/static/images/gallery/bobo-zia-supermarket.webp", "title": "Grocery Shopping Adventure", "desc": "Bobo pushes a shopping cart stocked with bananas, cereal, and juice while Zia excitedly points out colorful cereal boxes in the supermarket aisle."},
+    {"slug": "bowling-alley-strike", "src": "/static/images/gallery/bobo-zia-bowling.webp", "title": "Bowling Alley Strike!", "desc": "Zia cheers with both hands in the air as a colorful bowling ball knocks down every pin for a big strike while Bobo smiles holding his bowling ball."},
+    {"slug": "fire-station-visit", "src": "/static/images/gallery/bobo-zia-firestation.webp", "title": "Fire Station Visit", "desc": "Wearing bright yellow firefighter helmets, Bobo and Zia wave happily in front of a shiny red Engine Co. 1 fire truck alongside a friendly firefighter."},
+    {"slug": "airplane-sky-adventure", "src": "/static/images/gallery/bobo-zia-airplane.webp", "title": "Airplane Sky Adventure", "desc": "Buckled in with cozy neck pillows, Bobo and Zia look out the airplane window in wonder at the fluffy clouds and green fields far below."},
+    {"slug": "nighttime-stargazing", "src": "/static/images/gallery/bobo-zia-stargazing.webp", "title": "Nighttime Stargazing", "desc": "Sitting on a cozy plaid picnic blanket under a glowing full moon and starry night sky, Bobo points to the constellations while Zia peeks through a telescope."},
+    {"slug": "3d-movie-night", "src": "/static/images/gallery/bobo-zia-movienight.webp", "title": "3D Movie Night", "desc": "Wearing retro 3D glasses on the living room couch, Bobo and Zia share a giant striped bucket of popcorn during a fun family movie night."},
+    {"slug": "toy-shop-fun", "src": "/static/images/gallery/bobo-zia-toyshop.webp", "title": "Toy Shop Fun", "desc": "Inside a colorful toy store filled with teddy bears, trains, and building sets, Bobo and Zia proudly hold up a Space Builder rocket box and an Animal Park playset."},
+    {"slug": "sweet-treats-bakery", "src": "/static/images/gallery/bobo-zia-bakery.webp", "title": "Sweet Treats Bakery", "desc": "At Sweet Treats Bakery, Bobo and Zia admire rows of frosted donuts, cupcakes, croissants, and fruit tarts behind the glass display case."},
+    {"slug": "hot-air-balloon-meadow", "src": "/static/images/gallery/bobo-zia-balloons.webp", "title": "Hot Air Balloon Meadow", "desc": "Standing in a sunny flower-filled meadow, Bobo points up at giant rainbow hot air balloons floating across the blue sky with Zia."},
+    {"slug": "scenic-train-ride", "src": "/static/images/gallery/bobo-zia-train.webp", "title": "Scenic Train Ride", "desc": "Kneeling on their train seats with backpacks, Bobo and Zia wave out the window at a passing passenger train winding beside a mountain river."},
+    {"slug": "doctor-checkup-playtime", "src": "/static/images/gallery/bobo-zia-doctor.webp", "title": "Doctor Checkup Playtime", "desc": "Playing doctor in the living room, Bobo checks a teddy bear's heartbeat with a stethoscope while Zia puts a bandage on their toy puppy's paw."},
+    {"slug": "cardboard-puppet-show", "src": "/static/images/gallery/bobo-zia-puppetshow.webp", "title": "Cardboard Puppet Show", "desc": "Behind a handmade cardboard theater with red curtains, Bobo and Zia put on a lively puppet show with a green dragon and a pink bunny puppet."},
+    {"slug": "baking-soda-volcano-experiment", "src": "/static/images/gallery/bobo-zia-volcano.webp", "title": "Baking Soda Volcano Experiment", "desc": "Wearing safety goggles in their playroom lab, Bobo and Zia watch in amazement as their tabletop volcano erupts with fizzy orange foam."},
+    {"slug": "backyard-bubble-fun", "src": "/static/images/gallery/bobo-zia-bubbles.webp", "title": "Backyard Bubble Fun", "desc": "Running across the sunny green backyard lawn, Bobo chases giant shimmering soap bubbles as Zia waves a rainbow bubble wand."},
+    {"slug": "birthday-party-fun", "src": "/static/images/gallery/bobo-zia-birthday.webp", "title": "Birthday Party Fun with Bobo & Zia", "desc": "Bobo and Zia throw an unforgettable birthday bash surrounded by colorful balloons, party hats, twinkling fairy lights, confetti, and a rainbow birthday cake."},
+    {"slug": "building-blocks-creative-play", "src": "/static/images/gallery/bobo-zia-blocks.webp", "title": "Building Blocks & Creative Play", "desc": "In their sunny playroom, Bobo and Zia team up to build towering castles out of bright blocks while discovering shapes, colors, and teamwork."},
+    {"slug": "zoo-safari-adventure", "src": "/static/images/gallery/bobo-zia-zoo.webp", "title": "Zoo Safari Adventure", "desc": "Bobo snaps a happy selfie with Zia as tall spotted giraffes peek over the fence and friendly elephants wave their trunks along the safari trail."},
+    {"slug": "water-park-splash-fun", "src": "/static/images/gallery/bobo-zia-waterpark.webp", "title": "Water Park Splash Fun", "desc": "Bobo and Zia race down giant twisting water slides, splash through crystal-clear pools, and giggle beneath playful tipping water buckets."},
+]
+
 
 def load_cache() -> dict:
     with open(CACHE_PATH, "r", encoding="utf-8") as f:
@@ -237,6 +258,7 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
         {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/shorts", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/gallery", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
+    ] + [{"loc": f"{SITE_URL}/gallery/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
         {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
@@ -461,10 +483,25 @@ def main() -> None:
 
         gallery_html = render_template(
             "gallery.html",
+            gallery_items=GALLERY_ITEMS,
             site_url=SITE_URL,
         )
         write_text(os.path.join("gallery", "index.html"), gallery_html)
         write_text(os.path.join("gallary", "index.html"), gallery_html)
+
+        for idx, g_item in enumerate(GALLERY_ITEMS):
+            prev_item = GALLERY_ITEMS[(idx - 1) % len(GALLERY_ITEMS)]
+            next_item = GALLERY_ITEMS[(idx + 1) % len(GALLERY_ITEMS)]
+            related_items = [it for it in GALLERY_ITEMS if it["slug"] != g_item["slug"]][:6]
+            g_detail_html = render_template(
+                "gallery_detail.html",
+                item=g_item,
+                prev_item=prev_item,
+                next_item=next_item,
+                related_items=related_items,
+                site_url=SITE_URL,
+            )
+            write_text(os.path.join("gallery", g_item["slug"], "index.html"), g_detail_html)
 
         shorts_list_html = render_template(
             "shorts_list.html",

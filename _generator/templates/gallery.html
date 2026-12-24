@@ -145,67 +145,21 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {% set gallery_items = [
-                ("/static/images/gallery/bobo-zia-supermarket.webp", "Grocery Shopping Adventure", "Bobo pushes a shopping cart stocked with bananas, cereal, and juice while Zia excitedly points out colorful cereal boxes in the supermarket aisle."),
-                ("/static/images/gallery/bobo-zia-bowling.webp", "Bowling Alley Strike!", "Zia cheers with both hands in the air as a colorful bowling ball knocks down every pin for a big strike while Bobo smiles holding his bowling ball."),
-                ("/static/images/gallery/bobo-zia-firestation.webp", "Fire Station Visit", "Wearing bright yellow firefighter helmets, Bobo and Zia wave happily in front of a shiny red Engine Co. 1 fire truck alongside a friendly firefighter."),
-                ("/static/images/gallery/bobo-zia-airplane.webp", "Airplane Sky Adventure", "Buckled in with cozy neck pillows, Bobo and Zia look out the airplane window in wonder at the fluffy clouds and green fields far below."),
-                ("/static/images/gallery/bobo-zia-stargazing.webp", "Nighttime Stargazing", "Sitting on a cozy plaid picnic blanket under a glowing full moon and starry night sky, Bobo points to the constellations while Zia peeks through a telescope."),
-                ("/static/images/gallery/bobo-zia-movienight.webp", "3D Movie Night", "Wearing retro 3D glasses on the living room couch, Bobo and Zia share a giant striped bucket of popcorn during a fun family movie night."),
-                ("/static/images/gallery/bobo-zia-toyshop.webp", "Toy Shop Fun", "Inside a colorful toy store filled with teddy bears, trains, and building sets, Bobo and Zia proudly hold up a Space Builder rocket box and an Animal Park playset."),
-                ("/static/images/gallery/bobo-zia-bakery.webp", "Sweet Treats Bakery", "At Sweet Treats Bakery, Bobo and Zia admire rows of frosted donuts, cupcakes, croissants, and fruit tarts behind the glass display case."),
-                ("/static/images/gallery/bobo-zia-balloons.webp", "Hot Air Balloon Meadow", "Standing in a sunny flower-filled meadow, Bobo points up at giant rainbow hot air balloons floating across the blue sky with Zia."),
-                ("/static/images/gallery/bobo-zia-train.webp", "Scenic Train Ride", "Kneeling on their train seats with backpacks, Bobo and Zia wave out the window at a passing passenger train winding beside a mountain river."),
-                ("/static/images/gallery/bobo-zia-doctor.webp", "Doctor Checkup Playtime", "Playing doctor in the living room, Bobo checks a teddy bear's heartbeat with a stethoscope while Zia puts a bandage on their toy puppy's paw."),
-                ("/static/images/gallery/bobo-zia-puppetshow.webp", "Cardboard Puppet Show", "Behind a handmade cardboard theater with red curtains, Bobo and Zia put on a lively puppet show with a green dragon and a pink bunny puppet."),
-                ("/static/images/gallery/bobo-zia-volcano.webp", "Baking Soda Volcano Experiment", "Wearing safety goggles in their playroom lab, Bobo and Zia watch in amazement as their tabletop volcano erupts with fizzy orange foam."),
-                ("/static/images/gallery/bobo-zia-bubbles.webp", "Backyard Bubble Fun", "Running across the sunny green backyard lawn, Bobo chases giant shimmering soap bubbles as Zia waves a rainbow bubble wand."),
-                ("/static/images/gallery/bobo-zia-birthday.webp", "Birthday Party Fun with Bobo & Zia", "Bobo and Zia throw an unforgettable birthday bash surrounded by colorful balloons, party hats, twinkling fairy lights, confetti, and a rainbow birthday cake."),
-                ("/static/images/gallery/bobo-zia-blocks.webp", "Building Blocks & Creative Play", "In their sunny playroom, Bobo and Zia team up to build towering castles out of bright blocks while discovering shapes, colors, and teamwork."),
-                ("/static/images/gallery/bobo-zia-zoo.webp", "Zoo Safari Adventure", "Bobo snaps a happy selfie with Zia as tall spotted giraffes peek over the fence and friendly elephants wave their trunks along the safari trail."),
-                ("/static/images/gallery/bobo-zia-waterpark.webp", "Water Park Splash Fun", "Bobo and Zia race down giant twisting water slides, splash through crystal-clear pools, and giggle beneath playful tipping water buckets.")
-            ] %}
-            {% for src, title, desc in gallery_items %}
-            <article class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
-                <div role="button" tabindex="0" onclick="openGalleryLightbox({{ loop.index0 }})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGalleryLightbox({{ loop.index0 }});}" aria-label="View {{ title }}" class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800 cursor-pointer">
-                    <img src="{{ src }}" alt="{{ title }}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            {% for item in gallery_items %}
+            <a href="/gallery/{{ item.slug }}" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
+                    <img src="{{ item.src }}" alt="{{ item.title }}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                        <h2 class="text-lg font-bold font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">{{ title }}</h2>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{{ desc }}</p>
+                        <h2 class="text-lg font-bold font-playful text-slate-900 dark:text-slate-100 group-hover:text-ikiz-blue transition-colors">{{ item.title }}</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{{ item.desc }}</p>
                     </div>
                 </div>
-            </article>
+            </a>
             {% endfor %}
         </div>
     </main>
-
-    <!-- Lightbox Modal -->
-    <div id="galleryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 backdrop-blur-md p-4" style="backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
-        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-                <span id="galleryModalTitle" class="text-base sm:text-lg font-playful text-slate-900 dark:text-slate-100 truncate pr-4">Gallery</span>
-                <button type="button" onclick="closeGalleryLightbox()" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Gallery Lightbox">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="relative py-8 bg-white dark:bg-slate-950 flex flex-col md:flex-row items-start gap-5" style="padding-left: 3.5rem; padding-right: 3.5rem;">
-                <button type="button" onclick="stepGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors shadow-lg" title="Previous (Left Arrow)" aria-label="Previous image">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <div class="w-full flex items-center justify-center" style="flex: 1.35;">
-                    <img id="galleryModalImg" src="" alt="Gallery Preview" class="w-full rounded-2xl object-cover shadow-lg" style="height: clamp(240px, 50vh, 500px);">
-                </div>
-                <div class="w-full flex-1 flex flex-col justify-start text-left">
-                    <p id="galleryModalDesc" class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-                </div>
-                <button type="button" onclick="stepGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors shadow-lg" title="Next (Right Arrow)" aria-label="Next image">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-    </div>
 
     <footer class="py-10 glass-panel shadow-sm border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
         <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4" style="max-width: min(92vw, 1680px);">
@@ -229,45 +183,6 @@
     </footer>
 
     <script>
-        const GALLERY_DATA = [
-            {% for src, title, desc in gallery_items %}
-            { src: {{ src | tojson }}, title: {{ title | tojson }}, desc: {{ desc | tojson }} }{% if not loop.last %},{% endif %}
-            {% endfor %}
-        ];
-        let currentGalleryIdx = -1;
-
-        function openGalleryLightbox(idx) {
-            if (!GALLERY_DATA.length) return;
-            currentGalleryIdx = (idx + GALLERY_DATA.length) % GALLERY_DATA.length;
-            const item = GALLERY_DATA[currentGalleryIdx];
-            document.getElementById('galleryModalImg').src = item.src;
-            document.getElementById('galleryModalTitle').textContent = item.title;
-            document.getElementById('galleryModalDesc').textContent = item.desc;
-            document.getElementById('galleryModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function stepGallery(delta) {
-            if (currentGalleryIdx < 0) return;
-            openGalleryLightbox(currentGalleryIdx + delta);
-        }
-
-        function closeGalleryLightbox() {
-            document.getElementById('galleryModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-            currentGalleryIdx = -1;
-        }
-
-        document.getElementById('galleryModal')?.addEventListener('click', (e) => {
-            if (e.target.id === 'galleryModal') closeGalleryLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (currentGalleryIdx < 0) return;
-            if (e.key === 'Escape') closeGalleryLightbox();
-            else if (e.key === 'ArrowLeft') stepGallery(-1);
-            else if (e.key === 'ArrowRight') stepGallery(1);
-        });
-
         document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
             document.getElementById('mobileMenu')?.classList.toggle('hidden');
         });
