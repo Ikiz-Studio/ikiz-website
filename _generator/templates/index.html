@@ -140,6 +140,9 @@
             position: relative;
             z-index: 1;
         }
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
         .universe-nebula-left {
             background:
                 radial-gradient(circle at 2% 52%, rgba(186, 230, 253, 0.42) 0%, rgba(56, 189, 248, 0.22) 22%, transparent 52%),
@@ -308,9 +311,9 @@
                 <!-- Desktop Nav Links -->
                 <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
                     <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); event.preventDefault();" class="hover:text-ikiz-blue transition-colors">Home</a>
-                    <a href="#videos" class="hover:text-ikiz-blue transition-colors">Videos</a>
-                    <a href="#shorts" class="hover:text-ikiz-blue transition-colors">Shorts</a>
-                    <a href="#media" class="hover:text-ikiz-blue transition-colors">Gallery</a>
+                    <a href="#videos" onclick="scrollToSection('videos', event)" class="hover:text-ikiz-blue transition-colors">Videos</a>
+                    <a href="#shorts" onclick="scrollToSection('shorts', event)" class="hover:text-ikiz-blue transition-colors">Shorts</a>
+                    <a href="#media" onclick="scrollToSection('media', event)" class="hover:text-ikiz-blue transition-colors">Gallery</a>
                     <a href="#contact" onclick="openContactModal(event)" class="hover:text-ikiz-blue transition-colors">Contact</a>
                 </nav>
 
@@ -344,9 +347,9 @@
         <!-- Mobile Drawer Menu -->
         <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
             <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('mobileMenu').classList.add('hidden'); event.preventDefault();" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Home</a>
-            <a href="#videos" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Videos</a>
-            <a href="#shorts" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Shorts</a>
-            <a href="#media" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Gallery</a>
+            <a href="#videos" onclick="scrollToSection('videos', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Videos</a>
+            <a href="#shorts" onclick="scrollToSection('shorts', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Shorts</a>
+            <a href="#media" onclick="scrollToSection('media', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Gallery</a>
             <a href="#contact" onclick="openContactModal(event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Contact</a>
             <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-center shadow-lg">
                 <i class="fa-brands fa-youtube"></i>
@@ -1943,6 +1946,22 @@
                     document.body.style.overflow = 'auto';
                 }
             }
+        }
+
+        function scrollToSection(id, e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const el = document.getElementById(id);
+            if (!el) return;
+            const navHeight = 88;
+            const rect = el.getBoundingClientRect();
+            const viewH = window.innerHeight;
+            let targetY;
+            if (rect.height <= viewH - navHeight - 24) {
+                targetY = window.scrollY + rect.top - navHeight - Math.max(0, (viewH - navHeight - rect.height) / 2);
+            } else {
+                targetY = window.scrollY + rect.top - navHeight;
+            }
+            window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
         }
 
         function openContactModal(e) {
