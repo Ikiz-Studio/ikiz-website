@@ -205,20 +205,25 @@
         .dark .universe-glitter {
             filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.85));
         }
-        /* Stat Number Hover Highlight */
-        #statFollowers, #statVideos, #statShorts {
-            display: inline-block;
+        /* Stat Number & Icon Hover Highlight */
+        #statFollowers, #statVideos, #statShorts, .stat-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: transform 0.25s ease, filter 0.25s ease;
         }
-        .feature-card-blue:hover #statFollowers {
+        .feature-card-blue:hover #statFollowers,
+        .feature-card-blue:hover .stat-icon {
             transform: scale(1.12);
             filter: drop-shadow(0 0 12px rgba(0, 136, 255, 0.75));
         }
-        .feature-card-orange:hover #statVideos {
+        .feature-card-orange:hover #statVideos,
+        .feature-card-orange:hover .stat-icon {
             transform: scale(1.12);
             filter: drop-shadow(0 0 12px rgba(255, 107, 0, 0.75));
         }
-        .feature-card-green:hover #statShorts {
+        .feature-card-green:hover #statShorts,
+        .feature-card-green:hover .stat-icon {
             transform: scale(1.12);
             filter: drop-shadow(0 0 12px rgba(118, 200, 0, 0.75));
         }
@@ -414,26 +419,32 @@
 
             <!-- Creator Stats (3 stretched containers across the hero) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                <div class="glass-panel feature-card-blue rounded-2xl text-center transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
-                    <div class="inline-flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-users text-ikiz-blue" style="font-size: clamp(1.5rem, 2vw, 2.2rem);" aria-hidden="true"></i>
-                        <div id="statFollowers" class="font-black font-playful text-ikiz-blue" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ (channel.followers_formatted | replace(' Subscribers', '+')) if channel and channel.followers_formatted else '250+' }}</div>
+                <div class="glass-panel feature-card-blue rounded-2xl flex items-center justify-center gap-5 sm:gap-6 transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
+                    <div class="stat-icon w-14 h-14 rounded-2xl bg-ikiz-blue/10 text-ikiz-blue shrink-0" style="font-size: clamp(1.5rem, 2vw, 2.1rem);">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
                     </div>
-                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Subscribers</div>
+                    <div class="text-left">
+                        <div id="statFollowers" class="font-black font-playful text-ikiz-blue leading-none" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ (channel.followers_formatted | replace(' Subscribers', '+')) if channel and channel.followers_formatted else '250+' }}</div>
+                        <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Subscribers</div>
+                    </div>
                 </div>
-                <div class="glass-panel feature-card-orange rounded-2xl text-center transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
-                    <div class="inline-flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-video text-ikiz-orange" style="font-size: clamp(1.5rem, 2vw, 2.2rem);" aria-hidden="true"></i>
-                        <div id="statVideos" class="font-black font-playful text-ikiz-orange" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ counts.videos if counts and counts.videos else (videos|length if videos else 18) }}+</div>
+                <div class="glass-panel feature-card-orange rounded-2xl flex items-center justify-center gap-5 sm:gap-6 transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
+                    <div class="stat-icon w-14 h-14 rounded-2xl bg-ikiz-orange/10 text-ikiz-orange shrink-0" style="font-size: clamp(1.5rem, 2vw, 2.1rem);">
+                        <i class="fa-solid fa-video" aria-hidden="true"></i>
                     </div>
-                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Videos</div>
+                    <div class="text-left">
+                        <div id="statVideos" class="font-black font-playful text-ikiz-orange leading-none" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ counts.videos if counts and counts.videos else (videos|length if videos else 18) }}+</div>
+                        <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Videos</div>
+                    </div>
                 </div>
-                <div class="glass-panel feature-card-green rounded-2xl text-center transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
-                    <div class="inline-flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-bolt text-ikiz-green" style="font-size: clamp(1.5rem, 2vw, 2.2rem);" aria-hidden="true"></i>
-                        <div id="statShorts" class="font-black font-playful text-ikiz-green" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ counts.shorts if counts and counts.shorts else (shorts|length if shorts else 24) }}+</div>
+                <div class="glass-panel feature-card-green rounded-2xl flex items-center justify-center gap-5 sm:gap-6 transition-all shadow-sm" style="padding: clamp(1.15rem, 1.8vw, 1.85rem);">
+                    <div class="stat-icon w-14 h-14 rounded-2xl bg-ikiz-green/10 text-ikiz-green shrink-0" style="font-size: clamp(1.5rem, 2vw, 2.1rem);">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
                     </div>
-                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Shorts</div>
+                    <div class="text-left">
+                        <div id="statShorts" class="font-black font-playful text-ikiz-green leading-none" style="font-size: clamp(1.85rem, 2.5vw, 2.75rem);">{{ counts.shorts if counts and counts.shorts else (shorts|length if shorts else 24) }}+</div>
+                        <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Shorts</div>
+                    </div>
                 </div>
             </div>
         </div>
