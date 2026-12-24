@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
         (function() {
             try {
-                var t = localStorage.getItem('ikiz-theme');
-                if (t === 'light') document.documentElement.classList.remove('dark');
-                else if (t === 'dark') document.documentElement.classList.add('dark');
+                if (localStorage.getItem('ikiz-theme') === 'dark') document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
             } catch (e) {}
         })();
     </script>
@@ -242,11 +241,6 @@
                 
                 <!-- Hero Left Content -->
                 <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-panel text-xs sm:text-sm font-bold text-ikiz-blue shadow-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-ikiz-green animate-ping"></span>
-                        <span>Official iKiz Studio YouTube Hub</span>
-                    </div>
-
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-none font-playful">
                         Welcome to <span class="gradient-text">iKiz Studio!</span> 🚀
                     </h1>
@@ -263,22 +257,6 @@
                         <a href="#shorts" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel text-slate-800 dark:text-white font-bold text-center border border-ikiz-orange/40 transition-all font-playful text-lg hover:bg-ikiz-orange/10">
                             Explore Shorts <i class="fa-solid fa-bolt text-ikiz-yellow ml-1"></i>
                         </a>
-                    </div>
-
-                    <!-- Creator Stats (Populated dynamically from server, updated on live fetch) -->
-                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <div id="statFollowers" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-blue">683+</div>
-                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Subscribers</div>
-                        </div>
-                        <div>
-                            <div id="statVideos" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-orange">24+</div>
-                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Videos</div>
-                        </div>
-                        <div>
-                            <div id="statShorts" class="text-2xl sm:text-3xl font-black font-playful text-ikiz-green">31+</div>
-                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">Shorts</div>
-                        </div>
                     </div>
                 </div>
 
@@ -515,6 +493,22 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Creator Stats (3 stretched containers across the page) -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-blue/30 shadow-sm">
+                    <div id="statFollowers" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-blue">683+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Subscribers</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-orange/30 shadow-sm">
+                    <div id="statVideos" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-orange">24+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Videos</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-green/30 shadow-sm">
+                    <div id="statShorts" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-green">31+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Shorts</div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -619,6 +613,22 @@
                             <div id="mainFormAlert" class="hidden"></div>
                         </form>
                     </div>
+                </div>
+            </div>
+
+            <!-- Creator Stats (3 stretched containers across the page) -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-blue/30 shadow-sm">
+                    <div id="statFollowers" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-blue">683+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Subscribers</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-orange/30 shadow-sm">
+                    <div id="statVideos" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-orange">24+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Videos</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 text-center border border-ikiz-green/30 shadow-sm">
+                    <div id="statShorts" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-green">31+</div>
+                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Shorts</div>
                 </div>
             </div>
         </div>
@@ -1960,9 +1970,8 @@
             });
             window.addEventListener('pageshow', () => {
                 try {
-                    const t = localStorage.getItem('ikiz-theme');
-                    if (t === 'light') document.documentElement.classList.remove('dark');
-                    else if (t === 'dark') document.documentElement.classList.add('dark');
+                    if (localStorage.getItem('ikiz-theme') === 'dark') document.documentElement.classList.add('dark');
+                    else document.documentElement.classList.remove('dark');
                 } catch (e) {}
             });
 
