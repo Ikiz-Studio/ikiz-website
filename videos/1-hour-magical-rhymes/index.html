@@ -170,12 +170,23 @@
                         <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
                         <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
                     </button>
-                    <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm hover:opacity-95 transition-all shadow-md">
+                    <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm hover:opacity-95 transition-all shadow-md">
                         <i class="fa-brands fa-youtube text-base sm:text-lg"></i>
                         <span>Subscribe</span>
                     </a>
+                    <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
                 </div>
             </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
+            <a href="/" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Home</a>
+            <a href="/about" class="block py-2 text-base font-semibold hover:text-ikiz-blue">About</a>
+            <a href="/videos" class="block py-2 text-base font-semibold text-ikiz-blue">Videos</a>
+            <a href="/#shorts" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Shorts</a>
+            <a href="/#media" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Gallery</a>
+            <a href="/contact" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Contact</a>
         </div>
     </header>
 
@@ -458,6 +469,9 @@
                 });
             }
         }
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        });
         document.getElementById('themeToggle')?.addEventListener('click', () => {
             document.body.classList.add('transition-colors', 'duration-300');
             const isDark = document.documentElement.classList.toggle('dark');
