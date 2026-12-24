@@ -236,6 +236,7 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
         {"loc": f"{SITE_URL}/about", "lastmod": today, "changefreq": "monthly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/shorts", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
+        {"loc": f"{SITE_URL}/gallery", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
@@ -457,6 +458,13 @@ def main() -> None:
             site_url=SITE_URL,
         )
         write_text(os.path.join("about", "index.html"), about_html)
+
+        gallery_html = render_template(
+            "gallery.html",
+            site_url=SITE_URL,
+        )
+        write_text(os.path.join("gallery", "index.html"), gallery_html)
+        write_text(os.path.join("gallary", "index.html"), gallery_html)
 
         shorts_list_html = render_template(
             "shorts_list.html",
