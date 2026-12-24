@@ -157,6 +157,16 @@
         .dark .universe-glitter {
             filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.85));
         }
+        /* Global Button Hover Rule */
+        button:hover {
+            background-image: none !important;
+            background-color: #0088FF !important;
+            color: #ffffff !important;
+            border-color: #0088FF !important;
+        }
+        button:hover i {
+            color: #ffffff !important;
+        }
         .no-scrollbar::-webkit-scrollbar {
             display: none !important;
             width: 0 !important;
@@ -874,7 +884,7 @@
     <div id="imageModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 backdrop-blur-md p-4" style="backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
         <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-                <span id="imageModalTitle" class="text-base sm:text-lg font-bold font-playful text-slate-900 dark:text-slate-100 truncate pr-4">Bobo & Zia Gallery</span>
+                <span id="imageModalTitle" class="text-base sm:text-lg font-playful text-slate-900 dark:text-slate-100 truncate pr-4">Bobo & Zia Gallery</span>
                 <button onclick="closeModalById('imageModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Image Lightbox">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
