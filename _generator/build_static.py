@@ -233,6 +233,7 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [
         {"loc": f"{SITE_URL}/", "lastmod": today, "changefreq": "daily", "priority": "1.0"},
+        {"loc": f"{SITE_URL}/about", "lastmod": today, "changefreq": "monthly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
@@ -444,6 +445,12 @@ def main() -> None:
                 home_schema_json=home_schema_json,
             )
             write_text(out_rel, html_out)
+
+        about_html = render_template(
+            "about.html",
+            site_url=SITE_URL,
+        )
+        write_text(os.path.join("about", "index.html"), about_html)
 
         videos_list_html = render_template(
             "videos_list.html",

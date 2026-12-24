@@ -309,6 +309,7 @@
                 <!-- Desktop Nav Links -->
                 <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
                     <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); event.preventDefault();" class="hover:text-ikiz-blue transition-colors">Home</a>
+                    <a href="/about" class="hover:text-ikiz-blue transition-colors">About</a>
                     <a href="#videos" onclick="scrollToSection('videos', event)" class="hover:text-ikiz-blue transition-colors">Videos</a>
                     <a href="#shorts" onclick="scrollToSection('shorts', event)" class="hover:text-ikiz-blue transition-colors">Shorts</a>
                     <a href="#media" onclick="scrollToSection('media', event)" class="hover:text-ikiz-blue transition-colors">Gallery</a>
@@ -345,6 +346,7 @@
         <!-- Mobile Drawer Menu -->
         <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
             <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('mobileMenu').classList.add('hidden'); event.preventDefault();" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Home</a>
+            <a href="/about" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">About</a>
             <a href="#videos" onclick="scrollToSection('videos', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Videos</a>
             <a href="#shorts" onclick="scrollToSection('shorts', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Shorts</a>
             <a href="#media" onclick="scrollToSection('media', event); document.getElementById('mobileMenu').classList.add('hidden');" class="block py-2 text-base font-semibold hover:text-ikiz-blue mobile-nav-link">Gallery</a>
@@ -369,7 +371,7 @@
                     </h1>
 
                     <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
-                        Join Bobo & Zia on fun learning adventures, colorful nursery rhymes, creative storytelling, and exciting YouTube Shorts!
+                        Join Bobo & Zia on fun learning adventures, colorful nursery rhymes, creative storytelling, and exciting YouTube Shorts! <a href="/about" class="text-ikiz-blue font-bold hover:underline inline-flex items-center">View More <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
                     </p>
 
                     <!-- CTA Buttons -->
