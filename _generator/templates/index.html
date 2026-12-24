@@ -356,9 +356,9 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section id="hero" class="relative overflow-hidden flex items-center" style="min-height: 100dvh; padding-top: 6rem; padding-bottom: 2rem;">
+    <section id="hero" class="relative overflow-hidden flex flex-col" style="min-height: 100dvh; padding-top: 6rem; padding-bottom: 2.5rem;">
 
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-evenly gap-8" style="max-width: min(92vw, 1440px);">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <!-- Hero Left Content -->
@@ -417,7 +417,7 @@
             </div>
 
             <!-- Creator Stats (3 stretched containers across the hero) -->
-            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 <div class="glass-panel feature-card-blue rounded-2xl p-6 text-center transition-all shadow-sm">
                     <div id="statFollowers" class="text-3xl sm:text-4xl font-black font-playful text-ikiz-blue">{{ (channel.followers_formatted | replace(' Subscribers', '+')) if channel and channel.followers_formatted else '250+' }}</div>
                     <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Subscribers</div>
