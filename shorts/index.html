@@ -68,6 +68,26 @@
             position: relative;
             z-index: 1;
         }
+        /* Infinite Vertical Snap Reels Feed */
+        .reels-feed-scroller {
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            scroll-behavior: smooth;
+        }
+        .reel-snap-item {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
         /* Global Button Hover Rule */
         button:hover {
             background-image: none !important;
@@ -138,19 +158,25 @@
     </header>
 
     <main class="flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-12" style="max-width: min(92vw, 1680px);">
-        <div class="mb-10 text-center max-w-3xl mx-auto">
-            <span class="text-ikiz-orange text-sm font-bold tracking-widest uppercase font-playful">9:16 Vertical Reels</span>
-            <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight mt-2 text-slate-900 dark:text-white">
-                iKiz Studio Reels &amp; Shorts
-            </h1>
-            <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
-                Watch every bite-sized Bobo &amp; Zia nursery rhyme, funny moment, and vertical 9:16 YouTube Short.
-            </p>
+        <div class="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-ikiz-orange text-sm font-bold tracking-widest uppercase font-playful">9:16 Vertical Reels</span>
+                <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight mt-1 text-slate-900 dark:text-white">
+                    iKiz Studio Reels &amp; Shorts
+                </h1>
+                <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">
+                    Watch every bite-sized Bobo &amp; Zia nursery rhyme, funny moment, and vertical 9:16 YouTube Short.
+                </p>
+            </div>
+            <button type="button" onclick="openReelsFeed(0)" class="px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 via-ikiz-orange to-ikiz-yellow text-white text-sm font-bold shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center space-x-2 font-playful self-start sm:self-auto" aria-label="Open Infinite Reels Feed">
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Shorts Feed ⚡</span>
+            </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
             
-            <div role="button" tabindex="0" onclick="openShortModal(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(0);}" aria-label="Play short: On a sunny morning  | Grandpa &amp; Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(0);}" aria-label="Play short: On a sunny morning  | Grandpa &amp; Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/z5EHkIrVUnk/sddefault.webp" alt="On a sunny morning  | Grandpa &amp; Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -170,7 +196,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(1);}" aria-label="Play short: You Can Be a Hero Too! ✨ | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(1);}" aria-label="Play short: You Can Be a Hero Too! ✨ | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/hBfiB4qLnqo/sddefault.webp" alt="You Can Be a Hero Too! ✨ | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -190,7 +216,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(2);}" aria-label="Play short: Maya&#39;s Animal Groups Adventure! 🐰🐦🐟🐢 | Kids Educational Story" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(2);}" aria-label="Play short: Maya&#39;s Animal Groups Adventure! 🐰🐦🐟🐢 | Kids Educational Story" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/Qivk4jvtcOw/sddefault.webp" alt="Maya&#39;s Animal Groups Adventure! 🐰🐦🐟🐢 | Kids Educational Story" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -210,7 +236,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(3);}" aria-label="Play short: Little Leo&#39;s Screen Time Lesson! 👀✨ | Healthy Habits for Kids | Moral Story" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(3);}" aria-label="Play short: Little Leo&#39;s Screen Time Lesson! 👀✨ | Healthy Habits for Kids | Moral Story" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/UCpIx_njEo4/sddefault.webp" alt="Little Leo&#39;s Screen Time Lesson! 👀✨ | Healthy Habits for Kids | Moral Story" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -230,7 +256,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(4);}" aria-label="Play short: Little Star Twinkle &amp; The Kind Moon! ✨🌙 | Kids Moral Story #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(4);}" aria-label="Play short: Little Star Twinkle &amp; The Kind Moon! ✨🌙 | Kids Moral Story #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/0aUT0ZyIPB8/sddefault.webp" alt="Little Star Twinkle &amp; The Kind Moon! ✨🌙 | Kids Moral Story #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -250,7 +276,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(5);}" aria-label="Play short: Time to Clean Up! 🧸 Learn Counting &amp; Tidying Up for Toddlers #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(5);}" aria-label="Play short: Time to Clean Up! 🧸 Learn Counting &amp; Tidying Up for Toddlers #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/JBhpDSOamdc/sddefault.webp" alt="Time to Clean Up! 🧸 Learn Counting &amp; Tidying Up for Toddlers #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -270,7 +296,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(6);}" aria-label="Play short: Twinkle Twinkle Little Star ⭐ | 3D Nursery Rhymes for Kids | iKiz Studio" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(6);}" aria-label="Play short: Twinkle Twinkle Little Star ⭐ | 3D Nursery Rhymes for Kids | iKiz Studio" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/KHBG3CSyP6Y/sddefault.webp" alt="Twinkle Twinkle Little Star ⭐ | 3D Nursery Rhymes for Kids | iKiz Studio" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -290,7 +316,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(7);}" aria-label="Play short: Happy Diwali | Sparkling Diwali Fun For Little Ones!" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(7);}" aria-label="Play short: Happy Diwali | Sparkling Diwali Fun For Little Ones!" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/SfqWc2USk6E/sddefault.webp" alt="Happy Diwali | Sparkling Diwali Fun For Little Ones!" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -310,7 +336,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(8);}" aria-label="Play short: Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(8);}" aria-label="Play short: Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/SGZD4FIoCY4/sddefault.webp" alt="Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -330,7 +356,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(9)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(9);}" aria-label="Play short: Happy Little Cow| एक प्यारी गाय | Moo Moo Magic! 🐮| Fun Nursery Rhymes for Kids | IKIZ #studio" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(9)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(9);}" aria-label="Play short: Happy Little Cow| एक प्यारी गाय | Moo Moo Magic! 🐮| Fun Nursery Rhymes for Kids | IKIZ #studio" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/BB14cY9f9Q0/sddefault.webp" alt="Happy Little Cow| एक प्यारी गाय | Moo Moo Magic! 🐮| Fun Nursery Rhymes for Kids | IKIZ #studio" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -350,7 +376,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(10)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(10);}" aria-label="Play short: Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(10)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(10);}" aria-label="Play short: Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/24Xngx_jQsY/sddefault.webp" alt="Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -370,7 +396,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(11)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(11);}" aria-label="Play short: Five Little Puppies Jumping On The Bed | Naughty Puppies" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(11)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(11);}" aria-label="Play short: Five Little Puppies Jumping On The Bed | Naughty Puppies" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/5d-s7GxZG6Q/sddefault.webp" alt="Five Little Puppies Jumping On The Bed | Naughty Puppies" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -390,7 +416,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(12)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(12);}" aria-label="Play short: Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(12)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(12);}" aria-label="Play short: Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/U1t9Qn-eZrA/sddefault.webp" alt="Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -410,7 +436,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(13)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(13);}" aria-label="Play short: Go step-by-step | I DID IT! 👑 Mini Champion | Toddler Victory Moment 🏆" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(13)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(13);}" aria-label="Play short: Go step-by-step | I DID IT! 👑 Mini Champion | Toddler Victory Moment 🏆" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/QMuHHOlXQU0/sddefault.webp" alt="Go step-by-step | I DID IT! 👑 Mini Champion | Toddler Victory Moment 🏆" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -430,7 +456,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(14)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(14);}" aria-label="Play short: Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(14)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(14);}" aria-label="Play short: Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/lzkpbTsW52M/sddefault.webp" alt="Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -450,7 +476,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(15)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(15);}" aria-label="Play short: Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(15)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(15);}" aria-label="Play short: Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/KLEQxaZ8iRk/sddefault.webp" alt="Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -470,7 +496,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(16)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(16);}" aria-label="Play short: Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(16)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(16);}" aria-label="Play short: Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/-nQxa3gbU9U/sddefault.webp" alt="Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -490,7 +516,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(17)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(17);}" aria-label="Play short: ABC Song U to Z for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(17)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(17);}" aria-label="Play short: ABC Song U to Z for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/WLrbtirgsYA/sddefault.webp" alt="ABC Song U to Z for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -510,7 +536,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(18)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(18);}" aria-label="Play short: ABC Song P to T for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(18)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(18);}" aria-label="Play short: ABC Song P to T for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/UBQdhPiuiso/sddefault.webp" alt="ABC Song P to T for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -530,7 +556,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(19)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(19);}" aria-label="Play short: ABC Song K to O for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(19)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(19);}" aria-label="Play short: ABC Song K to O for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/lIxkOfr6JZQ/sddefault.webp" alt="ABC Song K to O for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -550,7 +576,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(20)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(20);}" aria-label="Play short: ABC Song F to J for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(20)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(20);}" aria-label="Play short: ABC Song F to J for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/D_AsMpJZ118/sddefault.webp" alt="ABC Song F to J for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -570,7 +596,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(21)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(21);}" aria-label="Play short: ABC Song A to E for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(21)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(21);}" aria-label="Play short: ABC Song A to E for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/MxHHmglqj7s/sddefault.webp" alt="ABC Song A to E for Kids #shorts   | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -590,7 +616,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(22)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(22);}" aria-label="Play short: Rain Rain Go Away" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(22)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(22);}" aria-label="Play short: Rain Rain Go Away" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/grAJemb1zzg/sddefault.webp" alt="Rain Rain Go Away" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -610,7 +636,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(23)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(23);}" aria-label="Play short: Hickory Dickory Dock 🐭⏰ | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(23)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(23);}" aria-label="Play short: Hickory Dickory Dock 🐭⏰ | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/IDkivmNtaDI/sddefault.webp" alt="Hickory Dickory Dock 🐭⏰ | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -630,7 +656,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(24)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(24);}" aria-label="Play short: Let&#39;s Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #झूला #jhula #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(24)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(24);}" aria-label="Play short: Let&#39;s Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #झूला #jhula #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/sAILEOCZM2M/sddefault.webp" alt="Let&#39;s Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #झूला #jhula #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -650,7 +676,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(25)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(25);}" aria-label="Play short: Color with bobo" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(25)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(25);}" aria-label="Play short: Color with bobo" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/AixfFCueWHQ/sddefault.webp" alt="Color with bobo" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -670,7 +696,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(26)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(26);}" aria-label="Play short: Learn Colors with Fun ! Color Recognition for Toddlers &amp; Preschoolers #rhymes #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(26)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(26);}" aria-label="Play short: Learn Colors with Fun ! Color Recognition for Toddlers &amp; Preschoolers #rhymes #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/drPTT10ukO4/sddefault.webp" alt="Learn Colors with Fun ! Color Recognition for Toddlers &amp; Preschoolers #rhymes #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -690,7 +716,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(27)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(27);}" aria-label="Play short: Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(27)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(27);}" aria-label="Play short: Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/le_fdTDE9i0/sddefault.webp" alt="Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -710,7 +736,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(28)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(28);}" aria-label="Play short: ABC Song for Kids #shorts | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(28)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(28);}" aria-label="Play short: ABC Song for Kids #shorts | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/E6h67OhzuBY/sddefault.webp" alt="ABC Song for Kids #shorts | Learn the Alphabet &amp; Phonics | #nurseryrhymes #reels #shorts" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -730,7 +756,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(29)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(29);}" aria-label="Play short: Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(29)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(29);}" aria-label="Play short: Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/VX4wMvaVYmM/sddefault.webp" alt="Fun Shapes Song &amp; Lesson for Toddlers #reels  Learn #2D Shapes Easily" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -750,7 +776,7 @@
                 </div>
             </div>
             
-            <div role="button" tabindex="0" onclick="openShortModal(30)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal(30);}" aria-label="Play short: Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! 🚌" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed(30)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed(30);}" aria-label="Play short: Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! 🚌" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="https://i.ytimg.com/vi_webp/t04C5VE93hw/sddefault.webp" alt="Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! 🚌" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -773,33 +799,43 @@
         </div>
     </main>
 
-    <!-- 9:16 Short Player Modal -->
-    <div id="shortModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4">
-        <div class="relative w-full max-w-[400px] bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
-                <div class="flex items-center space-x-2 truncate pr-3">
-                    <span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-playful flex-shrink-0">9:16</span>
-                    <span id="shortModalTitle" class="text-sm font-bold font-playful text-slate-200 truncate">iKiz Short</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <button type="button" onclick="stepShort(-1)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" title="Previous Short" aria-label="Previous Short">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button type="button" onclick="stepShort(1)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" title="Next Short" aria-label="Next Short">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                    <button type="button" onclick="closeShortModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center" title="Close (Esc)" aria-label="Close Short Player">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
+    <!-- INFINITE VERTICAL SNAP REELS / SHORTS FEED MODAL -->
+    <div id="reelsFeedModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center select-none overflow-hidden" role="dialog" aria-modal="true" aria-label="iKiz Shorts & Reels Feed">
+        <div class="absolute top-0 left-0 right-0 z-40 p-4 sm:p-5 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none">
+            <div class="flex items-center space-x-3 pointer-events-auto">
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-arrow-left text-base group-hover:-translate-x-0.5 transition-transform"></i>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-mono tracking-wider shadow">9:16 REEL</span>
+                    <span id="reelsFeedCounter" class="text-xs sm:text-sm font-bold text-white font-playful drop-shadow">Reel 1 of 31</span>
                 </div>
             </div>
-            <div class="relative aspect-[9/16] w-full max-h-[75vh] bg-black">
-                <iframe id="shortModalIframe" class="w-full h-full" src="" title="iKiz Short Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+            <div class="flex items-center space-x-2 pointer-events-auto">
+                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all shadow-md">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>@IkizStudio</span>
+                </a>
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white hidden sm:flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-xmark text-lg group-hover:scale-110 transition-transform"></i>
+                </button>
             </div>
-            <div class="flex items-center justify-between px-5 py-3 bg-slate-950/90 border-t border-slate-800 text-xs">
-                <a id="shortModalYtLink" href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="font-bold text-ikiz-blue hover:underline">Open on YouTube →</a>
-                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold">Subscribe</a>
+        </div>
+
+        <div class="hidden md:flex flex-col items-center space-y-4 absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-40">
+            <button onclick="navigateReelSlide(-1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Previous Reel (Up Arrow)" aria-label="Previous Reel Slide">
+                <i class="fa-solid fa-chevron-up text-lg group-hover:-translate-y-0.5 transition-transform"></i>
+            </button>
+            <div class="px-2.5 py-1 rounded-xl bg-black/60 border border-white/10 text-[10px] text-slate-300 font-mono text-center backdrop-blur-md shadow">
+                <span>SWIPE / ↑↓</span>
             </div>
+            <button onclick="navigateReelSlide(1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Next Reel (Down Arrow)" aria-label="Next Reel Slide">
+                <i class="fa-solid fa-chevron-down text-lg group-hover:translate-y-0.5 transition-transform"></i>
+            </button>
+        </div>
+
+        <div id="reelsFeedScroller" class="reels-feed-scroller no-scrollbar w-full h-[100dvh] max-w-[440px] overflow-y-scroll overflow-x-hidden flex flex-col relative mx-auto bg-black shadow-2xl">
         </div>
     </div>
 
@@ -823,46 +859,221 @@
     </footer>
 
     <script>
-        const SHORTS_DATA = [{"duration": "0:30", "embed_url": "https://www.youtube.com/embed/z5EHkIrVUnk?autoplay=1", "id": "z5EHkIrVUnk", "thumbnail": "https://i.ytimg.com/vi_webp/z5EHkIrVUnk/sddefault.webp", "title": "On a sunny morning  | Grandpa \u0026 Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts", "type": "short", "upload_date": "2026-12-22T23:34:36+05:30", "url": "https://www.youtube.com/shorts/z5EHkIrVUnk", "views": "14 views", "views_raw": 14}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/hBfiB4qLnqo?autoplay=1", "id": "hBfiB4qLnqo", "thumbnail": "https://i.ytimg.com/vi_webp/hBfiB4qLnqo/sddefault.webp", "title": "You Can Be a Hero Too! \u2728 | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes", "type": "short", "upload_date": "2026-12-10T18:00:04+05:30", "url": "https://www.youtube.com/shorts/hBfiB4qLnqo", "views": "233 views", "views_raw": 233}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/Qivk4jvtcOw?autoplay=1", "id": "Qivk4jvtcOw", "thumbnail": "https://i.ytimg.com/vi_webp/Qivk4jvtcOw/sddefault.webp", "title": "Maya\u0027s Animal Groups Adventure! \ud83d\udc30\ud83d\udc26\ud83d\udc1f\ud83d\udc22 | Kids Educational Story", "type": "short", "upload_date": "2026-12-09T18:00:34+05:30", "url": "https://www.youtube.com/shorts/Qivk4jvtcOw", "views": "303 views", "views_raw": 303}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/UCpIx_njEo4?autoplay=1", "id": "UCpIx_njEo4", "thumbnail": "https://i.ytimg.com/vi_webp/UCpIx_njEo4/sddefault.webp", "title": "Little Leo\u0027s Screen Time Lesson! \ud83d\udc40\u2728 | Healthy Habits for Kids | Moral Story", "type": "short", "upload_date": "2026-12-08T07:00:20+05:30", "url": "https://www.youtube.com/shorts/UCpIx_njEo4", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/0aUT0ZyIPB8?autoplay=1", "id": "0aUT0ZyIPB8", "thumbnail": "https://i.ytimg.com/vi_webp/0aUT0ZyIPB8/sddefault.webp", "title": "Little Star Twinkle \u0026 The Kind Moon! \u2728\ud83c\udf19 | Kids Moral Story #shorts", "type": "short", "upload_date": "2026-12-07T19:00:35+05:30", "url": "https://www.youtube.com/shorts/0aUT0ZyIPB8", "views": "31 views", "views_raw": 31}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/JBhpDSOamdc?autoplay=1", "id": "JBhpDSOamdc", "thumbnail": "https://i.ytimg.com/vi_webp/JBhpDSOamdc/sddefault.webp", "title": "Time to Clean Up! \ud83e\uddf8 Learn Counting \u0026 Tidying Up for Toddlers #shorts", "type": "short", "upload_date": "2026-12-04T18:36:02+05:30", "url": "https://www.youtube.com/shorts/JBhpDSOamdc", "views": "53 views", "views_raw": 53}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/KHBG3CSyP6Y?autoplay=1", "id": "KHBG3CSyP6Y", "thumbnail": "https://i.ytimg.com/vi_webp/KHBG3CSyP6Y/sddefault.webp", "title": "Twinkle Twinkle Little Star \u2b50 | 3D Nursery Rhymes for Kids | iKiz Studio", "type": "short", "upload_date": "2026-12-01T23:17:01+05:30", "url": "https://www.youtube.com/shorts/KHBG3CSyP6Y", "views": "51 views", "views_raw": 51}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/SfqWc2USk6E?autoplay=1", "id": "SfqWc2USk6E", "thumbnail": "https://i.ytimg.com/vi_webp/SfqWc2USk6E/sddefault.webp", "title": "Happy Diwali | Sparkling Diwali Fun For Little Ones!", "type": "short", "upload_date": "2026-11-08T14:51:55+05:30", "url": "https://www.youtube.com/shorts/SfqWc2USk6E", "views": "34 views", "views_raw": 34}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/SGZD4FIoCY4?autoplay=1", "id": "SGZD4FIoCY4", "thumbnail": "https://i.ytimg.com/vi_webp/SGZD4FIoCY4/sddefault.webp", "title": "Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong", "type": "short", "upload_date": "2026-11-07T11:26:49+05:30", "url": "https://www.youtube.com/shorts/SGZD4FIoCY4", "views": "50 views", "views_raw": 50}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/BB14cY9f9Q0?autoplay=1", "id": "BB14cY9f9Q0", "thumbnail": "https://i.ytimg.com/vi_webp/BB14cY9f9Q0/sddefault.webp", "title": "Happy Little Cow| \u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f | Moo Moo Magic! \ud83d\udc2e| Fun Nursery Rhymes for Kids | IKIZ #studio", "type": "short", "upload_date": "2026-11-07T11:26:42+05:30", "url": "https://www.youtube.com/shorts/BB14cY9f9Q0", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/24Xngx_jQsY?autoplay=1", "id": "24Xngx_jQsY", "thumbnail": "https://i.ytimg.com/vi_webp/24Xngx_jQsY/sddefault.webp", "title": "Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning", "type": "short", "url": "https://www.youtube.com/shorts/24Xngx_jQsY", "views": "408 views", "views_raw": 408}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/5d-s7GxZG6Q?autoplay=1", "id": "5d-s7GxZG6Q", "thumbnail": "https://i.ytimg.com/vi_webp/5d-s7GxZG6Q/sddefault.webp", "title": "Five Little Puppies Jumping On The Bed | Naughty Puppies", "type": "short", "url": "https://www.youtube.com/shorts/5d-s7GxZG6Q", "views": "324 views", "views_raw": 324}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/U1t9Qn-eZrA?autoplay=1", "id": "U1t9Qn-eZrA", "thumbnail": "https://i.ytimg.com/vi_webp/U1t9Qn-eZrA/sddefault.webp", "title": "Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya", "type": "short", "url": "https://www.youtube.com/shorts/U1t9Qn-eZrA", "views": "292 views", "views_raw": 292}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/QMuHHOlXQU0?autoplay=1", "id": "QMuHHOlXQU0", "thumbnail": "https://i.ytimg.com/vi_webp/QMuHHOlXQU0/sddefault.webp", "title": "Go step-by-step | I DID IT! \ud83d\udc51 Mini Champion | Toddler Victory Moment \ud83c\udfc6", "type": "short", "url": "https://www.youtube.com/shorts/QMuHHOlXQU0", "views": "150 views", "views_raw": 150}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/lzkpbTsW52M?autoplay=1", "id": "lzkpbTsW52M", "thumbnail": "https://i.ytimg.com/vi_webp/lzkpbTsW52M/sddefault.webp", "title": "Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/lzkpbTsW52M", "views": "185 views", "views_raw": 185}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/KLEQxaZ8iRk?autoplay=1", "id": "KLEQxaZ8iRk", "thumbnail": "https://i.ytimg.com/vi_webp/KLEQxaZ8iRk/sddefault.webp", "title": "Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/KLEQxaZ8iRk", "views": "46 views", "views_raw": 46}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/-nQxa3gbU9U?autoplay=1", "id": "-nQxa3gbU9U", "thumbnail": "https://i.ytimg.com/vi_webp/-nQxa3gbU9U/sddefault.webp", "title": "Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/-nQxa3gbU9U", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/WLrbtirgsYA?autoplay=1", "id": "WLrbtirgsYA", "thumbnail": "https://i.ytimg.com/vi_webp/WLrbtirgsYA/sddefault.webp", "title": "ABC Song U to Z for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/WLrbtirgsYA", "views": "393 views", "views_raw": 393}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/UBQdhPiuiso?autoplay=1", "id": "UBQdhPiuiso", "thumbnail": "https://i.ytimg.com/vi_webp/UBQdhPiuiso/sddefault.webp", "title": "ABC Song P to T for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/UBQdhPiuiso", "views": "1.1K views", "views_raw": 1100}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/lIxkOfr6JZQ?autoplay=1", "id": "lIxkOfr6JZQ", "thumbnail": "https://i.ytimg.com/vi_webp/lIxkOfr6JZQ/sddefault.webp", "title": "ABC Song K to O for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/lIxkOfr6JZQ", "views": "667 views", "views_raw": 667}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/D_AsMpJZ118?autoplay=1", "id": "D_AsMpJZ118", "thumbnail": "https://i.ytimg.com/vi_webp/D_AsMpJZ118/sddefault.webp", "title": "ABC Song F to J for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/D_AsMpJZ118", "views": "516 views", "views_raw": 516}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/MxHHmglqj7s?autoplay=1", "id": "MxHHmglqj7s", "thumbnail": "https://i.ytimg.com/vi_webp/MxHHmglqj7s/sddefault.webp", "title": "ABC Song A to E for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/MxHHmglqj7s", "views": "1.2K views", "views_raw": 1200}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/grAJemb1zzg?autoplay=1", "id": "grAJemb1zzg", "thumbnail": "https://i.ytimg.com/vi_webp/grAJemb1zzg/sddefault.webp", "title": "Rain Rain Go Away", "type": "short", "url": "https://www.youtube.com/shorts/grAJemb1zzg", "views": "61 views", "views_raw": 61}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/IDkivmNtaDI?autoplay=1", "id": "IDkivmNtaDI", "thumbnail": "https://i.ytimg.com/vi_webp/IDkivmNtaDI/sddefault.webp", "title": "Hickory Dickory Dock \ud83d\udc2d\u23f0 | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes", "type": "short", "url": "https://www.youtube.com/shorts/IDkivmNtaDI", "views": "160 views", "views_raw": 160}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/sAILEOCZM2M?autoplay=1", "id": "sAILEOCZM2M", "thumbnail": "https://i.ytimg.com/vi_webp/sAILEOCZM2M/sddefault.webp", "title": "Let\u0027s Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #\u091d\u0942\u0932\u093e #jhula #shorts", "type": "short", "url": "https://www.youtube.com/shorts/sAILEOCZM2M", "views": "680 views", "views_raw": 680}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/AixfFCueWHQ?autoplay=1", "id": "AixfFCueWHQ", "thumbnail": "https://i.ytimg.com/vi_webp/AixfFCueWHQ/sddefault.webp", "title": "Color with bobo", "type": "short", "url": "https://www.youtube.com/shorts/AixfFCueWHQ", "views": "93 views", "views_raw": 93}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/drPTT10ukO4?autoplay=1", "id": "drPTT10ukO4", "thumbnail": "https://i.ytimg.com/vi_webp/drPTT10ukO4/sddefault.webp", "title": "Learn Colors with Fun ! Color Recognition for Toddlers \u0026 Preschoolers #rhymes #shorts", "type": "short", "url": "https://www.youtube.com/shorts/drPTT10ukO4", "views": "142 views", "views_raw": 142}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/le_fdTDE9i0?autoplay=1", "id": "le_fdTDE9i0", "thumbnail": "https://i.ytimg.com/vi_webp/le_fdTDE9i0/sddefault.webp", "title": "Fun Shapes Song \u0026 Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts", "type": "short", "url": "https://www.youtube.com/shorts/le_fdTDE9i0", "views": "117 views", "views_raw": 117}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/E6h67OhzuBY?autoplay=1", "id": "E6h67OhzuBY", "thumbnail": "https://i.ytimg.com/vi_webp/E6h67OhzuBY/sddefault.webp", "title": "ABC Song for Kids #shorts | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/E6h67OhzuBY", "views": "910 views", "views_raw": 910}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/VX4wMvaVYmM?autoplay=1", "id": "VX4wMvaVYmM", "thumbnail": "https://i.ytimg.com/vi_webp/VX4wMvaVYmM/sddefault.webp", "title": "Fun Shapes Song \u0026 Lesson for Toddlers #reels  Learn #2D Shapes Easily", "type": "short", "url": "https://www.youtube.com/shorts/VX4wMvaVYmM", "views": "153 views", "views_raw": 153}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/t04C5VE93hw?autoplay=1", "id": "t04C5VE93hw", "thumbnail": "https://i.ytimg.com/vi_webp/t04C5VE93hw/sddefault.webp", "title": "Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! \ud83d\ude8c", "type": "short", "url": "https://www.youtube.com/shorts/t04C5VE93hw", "views": "1.4K views", "views_raw": 1400}];
-        let currentShortIdx = -1;
+        const liveShorts = [{"duration": "0:30", "embed_url": "https://www.youtube.com/embed/z5EHkIrVUnk?autoplay=1", "id": "z5EHkIrVUnk", "thumbnail": "https://i.ytimg.com/vi_webp/z5EHkIrVUnk/sddefault.webp", "title": "On a sunny morning  | Grandpa \u0026 Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts", "type": "short", "upload_date": "2026-12-22T23:34:36+05:30", "url": "https://www.youtube.com/shorts/z5EHkIrVUnk", "views": "14 views", "views_raw": 14}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/hBfiB4qLnqo?autoplay=1", "id": "hBfiB4qLnqo", "thumbnail": "https://i.ytimg.com/vi_webp/hBfiB4qLnqo/sddefault.webp", "title": "You Can Be a Hero Too! \u2728 | Nursery Rhymes for Kids #shorts | Be Kind and Brave! #nurseryrhymes", "type": "short", "upload_date": "2026-12-10T18:00:04+05:30", "url": "https://www.youtube.com/shorts/hBfiB4qLnqo", "views": "233 views", "views_raw": 233}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/Qivk4jvtcOw?autoplay=1", "id": "Qivk4jvtcOw", "thumbnail": "https://i.ytimg.com/vi_webp/Qivk4jvtcOw/sddefault.webp", "title": "Maya\u0027s Animal Groups Adventure! \ud83d\udc30\ud83d\udc26\ud83d\udc1f\ud83d\udc22 | Kids Educational Story", "type": "short", "upload_date": "2026-12-09T18:00:34+05:30", "url": "https://www.youtube.com/shorts/Qivk4jvtcOw", "views": "303 views", "views_raw": 303}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/UCpIx_njEo4?autoplay=1", "id": "UCpIx_njEo4", "thumbnail": "https://i.ytimg.com/vi_webp/UCpIx_njEo4/sddefault.webp", "title": "Little Leo\u0027s Screen Time Lesson! \ud83d\udc40\u2728 | Healthy Habits for Kids | Moral Story", "type": "short", "upload_date": "2026-12-08T07:00:20+05:30", "url": "https://www.youtube.com/shorts/UCpIx_njEo4", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/0aUT0ZyIPB8?autoplay=1", "id": "0aUT0ZyIPB8", "thumbnail": "https://i.ytimg.com/vi_webp/0aUT0ZyIPB8/sddefault.webp", "title": "Little Star Twinkle \u0026 The Kind Moon! \u2728\ud83c\udf19 | Kids Moral Story #shorts", "type": "short", "upload_date": "2026-12-07T19:00:35+05:30", "url": "https://www.youtube.com/shorts/0aUT0ZyIPB8", "views": "31 views", "views_raw": 31}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/JBhpDSOamdc?autoplay=1", "id": "JBhpDSOamdc", "thumbnail": "https://i.ytimg.com/vi_webp/JBhpDSOamdc/sddefault.webp", "title": "Time to Clean Up! \ud83e\uddf8 Learn Counting \u0026 Tidying Up for Toddlers #shorts", "type": "short", "upload_date": "2026-12-04T18:36:02+05:30", "url": "https://www.youtube.com/shorts/JBhpDSOamdc", "views": "53 views", "views_raw": 53}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/KHBG3CSyP6Y?autoplay=1", "id": "KHBG3CSyP6Y", "thumbnail": "https://i.ytimg.com/vi_webp/KHBG3CSyP6Y/sddefault.webp", "title": "Twinkle Twinkle Little Star \u2b50 | 3D Nursery Rhymes for Kids | iKiz Studio", "type": "short", "upload_date": "2026-12-01T23:17:01+05:30", "url": "https://www.youtube.com/shorts/KHBG3CSyP6Y", "views": "51 views", "views_raw": 51}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/SfqWc2USk6E?autoplay=1", "id": "SfqWc2USk6E", "thumbnail": "https://i.ytimg.com/vi_webp/SfqWc2USk6E/sddefault.webp", "title": "Happy Diwali | Sparkling Diwali Fun For Little Ones!", "type": "short", "upload_date": "2026-11-08T14:51:55+05:30", "url": "https://www.youtube.com/shorts/SfqWc2USk6E", "views": "34 views", "views_raw": 34}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/SGZD4FIoCY4?autoplay=1", "id": "SGZD4FIoCY4", "thumbnail": "https://i.ytimg.com/vi_webp/SGZD4FIoCY4/sddefault.webp", "title": "Can Bobo Slide? | Slide is a fun | First sliding attempt #nurseryrhymes #kidssong", "type": "short", "upload_date": "2026-11-07T11:26:49+05:30", "url": "https://www.youtube.com/shorts/SGZD4FIoCY4", "views": "50 views", "views_raw": 50}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/BB14cY9f9Q0?autoplay=1", "id": "BB14cY9f9Q0", "thumbnail": "https://i.ytimg.com/vi_webp/BB14cY9f9Q0/sddefault.webp", "title": "Happy Little Cow| \u090f\u0915 \u092a\u094d\u092f\u093e\u0930\u0940 \u0917\u093e\u092f | Moo Moo Magic! \ud83d\udc2e| Fun Nursery Rhymes for Kids | IKIZ #studio", "type": "short", "upload_date": "2026-11-07T11:26:42+05:30", "url": "https://www.youtube.com/shorts/BB14cY9f9Q0", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/24Xngx_jQsY?autoplay=1", "id": "24Xngx_jQsY", "thumbnail": "https://i.ytimg.com/vi_webp/24Xngx_jQsY/sddefault.webp", "title": "Finger Family Song | #nurseryrhymes #preschoollearning #reels #shorts  #kidslearning", "type": "short", "url": "https://www.youtube.com/shorts/24Xngx_jQsY", "views": "408 views", "views_raw": 408}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/5d-s7GxZG6Q?autoplay=1", "id": "5d-s7GxZG6Q", "thumbnail": "https://i.ytimg.com/vi_webp/5d-s7GxZG6Q/sddefault.webp", "title": "Five Little Puppies Jumping On The Bed | Naughty Puppies", "type": "short", "url": "https://www.youtube.com/shorts/5d-s7GxZG6Q", "views": "324 views", "views_raw": 324}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/U1t9Qn-eZrA?autoplay=1", "id": "U1t9Qn-eZrA", "thumbnail": "https://i.ytimg.com/vi_webp/U1t9Qn-eZrA/sddefault.webp", "title": "Happy Navratri | Cutest Dandiya | Dandiya Beats | Festive Dandiya | Cutest Dance Duo #reels #dandiya", "type": "short", "url": "https://www.youtube.com/shorts/U1t9Qn-eZrA", "views": "292 views", "views_raw": 292}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/QMuHHOlXQU0?autoplay=1", "id": "QMuHHOlXQU0", "thumbnail": "https://i.ytimg.com/vi_webp/QMuHHOlXQU0/sddefault.webp", "title": "Go step-by-step | I DID IT! \ud83d\udc51 Mini Champion | Toddler Victory Moment \ud83c\udfc6", "type": "short", "url": "https://www.youtube.com/shorts/QMuHHOlXQU0", "views": "150 views", "views_raw": 150}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/lzkpbTsW52M?autoplay=1", "id": "lzkpbTsW52M", "thumbnail": "https://i.ytimg.com/vi_webp/lzkpbTsW52M/sddefault.webp", "title": "Count 1 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/lzkpbTsW52M", "views": "185 views", "views_raw": 185}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/KLEQxaZ8iRk?autoplay=1", "id": "KLEQxaZ8iRk", "thumbnail": "https://i.ytimg.com/vi_webp/KLEQxaZ8iRk/sddefault.webp", "title": "Count 1 to 5 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/KLEQxaZ8iRk", "views": "46 views", "views_raw": 46}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/-nQxa3gbU9U?autoplay=1", "id": "-nQxa3gbU9U", "thumbnail": "https://i.ytimg.com/vi_webp/-nQxa3gbU9U/sddefault.webp", "title": "Count 6 to 10 with Us! | Fun Early Learning Video for Kids #shorts #reels", "type": "short", "url": "https://www.youtube.com/shorts/-nQxa3gbU9U", "views": "45 views", "views_raw": 45}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/WLrbtirgsYA?autoplay=1", "id": "WLrbtirgsYA", "thumbnail": "https://i.ytimg.com/vi_webp/WLrbtirgsYA/sddefault.webp", "title": "ABC Song U to Z for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/WLrbtirgsYA", "views": "393 views", "views_raw": 393}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/UBQdhPiuiso?autoplay=1", "id": "UBQdhPiuiso", "thumbnail": "https://i.ytimg.com/vi_webp/UBQdhPiuiso/sddefault.webp", "title": "ABC Song P to T for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/UBQdhPiuiso", "views": "1.1K views", "views_raw": 1100}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/lIxkOfr6JZQ?autoplay=1", "id": "lIxkOfr6JZQ", "thumbnail": "https://i.ytimg.com/vi_webp/lIxkOfr6JZQ/sddefault.webp", "title": "ABC Song K to O for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/lIxkOfr6JZQ", "views": "667 views", "views_raw": 667}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/D_AsMpJZ118?autoplay=1", "id": "D_AsMpJZ118", "thumbnail": "https://i.ytimg.com/vi_webp/D_AsMpJZ118/sddefault.webp", "title": "ABC Song F to J for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/D_AsMpJZ118", "views": "516 views", "views_raw": 516}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/MxHHmglqj7s?autoplay=1", "id": "MxHHmglqj7s", "thumbnail": "https://i.ytimg.com/vi_webp/MxHHmglqj7s/sddefault.webp", "title": "ABC Song A to E for Kids #shorts   | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/MxHHmglqj7s", "views": "1.2K views", "views_raw": 1200}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/grAJemb1zzg?autoplay=1", "id": "grAJemb1zzg", "thumbnail": "https://i.ytimg.com/vi_webp/grAJemb1zzg/sddefault.webp", "title": "Rain Rain Go Away", "type": "short", "url": "https://www.youtube.com/shorts/grAJemb1zzg", "views": "61 views", "views_raw": 61}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/IDkivmNtaDI?autoplay=1", "id": "IDkivmNtaDI", "thumbnail": "https://i.ytimg.com/vi_webp/IDkivmNtaDI/sddefault.webp", "title": "Hickory Dickory Dock \ud83d\udc2d\u23f0 | Nursery Rhymes for Kids | Kids Songs #shorts  #rhymes #nurseryrhymes", "type": "short", "url": "https://www.youtube.com/shorts/IDkivmNtaDI", "views": "160 views", "views_raw": 160}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/sAILEOCZM2M?autoplay=1", "id": "sAILEOCZM2M", "thumbnail": "https://i.ytimg.com/vi_webp/sAILEOCZM2M/sddefault.webp", "title": "Let\u0027s Swing! Aao jhula jhulen | Jhula Song | Nursery Rhymes #rhymes #\u091d\u0942\u0932\u093e #jhula #shorts", "type": "short", "url": "https://www.youtube.com/shorts/sAILEOCZM2M", "views": "680 views", "views_raw": 680}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/AixfFCueWHQ?autoplay=1", "id": "AixfFCueWHQ", "thumbnail": "https://i.ytimg.com/vi_webp/AixfFCueWHQ/sddefault.webp", "title": "Color with bobo", "type": "short", "url": "https://www.youtube.com/shorts/AixfFCueWHQ", "views": "93 views", "views_raw": 93}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/drPTT10ukO4?autoplay=1", "id": "drPTT10ukO4", "thumbnail": "https://i.ytimg.com/vi_webp/drPTT10ukO4/sddefault.webp", "title": "Learn Colors with Fun ! Color Recognition for Toddlers \u0026 Preschoolers #rhymes #shorts", "type": "short", "url": "https://www.youtube.com/shorts/drPTT10ukO4", "views": "142 views", "views_raw": 142}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/le_fdTDE9i0?autoplay=1", "id": "le_fdTDE9i0", "thumbnail": "https://i.ytimg.com/vi_webp/le_fdTDE9i0/sddefault.webp", "title": "Fun Shapes Song \u0026 Lesson for Toddlers #reels  Learn #2D Shapes Easily #shorts", "type": "short", "url": "https://www.youtube.com/shorts/le_fdTDE9i0", "views": "117 views", "views_raw": 117}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/E6h67OhzuBY?autoplay=1", "id": "E6h67OhzuBY", "thumbnail": "https://i.ytimg.com/vi_webp/E6h67OhzuBY/sddefault.webp", "title": "ABC Song for Kids #shorts | Learn the Alphabet \u0026 Phonics | #nurseryrhymes #reels #shorts", "type": "short", "url": "https://www.youtube.com/shorts/E6h67OhzuBY", "views": "910 views", "views_raw": 910}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/VX4wMvaVYmM?autoplay=1", "id": "VX4wMvaVYmM", "thumbnail": "https://i.ytimg.com/vi_webp/VX4wMvaVYmM/sddefault.webp", "title": "Fun Shapes Song \u0026 Lesson for Toddlers #reels  Learn #2D Shapes Easily", "type": "short", "url": "https://www.youtube.com/shorts/VX4wMvaVYmM", "views": "153 views", "views_raw": 153}, {"duration": "0:30", "duration_seconds": null, "embed_url": "https://www.youtube.com/embed/t04C5VE93hw?autoplay=1", "id": "t04C5VE93hw", "thumbnail": "https://i.ytimg.com/vi_webp/t04C5VE93hw/sddefault.webp", "title": "Wheels on the Bus Kids Song | The Bus Goes Zoom Zoom Zoom! \ud83d\ude8c", "type": "short", "url": "https://www.youtube.com/shorts/t04C5VE93hw", "views": "1.4K views", "views_raw": 1400}];
+        let currentActiveReelIndex = 0;
+        let reelsObserver = null;
+        let reelsRendered = false;
+        let isLoopingReels = false;
 
-        function openShortModal(idx) {
-            if (!SHORTS_DATA.length) return;
-            currentShortIdx = (idx + SHORTS_DATA.length) % SHORTS_DATA.length;
-            const item = SHORTS_DATA[currentShortIdx];
-            const modal = document.getElementById('shortModal');
-            const iframe = document.getElementById('shortModalIframe');
-            const titleEl = document.getElementById('shortModalTitle');
-            const ytLink = document.getElementById('shortModalYtLink');
-            if (titleEl) titleEl.textContent = item.title || 'iKiz Short';
-            if (ytLink) ytLink.href = item.url || 'https://www.youtube.com/@IkizStudio';
-            if (iframe) iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-            if (modal) modal.classList.remove('hidden');
+        function buildReelsFeedSlides() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+            scroller.innerHTML = '';
+
+            liveShorts.forEach((short, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'reel-snap-item w-full h-[100dvh] flex-shrink-0 relative flex items-center justify-center bg-black overflow-hidden';
+                slide.dataset.index = idx;
+                slide.dataset.id = short.id;
+                slide.dataset.title = short.title;
+                slide.dataset.url = short.url;
+
+                slide.innerHTML = `
+                    <div class="relative w-full h-full max-h-[100dvh] aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
+                        <img src="${short.thumbnail}" alt="${short.title}" width="360" height="640" class="reel-poster absolute inset-0 w-full h-full object-cover filter brightness-95 transition-opacity duration-300" loading="lazy" decoding="async">
+                        <div class="reel-iframe-container absolute inset-0 w-full h-full"></div>
+                        <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none z-10"></div>
+                        <div class="absolute bottom-6 left-4 right-16 text-white pointer-events-none z-20 space-y-2">
+                            <div class="flex items-center space-x-2 pointer-events-auto">
+                                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 group">
+                                    <img src="/static/images/logo.webp" alt="iKiz Studio" width="32" height="32" class="w-8 h-8 rounded-full object-cover bg-white p-0.5 shadow">
+                                    <div>
+                                        <span class="text-xs font-bold text-white group-hover:text-ikiz-blue transition-colors drop-shadow">iKiz Studio</span>
+                                        <span class="text-[10px] text-slate-300 block leading-none font-medium">@IkizStudio</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="ml-2 px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition-all shadow-md">
+                                    Subscribe
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold font-playful text-white leading-snug drop-shadow line-clamp-2">${short.title}</p>
+                            <div class="flex items-center space-x-3 text-xs text-slate-300 pointer-events-auto pt-1">
+                                <span class="font-semibold text-ikiz-yellow flex items-center">
+                                    <i class="fa-solid fa-fire mr-1 text-ikiz-orange"></i> ${short.views}
+                                </span>
+                                <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold inline-flex items-center space-x-1 backdrop-blur-sm transition-all" title="Open directly on YouTube" aria-label="Open short on YouTube">
+                                    <span>Watch on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="absolute right-3 bottom-8 z-30 flex flex-col items-center space-y-4">
+                            <button onclick="toggleReelLike(this)" class="flex flex-col items-center group cursor-pointer" title="Like this Short" aria-label="Like this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all transform active:scale-125 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-heart text-lg text-white group-hover:text-red-500 transition-colors"></i>
+                                </div>
+                            </button>
+                            <button onclick="shareReel(this)" data-title="${(short.title || '').replace(/"/g, '&quot;')}" data-url="${short.url}" class="flex flex-col items-center group cursor-pointer" title="Share Short" aria-label="Share this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-share text-lg text-white group-hover:text-ikiz-blue transition-colors"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">Share</span>
+                            </button>
+                            <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group cursor-pointer" title="Open in YouTube" aria-label="Open short on YouTube">
+                                <div class="w-11 h-11 rounded-full bg-red-600/80 hover:bg-red-600 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-brands fa-youtube text-lg text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">YT</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                scroller.appendChild(slide);
+            });
+
+            reelsRendered = true;
+            initReelsObserver();
+            setupReelsFeedInfiniteScroll();
+        }
+
+        function initReelsObserver() {
+            if (reelsObserver) reelsObserver.disconnect();
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+            reelsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const slide = entry.target;
+                    const index = parseInt(slide.dataset.index, 10);
+                    if (entry.isIntersecting) {
+                        currentActiveReelIndex = index;
+                        updateReelsFeedCounter(index);
+                        mountReelIframe(slide);
+                    } else {
+                        unmountReelIframe(slide);
+                    }
+                });
+            }, { root: scroller, rootMargin: '0px', threshold: 0.60 });
+            scroller.querySelectorAll('.reel-snap-item').forEach(slide => reelsObserver.observe(slide));
+        }
+
+        function mountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            const shortId = slideElement.dataset.id;
+            if (!container || !shortId || container.querySelector('iframe')) return;
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full object-cover';
+            iframe.src = `https://www.youtube.com/embed/${shortId}?autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
+            iframe.title = slideElement.dataset.title || 'iKiz Studio Short';
+            iframe.frameBorder = '0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            iframe.onload = () => { if (poster) poster.classList.add('opacity-0'); };
+            container.appendChild(iframe);
+        }
+
+        function unmountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            if (container && container.innerHTML !== '') container.innerHTML = '';
+            if (poster) poster.classList.remove('opacity-0');
+        }
+
+        function updateReelsFeedCounter(index) {
+            const counter = document.getElementById('reelsFeedCounter');
+            if (counter && liveShorts.length > 0) counter.textContent = `Reel ${index + 1} of ${liveShorts.length}`;
+        }
+
+        function openReelsFeed(index = 0) {
+            if (!liveShorts || liveShorts.length === 0) return;
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!modal || !scroller) return;
+            if (!reelsRendered || scroller.children.length !== liveShorts.length) buildReelsFeedSlides();
+            modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            const safeIndex = Math.max(0, Math.min(liveShorts.length - 1, index));
+            const targetSlide = scroller.children[safeIndex];
+            if (targetSlide) {
+                currentActiveReelIndex = safeIndex;
+                updateReelsFeedCounter(safeIndex);
+                targetSlide.scrollIntoView({ behavior: 'auto' });
+                mountReelIframe(targetSlide);
+            }
         }
 
-        function stepShort(delta) {
-            if (currentShortIdx < 0) return;
-            openShortModal(currentShortIdx + delta);
-        }
-
-        function closeShortModal() {
-            const modal = document.getElementById('shortModal');
-            const iframe = document.getElementById('shortModalIframe');
-            if (iframe) iframe.src = '';
+        function closeReelsFeed() {
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
             if (modal) modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
-            currentShortIdx = -1;
+            if (scroller) {
+                scroller.querySelectorAll('.reel-iframe-container').forEach(c => c.innerHTML = '');
+                scroller.querySelectorAll('.reel-poster').forEach(p => p.classList.remove('opacity-0'));
+            }
         }
 
-        document.getElementById('shortModal')?.addEventListener('click', (e) => {
-            if (e.target.id === 'shortModal') closeShortModal();
+        function setupReelsFeedInfiniteScroll() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || scroller.dataset.loopSetup === 'true') return;
+            scroller.dataset.loopSetup = 'true';
+            scroller.addEventListener('scroll', () => {
+                if (isLoopingReels || !liveShorts || liveShorts.length === 0) return;
+                const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
+                if (atBottom && currentActiveReelIndex === liveShorts.length - 1) {
+                    isLoopingReels = true;
+                    setTimeout(() => {
+                        if (scroller.children[0]) scroller.children[0].scrollIntoView({ behavior: 'smooth' });
+                        setTimeout(() => { isLoopingReels = false; }, 900);
+                    }, 400);
+                }
+            }, { passive: true });
+            scroller.addEventListener('wheel', (e) => {
+                if (isLoopingReels) return;
+                if (e.deltaY > 15 && currentActiveReelIndex === liveShorts.length - 1) {
+                    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 10;
+                    if (atBottom) navigateReelSlide(1);
+                }
+            }, { passive: true });
+        }
+
+        function navigateReelSlide(delta) {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || !liveShorts || liveShorts.length === 0) return;
+            let nextIndex = currentActiveReelIndex + delta;
+            if (nextIndex >= liveShorts.length) nextIndex = 0;
+            else if (nextIndex < 0) nextIndex = liveShorts.length - 1;
+            const targetSlide = scroller.children[nextIndex];
+            if (targetSlide) targetSlide.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleReelLike(button) {
+            const heart = button.querySelector('.fa-heart');
+            if (!heart) return;
+            heart.classList.toggle('text-red-500');
+            heart.classList.toggle('text-white');
+        }
+
+        async function shareReel(buttonEl) {
+            const title = buttonEl ? buttonEl.dataset.title : 'iKiz Studio Short';
+            const url = buttonEl ? buttonEl.dataset.url : window.location.href;
+            if (navigator.share) {
+                try { await navigator.share({ title: `${title} - iKiz Studio Shorts`, url }); return; } catch (e) {}
+            }
+            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        }
+
+        document.getElementById('reelsFeedModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'reelsFeedModal') closeReelsFeed();
         });
         document.addEventListener('keydown', (e) => {
-            if (currentShortIdx < 0) return;
-            if (e.key === 'Escape') closeShortModal();
-            else if (e.key === 'ArrowLeft') stepShort(-1);
-            else if (e.key === 'ArrowRight') stepShort(1);
+            const reelsModal = document.getElementById('reelsFeedModal');
+            if (!reelsModal || reelsModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeReelsFeed();
+            else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigateReelSlide(1); }
+            else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); navigateReelSlide(-1); }
         });
 
         document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {

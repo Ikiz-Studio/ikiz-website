@@ -68,6 +68,26 @@
             position: relative;
             z-index: 1;
         }
+        /* Infinite Vertical Snap Reels Feed */
+        .reels-feed-scroller {
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            scroll-behavior: smooth;
+        }
+        .reel-snap-item {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
         /* Global Button Hover Rule */
         button:hover {
             background-image: none !important;
@@ -138,19 +158,25 @@
     </header>
 
     <main class="flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-12" style="max-width: min(92vw, 1680px);">
-        <div class="mb-10 text-center max-w-3xl mx-auto">
-            <span class="text-ikiz-orange text-sm font-bold tracking-widest uppercase font-playful">9:16 Vertical Reels</span>
-            <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight mt-2 text-slate-900 dark:text-white">
-                iKiz Studio Reels &amp; Shorts
-            </h1>
-            <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
-                Watch every bite-sized Bobo &amp; Zia nursery rhyme, funny moment, and vertical 9:16 YouTube Short.
-            </p>
+        <div class="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="text-ikiz-orange text-sm font-bold tracking-widest uppercase font-playful">9:16 Vertical Reels</span>
+                <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight mt-1 text-slate-900 dark:text-white">
+                    iKiz Studio Reels &amp; Shorts
+                </h1>
+                <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">
+                    Watch every bite-sized Bobo &amp; Zia nursery rhyme, funny moment, and vertical 9:16 YouTube Short.
+                </p>
+            </div>
+            <button type="button" onclick="openReelsFeed(0)" class="px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 via-ikiz-orange to-ikiz-yellow text-white text-sm font-bold shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center space-x-2 font-playful self-start sm:self-auto" aria-label="Open Infinite Reels Feed">
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Shorts Feed ⚡</span>
+            </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
             {% for s in shorts %}
-            <div role="button" tabindex="0" onclick="openShortModal({{ loop.index0 }})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openShortModal({{ loop.index0 }});}" aria-label="Play short: {{ s.title }}" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
+            <div role="button" tabindex="0" onclick="openReelsFeed({{ loop.index0 }})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReelsFeed({{ loop.index0 }});}" aria-label="Play short: {{ s.title }}" class="w-full aspect-[9/16] rounded-3xl overflow-hidden relative group cursor-pointer glass-panel border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300">
                 <img src="{{ s.thumbnail }}" alt="{{ s.title }}" width="360" height="640" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                 <div class="absolute top-3 left-3 px-2 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center space-x-1 shadow">
@@ -173,33 +199,43 @@
         </div>
     </main>
 
-    <!-- 9:16 Short Player Modal -->
-    <div id="shortModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4">
-        <div class="relative w-full max-w-[400px] bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
-                <div class="flex items-center space-x-2 truncate pr-3">
-                    <span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-playful flex-shrink-0">9:16</span>
-                    <span id="shortModalTitle" class="text-sm font-bold font-playful text-slate-200 truncate">iKiz Short</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <button type="button" onclick="stepShort(-1)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" title="Previous Short" aria-label="Previous Short">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button type="button" onclick="stepShort(1)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center" title="Next Short" aria-label="Next Short">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                    <button type="button" onclick="closeShortModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center" title="Close (Esc)" aria-label="Close Short Player">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
+    <!-- INFINITE VERTICAL SNAP REELS / SHORTS FEED MODAL -->
+    <div id="reelsFeedModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center select-none overflow-hidden" role="dialog" aria-modal="true" aria-label="iKiz Shorts & Reels Feed">
+        <div class="absolute top-0 left-0 right-0 z-40 p-4 sm:p-5 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none">
+            <div class="flex items-center space-x-3 pointer-events-auto">
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-arrow-left text-base group-hover:-translate-x-0.5 transition-transform"></i>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold font-mono tracking-wider shadow">9:16 REEL</span>
+                    <span id="reelsFeedCounter" class="text-xs sm:text-sm font-bold text-white font-playful drop-shadow">Reel 1 of {{ shorts|length }}</span>
                 </div>
             </div>
-            <div class="relative aspect-[9/16] w-full max-h-[75vh] bg-black">
-                <iframe id="shortModalIframe" class="w-full h-full" src="" title="iKiz Short Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+            <div class="flex items-center space-x-2 pointer-events-auto">
+                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all shadow-md">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>@IkizStudio</span>
+                </a>
+                <button onclick="closeReelsFeed()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white hidden sm:flex items-center justify-center transition-all backdrop-blur-md shadow-lg group" title="Close (Esc)" aria-label="Close Reels Feed">
+                    <i class="fa-solid fa-xmark text-lg group-hover:scale-110 transition-transform"></i>
+                </button>
             </div>
-            <div class="flex items-center justify-between px-5 py-3 bg-slate-950/90 border-t border-slate-800 text-xs">
-                <a id="shortModalYtLink" href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="font-bold text-ikiz-blue hover:underline">Open on YouTube →</a>
-                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold">Subscribe</a>
+        </div>
+
+        <div class="hidden md:flex flex-col items-center space-y-4 absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-40">
+            <button onclick="navigateReelSlide(-1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Previous Reel (Up Arrow)" aria-label="Previous Reel Slide">
+                <i class="fa-solid fa-chevron-up text-lg group-hover:-translate-y-0.5 transition-transform"></i>
+            </button>
+            <div class="px-2.5 py-1 rounded-xl bg-black/60 border border-white/10 text-[10px] text-slate-300 font-mono text-center backdrop-blur-md shadow">
+                <span>SWIPE / ↑↓</span>
             </div>
+            <button onclick="navigateReelSlide(1)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md shadow-2xl transition-all hover:scale-110 active:scale-95 group border border-white/10" title="Next Reel (Down Arrow)" aria-label="Next Reel Slide">
+                <i class="fa-solid fa-chevron-down text-lg group-hover:translate-y-0.5 transition-transform"></i>
+            </button>
+        </div>
+
+        <div id="reelsFeedScroller" class="reels-feed-scroller no-scrollbar w-full h-[100dvh] max-w-[440px] overflow-y-scroll overflow-x-hidden flex flex-col relative mx-auto bg-black shadow-2xl">
         </div>
     </div>
 
@@ -223,46 +259,221 @@
     </footer>
 
     <script>
-        const SHORTS_DATA = {{ shorts | tojson | safe }};
-        let currentShortIdx = -1;
+        const liveShorts = {{ shorts | tojson | safe }};
+        let currentActiveReelIndex = 0;
+        let reelsObserver = null;
+        let reelsRendered = false;
+        let isLoopingReels = false;
 
-        function openShortModal(idx) {
-            if (!SHORTS_DATA.length) return;
-            currentShortIdx = (idx + SHORTS_DATA.length) % SHORTS_DATA.length;
-            const item = SHORTS_DATA[currentShortIdx];
-            const modal = document.getElementById('shortModal');
-            const iframe = document.getElementById('shortModalIframe');
-            const titleEl = document.getElementById('shortModalTitle');
-            const ytLink = document.getElementById('shortModalYtLink');
-            if (titleEl) titleEl.textContent = item.title || 'iKiz Short';
-            if (ytLink) ytLink.href = item.url || 'https://www.youtube.com/@IkizStudio';
-            if (iframe) iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-            if (modal) modal.classList.remove('hidden');
+        function buildReelsFeedSlides() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+            scroller.innerHTML = '';
+
+            liveShorts.forEach((short, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'reel-snap-item w-full h-[100dvh] flex-shrink-0 relative flex items-center justify-center bg-black overflow-hidden';
+                slide.dataset.index = idx;
+                slide.dataset.id = short.id;
+                slide.dataset.title = short.title;
+                slide.dataset.url = short.url;
+
+                slide.innerHTML = `
+                    <div class="relative w-full h-full max-h-[100dvh] aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
+                        <img src="${short.thumbnail}" alt="${short.title}" width="360" height="640" class="reel-poster absolute inset-0 w-full h-full object-cover filter brightness-95 transition-opacity duration-300" loading="lazy" decoding="async">
+                        <div class="reel-iframe-container absolute inset-0 w-full h-full"></div>
+                        <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none z-10"></div>
+                        <div class="absolute bottom-6 left-4 right-16 text-white pointer-events-none z-20 space-y-2">
+                            <div class="flex items-center space-x-2 pointer-events-auto">
+                                <a href="https://www.youtube.com/@IkizStudio" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 group">
+                                    <img src="/static/images/logo.webp" alt="iKiz Studio" width="32" height="32" class="w-8 h-8 rounded-full object-cover bg-white p-0.5 shadow">
+                                    <div>
+                                        <span class="text-xs font-bold text-white group-hover:text-ikiz-blue transition-colors drop-shadow">iKiz Studio</span>
+                                        <span class="text-[10px] text-slate-300 block leading-none font-medium">@IkizStudio</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="ml-2 px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition-all shadow-md">
+                                    Subscribe
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold font-playful text-white leading-snug drop-shadow line-clamp-2">${short.title}</p>
+                            <div class="flex items-center space-x-3 text-xs text-slate-300 pointer-events-auto pt-1">
+                                <span class="font-semibold text-ikiz-yellow flex items-center">
+                                    <i class="fa-solid fa-fire mr-1 text-ikiz-orange"></i> ${short.views}
+                                </span>
+                                <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold inline-flex items-center space-x-1 backdrop-blur-sm transition-all" title="Open directly on YouTube" aria-label="Open short on YouTube">
+                                    <span>Watch on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="absolute right-3 bottom-8 z-30 flex flex-col items-center space-y-4">
+                            <button onclick="toggleReelLike(this)" class="flex flex-col items-center group cursor-pointer" title="Like this Short" aria-label="Like this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all transform active:scale-125 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-heart text-lg text-white group-hover:text-red-500 transition-colors"></i>
+                                </div>
+                            </button>
+                            <button onclick="shareReel(this)" data-title="${(short.title || '').replace(/"/g, '&quot;')}" data-url="${short.url}" class="flex flex-col items-center group cursor-pointer" title="Share Short" aria-label="Share this short">
+                                <div class="w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-solid fa-share text-lg text-white group-hover:text-ikiz-blue transition-colors"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">Share</span>
+                            </button>
+                            <a href="${short.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group cursor-pointer" title="Open in YouTube" aria-label="Open short on YouTube">
+                                <div class="w-11 h-11 rounded-full bg-red-600/80 hover:bg-red-600 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-95 border border-white/10 shadow-lg">
+                                    <i class="fa-brands fa-youtube text-lg text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">YT</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                scroller.appendChild(slide);
+            });
+
+            reelsRendered = true;
+            initReelsObserver();
+            setupReelsFeedInfiniteScroll();
+        }
+
+        function initReelsObserver() {
+            if (reelsObserver) reelsObserver.disconnect();
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller) return;
+            reelsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const slide = entry.target;
+                    const index = parseInt(slide.dataset.index, 10);
+                    if (entry.isIntersecting) {
+                        currentActiveReelIndex = index;
+                        updateReelsFeedCounter(index);
+                        mountReelIframe(slide);
+                    } else {
+                        unmountReelIframe(slide);
+                    }
+                });
+            }, { root: scroller, rootMargin: '0px', threshold: 0.60 });
+            scroller.querySelectorAll('.reel-snap-item').forEach(slide => reelsObserver.observe(slide));
+        }
+
+        function mountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            const shortId = slideElement.dataset.id;
+            if (!container || !shortId || container.querySelector('iframe')) return;
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full object-cover';
+            iframe.src = `https://www.youtube.com/embed/${shortId}?autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
+            iframe.title = slideElement.dataset.title || 'iKiz Studio Short';
+            iframe.frameBorder = '0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            iframe.onload = () => { if (poster) poster.classList.add('opacity-0'); };
+            container.appendChild(iframe);
+        }
+
+        function unmountReelIframe(slideElement) {
+            if (!slideElement) return;
+            const container = slideElement.querySelector('.reel-iframe-container');
+            const poster = slideElement.querySelector('.reel-poster');
+            if (container && container.innerHTML !== '') container.innerHTML = '';
+            if (poster) poster.classList.remove('opacity-0');
+        }
+
+        function updateReelsFeedCounter(index) {
+            const counter = document.getElementById('reelsFeedCounter');
+            if (counter && liveShorts.length > 0) counter.textContent = `Reel ${index + 1} of ${liveShorts.length}`;
+        }
+
+        function openReelsFeed(index = 0) {
+            if (!liveShorts || liveShorts.length === 0) return;
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!modal || !scroller) return;
+            if (!reelsRendered || scroller.children.length !== liveShorts.length) buildReelsFeedSlides();
+            modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            const safeIndex = Math.max(0, Math.min(liveShorts.length - 1, index));
+            const targetSlide = scroller.children[safeIndex];
+            if (targetSlide) {
+                currentActiveReelIndex = safeIndex;
+                updateReelsFeedCounter(safeIndex);
+                targetSlide.scrollIntoView({ behavior: 'auto' });
+                mountReelIframe(targetSlide);
+            }
         }
 
-        function stepShort(delta) {
-            if (currentShortIdx < 0) return;
-            openShortModal(currentShortIdx + delta);
-        }
-
-        function closeShortModal() {
-            const modal = document.getElementById('shortModal');
-            const iframe = document.getElementById('shortModalIframe');
-            if (iframe) iframe.src = '';
+        function closeReelsFeed() {
+            const modal = document.getElementById('reelsFeedModal');
+            const scroller = document.getElementById('reelsFeedScroller');
             if (modal) modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
-            currentShortIdx = -1;
+            if (scroller) {
+                scroller.querySelectorAll('.reel-iframe-container').forEach(c => c.innerHTML = '');
+                scroller.querySelectorAll('.reel-poster').forEach(p => p.classList.remove('opacity-0'));
+            }
         }
 
-        document.getElementById('shortModal')?.addEventListener('click', (e) => {
-            if (e.target.id === 'shortModal') closeShortModal();
+        function setupReelsFeedInfiniteScroll() {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || scroller.dataset.loopSetup === 'true') return;
+            scroller.dataset.loopSetup = 'true';
+            scroller.addEventListener('scroll', () => {
+                if (isLoopingReels || !liveShorts || liveShorts.length === 0) return;
+                const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
+                if (atBottom && currentActiveReelIndex === liveShorts.length - 1) {
+                    isLoopingReels = true;
+                    setTimeout(() => {
+                        if (scroller.children[0]) scroller.children[0].scrollIntoView({ behavior: 'smooth' });
+                        setTimeout(() => { isLoopingReels = false; }, 900);
+                    }, 400);
+                }
+            }, { passive: true });
+            scroller.addEventListener('wheel', (e) => {
+                if (isLoopingReels) return;
+                if (e.deltaY > 15 && currentActiveReelIndex === liveShorts.length - 1) {
+                    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 10;
+                    if (atBottom) navigateReelSlide(1);
+                }
+            }, { passive: true });
+        }
+
+        function navigateReelSlide(delta) {
+            const scroller = document.getElementById('reelsFeedScroller');
+            if (!scroller || !liveShorts || liveShorts.length === 0) return;
+            let nextIndex = currentActiveReelIndex + delta;
+            if (nextIndex >= liveShorts.length) nextIndex = 0;
+            else if (nextIndex < 0) nextIndex = liveShorts.length - 1;
+            const targetSlide = scroller.children[nextIndex];
+            if (targetSlide) targetSlide.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleReelLike(button) {
+            const heart = button.querySelector('.fa-heart');
+            if (!heart) return;
+            heart.classList.toggle('text-red-500');
+            heart.classList.toggle('text-white');
+        }
+
+        async function shareReel(buttonEl) {
+            const title = buttonEl ? buttonEl.dataset.title : 'iKiz Studio Short';
+            const url = buttonEl ? buttonEl.dataset.url : window.location.href;
+            if (navigator.share) {
+                try { await navigator.share({ title: `${title} - iKiz Studio Shorts`, url }); return; } catch (e) {}
+            }
+            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        }
+
+        document.getElementById('reelsFeedModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'reelsFeedModal') closeReelsFeed();
         });
         document.addEventListener('keydown', (e) => {
-            if (currentShortIdx < 0) return;
-            if (e.key === 'Escape') closeShortModal();
-            else if (e.key === 'ArrowLeft') stepShort(-1);
-            else if (e.key === 'ArrowRight') stepShort(1);
+            const reelsModal = document.getElementById('reelsFeedModal');
+            if (!reelsModal || reelsModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeReelsFeed();
+            else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navigateReelSlide(1); }
+            else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); navigateReelSlide(-1); }
         });
 
         document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
