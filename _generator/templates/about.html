@@ -128,14 +128,24 @@
         }
         .character-photo {
             width: 100%;
-            height: 280px;
+            height: auto;
             flex-shrink: 0;
+        }
+        .character-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
         @media (min-width: 768px) {
             .character-photo {
                 width: 210px;
                 height: auto;
                 min-height: 290px;
+            }
+            .character-photo img {
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
             }
         }
     </style>
