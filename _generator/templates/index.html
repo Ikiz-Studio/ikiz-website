@@ -142,24 +142,27 @@
         .universe-void-center {
             background: radial-gradient(ellipse 52% 78% at 50% 50%, rgba(2, 6, 23, 0.65) 0%, transparent 85%);
         }
-        /* Animated space backdrop, faded into the page at top and bottom */
-        @keyframes spaceDrift {
-            0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
-            50% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
-        }
-        .universe-space {
-            opacity: 0.92;
-            mix-blend-mode: screen;
-            animation: spaceDrift 24s ease-in-out infinite;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+        .universe-void-center {
+            background: radial-gradient(ellipse 52% 78% at 50% 50%, rgba(2, 6, 23, 0.65) 0%, transparent 85%);
         }
         .universe-nebula-left,
         .universe-nebula-right {
-            opacity: 0.5;
+            animation: nebulaBreathe 9s ease-in-out infinite;
+        }
+        .universe-nebula-left {
+            transform-origin: left center;
+        }
+        .universe-nebula-right {
+            transform-origin: right center;
+            animation-delay: -4.5s;
+        }
+        @keyframes nebulaBreathe {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.12); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .universe-space {
+            .universe-nebula-left,
+            .universe-nebula-right {
                 animation: none;
             }
         }
@@ -331,12 +334,9 @@
     <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden" style="isolation: isolate;">
         <!-- Universe Backdrop: Horizontal Nebula Clouds & Dense Starfield (Dark Theme Only) -->
         <div class="universe-backdrop absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
-            <picture>
-                <source media="(max-width: 1023px)" srcset="/static/images/space-bg-tall.webp">
-                <img src="/static/images/space-bg-wide.webp" alt="" decoding="async" class="universe-space absolute inset-0 w-full h-full object-cover">
-            </picture>
             <div class="absolute inset-0 universe-nebula-left"></div>
             <div class="absolute inset-0 universe-nebula-right"></div>
+            <div class="absolute inset-0 universe-void-center"></div>
             <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
         </div>
 
@@ -2010,6 +2010,7 @@
             let stars = [];
             let width = 0;
             let height = 0;
+            let lastTime = 0;
 
             function buildStars() {
                 const rect = canvas.parentElement.getBoundingClientRect();
@@ -2047,8 +2048,19 @@
                 }
                 ctx.clearRect(0, 0, width, height);
                 const t = time * 0.001;
+                const dt = Math.min(0.05, Math.max(0, t - lastTime));
+                lastTime = t;
                 for (let i = 0; i < stars.length; i++) {
                     const s = stars[i];
+                    if (!prefersReduced) {
+                        const drift = dt * (s.glow ? 0.07 : 0.035);
+                        s.x += (s.x - width / 2) * drift;
+                        s.y += (s.y - height / 2) * drift;
+                        if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+                            s.x = width * (0.25 + Math.random() * 0.5);
+                            s.y = height * (0.25 + Math.random() * 0.5);
+                        }
+                    }
                     const twinkle = prefersReduced ? 1 : (0.55 + 0.45 * Math.sin(t * s.speed + s.phase));
                     const alpha = s.baseAlpha * twinkle;
                     if (s.glow) {
