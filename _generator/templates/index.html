@@ -143,19 +143,24 @@
             background: radial-gradient(ellipse 52% 78% at 50% 50%, rgba(2, 6, 23, 0.65) 0%, transparent 85%);
         }
         /* Animated space backdrop, faded into the page at top and bottom */
+        @keyframes spaceDrift {
+            0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+            50% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+        }
         .universe-space {
-            opacity: 0.85;
+            opacity: 0.92;
             mix-blend-mode: screen;
+            animation: spaceDrift 24s ease-in-out infinite;
             -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
         }
         .universe-nebula-left,
         .universe-nebula-right {
-            opacity: 0.45;
+            opacity: 0.5;
         }
         @media (prefers-reduced-motion: reduce) {
             .universe-space {
-                display: none;
+                animation: none;
             }
         }
         @keyframes universeTwinkle {
@@ -323,16 +328,15 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden">
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 overflow-hidden" style="isolation: isolate;">
         <!-- Universe Backdrop: Horizontal Nebula Clouds & Dense Starfield (Dark Theme Only) -->
         <div class="universe-backdrop absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
             <picture>
                 <source media="(max-width: 1023px)" srcset="/static/images/space-bg-tall.webp">
-                <img src="/static/images/space-bg-wide.webp" alt="" loading="lazy" decoding="async" class="universe-space absolute inset-0 w-full h-full object-cover">
+                <img src="/static/images/space-bg-wide.webp" alt="" decoding="async" class="universe-space absolute inset-0 w-full h-full object-cover">
             </picture>
             <div class="absolute inset-0 universe-nebula-left"></div>
             <div class="absolute inset-0 universe-nebula-right"></div>
-            <div class="absolute inset-0 universe-void-center"></div>
             <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
         </div>
 
