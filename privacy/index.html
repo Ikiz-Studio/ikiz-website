@@ -799,25 +799,25 @@
     </div>
 
     <!-- IMAGE LIGHTBOX MODAL -->
-    <div id="imageModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="relative w-full max-w-2xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-                <span id="imageModalTitle" class="text-sm font-bold font-playful text-slate-200 truncate pr-4">Bobo & Zia Gallery</span>
-                <button onclick="closeModalById('imageModal')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Image Lightbox">
+    <div id="imageModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 backdrop-blur-md p-4" style="backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+                <span id="imageModalTitle" class="text-base sm:text-lg font-bold font-playful text-slate-900 dark:text-slate-100 truncate pr-4">Bobo & Zia Gallery</span>
+                <button onclick="closeModalById('imageModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:text-white flex items-center justify-center transition-colors" title="Close (Esc)" aria-label="Close Image Lightbox">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="relative py-8 bg-slate-950 flex flex-col md:flex-row items-center gap-5" style="padding-left: 3.5rem; padding-right: 3.5rem;">
-                <button type="button" onclick="navigateGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-ikiz-blue hover:text-white flex items-center justify-center transition-colors shadow-lg" title="Previous (Left Arrow)" aria-label="Previous image">
+            <div class="relative py-8 bg-white dark:bg-slate-950 flex flex-col md:flex-row items-start gap-5" style="padding-left: 3.5rem; padding-right: 3.5rem;">
+                <button type="button" onclick="navigateGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-ikiz-blue hover:text-white flex items-center justify-center transition-colors shadow-lg" title="Previous (Left Arrow)" aria-label="Previous image">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
                 <div class="w-full flex items-center justify-center" style="flex: 1.35;">
                     <img id="imageModalImg" src="" alt="Gallery Preview" class="w-full rounded-2xl object-cover shadow-lg" style="height: 500px; max-height: 72vh;" loading="lazy" decoding="async">
                 </div>
-                <div class="w-full flex-1 flex flex-col justify-center text-left">
-                    <p id="imageModalDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+                <div class="w-full flex-1 flex flex-col justify-start text-left">
+                    <p id="imageModalDesc" class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed"></p>
                 </div>
-                <button type="button" onclick="navigateGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-ikiz-blue hover:text-white flex items-center justify-center transition-colors shadow-lg" title="Next (Right Arrow)" aria-label="Next image">
+                <button type="button" onclick="navigateGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-ikiz-blue hover:text-white flex items-center justify-center transition-colors shadow-lg" title="Next (Right Arrow)" aria-label="Next image">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
