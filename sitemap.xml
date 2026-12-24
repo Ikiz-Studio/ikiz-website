@@ -20,6 +20,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://ikiz.in/shorts</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ikiz.in/contact</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
