@@ -428,7 +428,6 @@ def main() -> None:
     with app.app_context():
         for modal, out_rel in [
             (None, "index.html"),
-            ("contact", os.path.join("contact", "index.html")),
             ("privacy", os.path.join("privacy", "index.html")),
             ("terms", os.path.join("terms", "index.html")),
             ("kids-safety", os.path.join("kids-safety", "index.html")),
@@ -446,6 +445,12 @@ def main() -> None:
                 home_schema_json=home_schema_json,
             )
             write_text(out_rel, html_out)
+
+        contact_html = render_template(
+            "contact.html",
+            site_url=SITE_URL,
+        )
+        write_text(os.path.join("contact", "index.html"), contact_html)
 
         about_html = render_template(
             "about.html",
