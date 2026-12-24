@@ -158,6 +158,23 @@
         .dark .universe-glitter {
             filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.85));
         }
+        /* Stat Number Hover Highlight */
+        #statFollowers, #statVideos, #statShorts {
+            display: inline-block;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .feature-card-blue:hover #statFollowers {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 12px rgba(0, 136, 255, 0.75));
+        }
+        .feature-card-orange:hover #statVideos {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 12px rgba(255, 107, 0, 0.75));
+        }
+        .feature-card-green:hover #statShorts {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.75));
+        }
         /* Global Button Hover Rule */
         button:hover {
             background-image: none !important;
