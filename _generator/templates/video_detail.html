@@ -461,8 +461,15 @@
                     });
                 }
             }
+            const ENABLE_LIGHT_THEME_STARS = false; // Set to true to enable blue stars in light theme
             function draw(time) {
                 const isDark = document.documentElement.classList.contains('dark');
+                if (!isDark && !ENABLE_LIGHT_THEME_STARS) {
+                    lastTime = time * 0.001;
+                    ctx.clearRect(0, 0, width, height);
+                    requestAnimationFrame(draw);
+                    return;
+                }
                 if (width <= 1 || height <= 1) buildStars();
                 ctx.clearRect(0, 0, width, height);
                 const t = time * 0.001;
