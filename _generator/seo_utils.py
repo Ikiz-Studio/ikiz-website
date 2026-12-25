@@ -126,6 +126,13 @@ def clean_description_text(raw_desc: str) -> list[str]:
         return []
     # Remove simple markdown bold asterisks YouTube creators paste
     cleaned = raw_desc.replace("**", "")
+    # Stop before any Lyrics section (and anything after it)
+    cleaned = re.split(
+        r"(?:^|\n)\s*[^\w\n]*\**\s*(?:sing[- ]?along\s+)?lyrics\s*[:\-]",
+        cleaned,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
     paragraphs = []
     for block in cleaned.split("\n\n"):
         lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
