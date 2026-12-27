@@ -2304,8 +2304,12 @@
         });
 
         (function initLightThemeSnowfall() {
-            const ENABLE_LIGHT_THEME_SNOW = true; // Set to false to disable snowfall & toggle button in light theme
-            if (!ENABLE_LIGHT_THEME_SNOW) return;
+            const ENABLE_LIGHT_THEME_SNOW = true; // Set to false to disable snowfall in light theme
+            const now = new Date();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            const isWinterSnowSeason = (month === 12 && day >= 25) || (month === 1 && day <= 4);
+            if (!ENABLE_LIGHT_THEME_SNOW || !isWinterSnowSeason) return;
 
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
