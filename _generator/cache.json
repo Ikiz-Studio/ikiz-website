@@ -53,8 +53,8 @@
       "thumbnail": "https://i.ytimg.com/vi_webp/nv6OavTVkBY/sddefault.webp",
       "duration_seconds": 3839,
       "duration": "1:03:59",
-      "views_raw": 133,
-      "views": "133 views",
+      "views_raw": 180,
+      "views": "180 views",
       "date": "Dec 23, 2026",
       "upload_date": "2026-12-23T19:00:29+05:30",
       "description": "🎶 64 Mins of Non-Stop Nursery Rhymes & Kids Learning Songs with Bobo & Zia! 🌟\n\nHop aboard for over an hour of musical fun, colorful 3D animation, and exciting adventures with Bobo, Zia, and their adorable friends! From classic English nursery rhymes to playful Hindi songs, early learning lessons, and magical surprises, this mega compilation is packed with singing, dancing, and giggles.\n\n✨ In this 1-hour compilation, kids will enjoy:\n- Twinkle Twinkle Little Star\n- Baa Baa Black Sheep (with colorful sheep!)\n- Good Habits Song (waking up early, brushing teeth, healthy food & more)\n- 5 Magical Surprise Eggs\n- Wheels on the Bus & Learning Colors and Shapes\n- Finger Family Song\n- Five Little Puppies Jumping on the Bed (English & Hindi)\n- Happy Little Cow & Let's Swing (Aao Jhula Jhulen)\n- Rain Rain Go Away (Rain Rain Chali Jao)\n- A to Z Alphabet Song\n\n👶 Perfect for:\n- Toddlers, preschoolers, and kindergarten kids\n- Early learning, singing along, and family viewing\n- Playtime, quiet time, and non-stop entertainment\n\n🌈 Welcome to IKIZ Studio!\nAt IKIZ Studio, we bring learning and fun together through colorful 3D animated stories, nursery rhymes, educational songs, and joyful adventures with Bobo and Zia.\n\n❤️ If your little ones enjoy this video:\n👍 LIKE the video\n🔔 SUBSCRIBE to IKIZ Studio\n📤 SHARE with friends and family!\n\n#NurseryRhymes #KidsSongs #BoboAndZia #KidsLearning #IKIZStudio"
@@ -85,8 +85,8 @@
       "thumbnail": "https://i.ytimg.com/vi_webp/-olJWcImrHs/sddefault.webp",
       "duration_seconds": 268,
       "duration": "04:28",
-      "views_raw": 116,
-      "views": "116 views",
+      "views_raw": 120,
+      "views": "120 views",
       "date": "Dec 19, 2026",
       "upload_date": "2026-12-19T23:48:44+05:30",
       "description": "🐑 **Baa Baa Black Sheep – Fun Nursery Rhyme for Kids!** 🎶\n\nEnjoy the classic nursery rhyme **Baa Baa Black Sheep** with adorable 3D cartoon animation, cute characters, colorful farm scenes, and cheerful music!\n\nJoin Bobo and Zia as they meet a friendly black sheep and enjoy a fun-filled musical adventure. Perfect for toddlers, preschoolers, and little kids!\n\n🌈 **What kids will enjoy:**\n- Fun and colorful 3D animation\n- Classic English nursery rhyme\n- Cute black sheep character\n- Happy music and entertaining visuals\n- Learning through songs and fun\n\n❤️ Subscribe to **IKIZ Studio** for more kids' rhymes, animated stories, learning videos, and nursery songs!\n\n👍 Like, Share & Subscribe!\n\n#BaaBaaBlackSheep #NurseryRhymes #KidsSongs #IKIZStudio",
@@ -437,6 +437,18 @@
   ],
   "shorts": [
     {
+      "id": "rdZ8DXHKmQk",
+      "type": "short",
+      "title": "Little Maya's Space Mission! 🚀✨ | Kids Moral Story #shorts",
+      "url": "https://www.youtube.com/shorts/rdZ8DXHKmQk",
+      "embed_url": "https://www.youtube.com/embed/rdZ8DXHKmQk?autoplay=1",
+      "thumbnail": "https://i.ytimg.com/vi_webp/rdZ8DXHKmQk/sddefault.webp",
+      "duration": "0:30",
+      "views_raw": 2,
+      "views": "2 views",
+      "upload_date": "2026-12-27T12:18:06+05:30"
+    },
+    {
       "id": "z5EHkIrVUnk",
       "type": "short",
       "title": "On a sunny morning  | Grandpa & Dad Fused Into One Giant Guy! | Funny Family Story for Kids #shorts",
@@ -742,8 +754,8 @@
       "thumbnail": "https://i.ytimg.com/vi_webp/sAILEOCZM2M/sddefault.webp",
       "duration_seconds": null,
       "duration": "0:30",
-      "views_raw": 681,
-      "views": "681 views"
+      "views_raw": 682,
+      "views": "682 views"
     },
     {
       "id": "AixfFCueWHQ",
@@ -820,8 +832,8 @@
   ],
   "counts": {
     "videos": 26,
-    "shorts": 31,
-    "total": 57
+    "shorts": 32,
+    "total": 58
   },
-  "last_updated": "2026-12-27T03:32:31.589629Z"
+  "last_updated": "2026-12-27T12:23:56.881046Z"
 }
