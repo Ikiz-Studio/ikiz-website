@@ -24,13 +24,13 @@
     </script>
     <title>{{ item.title }} | Bobo &amp; Zia Gallery | iKiz Studio</title>
     <meta name="description" content="{{ item.desc }}">
-    <link rel="canonical" href="{{ site_url }}/gallery/{{ item.slug }}">
+    <link rel="canonical" href="{{ site_url }}/post/{{ item.slug }}">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="iKiz Studio">
     <meta property="og:title" content="{{ item.title }} | Bobo &amp; Zia Gallery">
     <meta property="og:description" content="{{ item.desc }}">
-    <meta property="og:url" content="{{ site_url }}/gallery/{{ item.slug }}">
+    <meta property="og:url" content="{{ site_url }}/post/{{ item.slug }}">
     <meta property="og:image" content="{{ site_url }}{{ item.src }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,7 +177,7 @@
                 </p>
 
                 <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
-                    <a href="/gallery/{{ prev_item.slug }}" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
+                    <a href="/post/{{ prev_item.slug }}" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
                         <i class="fa-solid fa-chevron-left text-xs"></i>
                         <span>Previous: {{ prev_item.title }}</span>
                     </a>
@@ -185,7 +185,7 @@
                         <i class="fa-solid fa-images text-xs"></i>
                         <span>All Gallery Images</span>
                     </a>
-                    <a href="/gallery/{{ next_item.slug }}" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
+                    <a href="/post/{{ next_item.slug }}" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel border border-slate-200 dark:border-slate-700 text-sm font-bold hover:text-ikiz-blue transition-colors">
                         <span>Next: {{ next_item.title }}</span>
                         <i class="fa-solid fa-chevron-right text-xs"></i>
                     </a>
@@ -197,7 +197,7 @@
             <h2 class="text-2xl font-black font-playful mb-6 text-slate-900 dark:text-white">More from Bobo &amp; Zia Gallery</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for rel in related_items %}
-                <a href="/gallery/{{ rel.slug }}" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
+                <a href="/post/{{ rel.slug }}" class="glass-panel rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-800 flex flex-col">
                     <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
                         <img src="{{ rel.src }}" alt="{{ rel.title }}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>

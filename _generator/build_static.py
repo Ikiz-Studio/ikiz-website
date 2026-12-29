@@ -258,7 +258,7 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
         {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/shorts", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/gallery", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
-    ] + [{"loc": f"{SITE_URL}/gallery/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
+    ] + [{"loc": f"{SITE_URL}/post/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
         {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
@@ -498,8 +498,8 @@ def main() -> None:
             gallery_items=GALLERY_ITEMS,
             site_url=SITE_URL,
         )
-        write_text(os.path.join("gallery", "index.html"), gallery_html)
-        write_text(os.path.join("gallary", "index.html"), gallery_html)
+        write_text("gallery.html", gallery_html)
+        write_text("gallary.html", gallery_html)
 
         for idx, g_item in enumerate(GALLERY_ITEMS):
             prev_item = GALLERY_ITEMS[(idx - 1) % len(GALLERY_ITEMS)]
@@ -513,7 +513,7 @@ def main() -> None:
                 related_items=related_items,
                 site_url=SITE_URL,
             )
-            write_text(os.path.join("gallery", g_item["slug"], "index.html"), g_detail_html)
+            write_text(os.path.join("post", f"{g_item['slug']}.html"), g_detail_html)
 
         shorts_list_html = render_template(
             "shorts_list.html",
@@ -522,7 +522,7 @@ def main() -> None:
         )
         write_text("shorts.html", shorts_list_html)
 
-        for legacy_dir in ("about", "shorts", "contact", "privacy", "terms", "kids-safety"):
+        for legacy_dir in ("about", "shorts", "contact", "privacy", "terms", "kids-safety", "videos", "gallery", "gallary"):
             legacy_path = os.path.join(ROOT_DIR, legacy_dir)
             if os.path.isdir(legacy_path):
                 shutil.rmtree(legacy_path)
@@ -534,7 +534,7 @@ def main() -> None:
             google_site_verification="",
             videos_list_schema_json=videos_list_schema_json,
         )
-        write_text(os.path.join("videos", "index.html"), videos_list_html)
+        write_text("videos.html", videos_list_html)
 
         active_slugs: set[str] = set()
         for v in enriched:
@@ -551,16 +551,18 @@ def main() -> None:
                 google_site_verification="",
                 home_schema_json=home_schema_json,
             )
-            write_text(os.path.join(page_path.replace("/", os.sep), "index.html"), detail_html)
+            write_text(f"{page_path.replace('/', os.sep)}.html", detail_html)
 
-        # Delete stale video folders if a video was removed from YouTube
-        videos_root = os.path.join(ROOT_DIR, "videos")
-        if os.path.isdir(videos_root):
-            for entry in os.listdir(videos_root):
-                entry_path = os.path.join(videos_root, entry)
-                if os.path.isdir(entry_path) and entry not in active_slugs:
+        # Delete stale video pages if a video was removed from YouTube
+        video_root = os.path.join(ROOT_DIR, "video")
+        if os.path.isdir(video_root):
+            for entry in os.listdir(video_root):
+                entry_path = os.path.join(video_root, entry)
+                if os.path.isdir(entry_path):
                     shutil.rmtree(entry_path)
-                    print(f"Removed deleted video page: videos/{entry}")
+                elif entry.endswith(".html") and entry[:-5] not in active_slugs:
+                    os.remove(entry_path)
+                    print(f"Removed deleted video page: video/{entry}")
 
     write_text(os.path.join("data", "channel.json"), json.dumps(payload))
     write_text(
