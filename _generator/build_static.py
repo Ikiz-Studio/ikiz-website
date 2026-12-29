@@ -254,15 +254,15 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [
         {"loc": f"{SITE_URL}/", "lastmod": today, "changefreq": "daily", "priority": "1.0"},
-        {"loc": f"{SITE_URL}/about/", "lastmod": today, "changefreq": "monthly", "priority": "0.8"},
-        {"loc": f"{SITE_URL}/videos/", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
-        {"loc": f"{SITE_URL}/shorts/", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
-        {"loc": f"{SITE_URL}/gallery/", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
-    ] + [{"loc": f"{SITE_URL}/gallery/{g['slug']}/", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
-        {"loc": f"{SITE_URL}/contact/", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
-        {"loc": f"{SITE_URL}/kids-safety/", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
-        {"loc": f"{SITE_URL}/privacy/", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
-        {"loc": f"{SITE_URL}/terms/", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
+        {"loc": f"{SITE_URL}/about", "lastmod": today, "changefreq": "monthly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
+        {"loc": f"{SITE_URL}/shorts", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
+        {"loc": f"{SITE_URL}/gallery", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
+    ] + [{"loc": f"{SITE_URL}/gallery/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
+        {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
+        {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
+        {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
+        {"loc": f"{SITE_URL}/terms", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
     ]
     for v in enriched_videos:
         urls.append({
@@ -418,7 +418,7 @@ def main() -> None:
         "@graph": [
             {
                 "@type": "CollectionPage",
-                "url": f"{SITE_URL}/videos/",
+                "url": f"{SITE_URL}/videos",
                 "name": "Kids Nursery Rhymes, Lyrics & Learning Videos | iKiz Studio",
                 "isPartOf": {"@id": website_id},
                 "inLanguage": "en",
@@ -427,7 +427,7 @@ def main() -> None:
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                    {"@type": "ListItem", "position": 2, "name": "Videos", "item": f"{SITE_URL}/videos/"},
+                    {"@type": "ListItem", "position": 2, "name": "Videos", "item": f"{SITE_URL}/videos"},
                 ],
             },
             {
