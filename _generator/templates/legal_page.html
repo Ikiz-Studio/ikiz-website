@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P3KGR2L7');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('ikiz-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.backgroundColor = '#0B1120';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.backgroundColor = '#F8FAFC';
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <title>{{ page_title }} | iKiz Studio</title>
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ site_url }}/{{ page_slug }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=3">
+
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=3">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-playful { font-family: 'Fredoka', 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 136, 255, 0.15);
+        }
+        .dark .glass-panel {
+            background: rgba(22, 31, 56, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        html:not(.dark) .theme-icon-sun,
+        html.dark .theme-icon-moon {
+            display: none !important;
+        }
+        html:not(.dark) .theme-icon-moon,
+        html.dark .theme-icon-sun {
+            display: inline-block !important;
+        }
+        body > main,
+        body > footer {
+            position: relative;
+            z-index: 1;
+        }
+        button:hover {
+            background-image: none !important;
+            background-color: #0088FF !important;
+            color: #ffffff !important;
+            border-color: #0088FF !important;
+        }
+        button:hover i {
+            color: #ffffff !important;
+        }
+        html, body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    </style>
+</head>
+<body class="bg-ikiz-bgLight dark:bg-ikiz-bgDark text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3KGR2L7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Site-Wide Universe Backdrop (Dark Theme Only) -->
+    <div class="universe-backdrop fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;" aria-hidden="true">
+        <canvas id="universeCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <header class="sticky top-0 left-0 w-full z-50 glass-panel shadow-sm">
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8" style="max-width: min(92vw, 1680px);">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center space-x-3 group py-1" aria-label="iKiz Studio Home">
+                    <picture>
+                        <source srcset="/static/images/rocket.webp" type="image/webp">
+                        <img src="/static/images/rocket.webp" alt="iKiz Studio Rocket" width="56" height="56" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow">
+                    </picture>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black tracking-wide font-playful leading-none">
+                            <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                        </span>
+                        <span class="text-xs font-bold tracking-widest text-ikiz-blue uppercase">studio</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <a href="/" class="hover:text-ikiz-blue transition-colors">Home</a>
+                    <a href="/about" class="hover:text-ikiz-blue transition-colors">About</a>
+                    <a href="/videos" class="hover:text-ikiz-blue transition-colors">Videos</a>
+                    <a href="/shorts" class="hover:text-ikiz-blue transition-colors">Shorts</a>
+                    <a href="/gallery" class="hover:text-ikiz-blue transition-colors">Gallery</a>
+                    <a href="/contact" class="hover:text-ikiz-blue transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-ikiz-blue transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon theme-icon-moon dark:hidden text-indigo-600"></i>
+                        <i class="fa-solid fa-sun theme-icon-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <a href="https://www.youtube.com/@IkizStudio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-ikiz-orange text-white font-bold text-xs sm:text-sm shadow-md">
+                        <i class="fa-brands fa-youtube text-base"></i>
+                        <span>Subscribe</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4">
+            <a href="/" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Home</a>
+            <a href="/about" class="block py-2 text-base font-semibold hover:text-ikiz-blue">About</a>
+            <a href="/videos" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Videos</a>
+            <a href="/shorts" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Shorts</a>
+            <a href="/gallery" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Gallery</a>
+            <a href="/contact" class="block py-2 text-base font-semibold hover:text-ikiz-blue">Contact</a>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-12" style="max-width: min(92vw, 1680px);">
+        <nav class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 flex items-center space-x-2" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-ikiz-blue">Home</a>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-slate-100 font-semibold">{{ page_title }}</span>
+        </nav>
+
+        <div class="mb-10 max-w-3xl">
+            <h1 class="text-3xl sm:text-5xl font-black font-playful tracking-tight text-slate-900 dark:text-white">
+                {{ page_title }}
+            </h1>
+            <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+                {{ page_description }}
+            </p>
+        </div>
+
+        <article class="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+            {% if page_kind == "privacy" %}
+            <p class="text-slate-400 text-xs">Last Updated: 2026</p>
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">1. Introduction &amp; Our Family-First Commitment</h2>
+            <p>Welcome to <strong>iKiz Studio</strong>. Protecting the privacy of our visitors, particularly children and their families, is one of our highest priorities. This Privacy Policy outlines how we treat information received through our official website.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">2. Children's Online Privacy Protection (COPPA &amp; Kids Safety)</h2>
+            <p>We are fully committed to complying with the Children's Online Privacy Protection Act (COPPA) and international child privacy standards. We do not knowingly collect, request, or store any personal information directly from children under the age of 13. All interactive features and communications must be initiated by a parent or legal guardian.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">3. Information We Collect</h2>
+            <p>We only collect personal information when voluntarily submitted by a parent, educator, or adult guardian via our Contact Form or direct email to <code class="text-ikiz-blue">teamikizstudio@gmail.com</code>. This information typically includes:</p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li>Your name</li>
+                <li>Your email address</li>
+                <li>The content of your message or inquiry</li>
+            </ul>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">4. How We Use Your Information</h2>
+            <p>Any information submitted is used solely to respond to your specific questions, creative suggestions, or business inquiries. We <strong>never</strong> sell, rent, trade, or distribute your email or contact information to any third parties or advertisers.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">5. Third-Party Services &amp; Embedded Video Players</h2>
+            <p>Our website embeds video content hosted on YouTube and YouTube Kids. When you play videos on our website, YouTube's privacy policy and terms apply. Contact form messages are stored in our secure database and transmitted over encrypted HTTPS connections directly to our studio team.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">6. Parental Rights &amp; Data Deletion</h2>
+            <p>Parents and legal guardians have the right at any time to review, modify, or request the immediate deletion of any personal contact information they have previously submitted to us. To exercise these rights, please email us at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+
+            {% elif page_kind == "terms" %}
+            <p class="text-slate-400 text-xs">Last Updated: 2026</p>
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">1. Agreement to Terms</h2>
+            <p>By accessing or using the <strong>iKiz Studio</strong> website and viewing our media content, you agree to comply with and be bound by these Terms of Service. If you do not agree, please do not use this website.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">2. Intellectual Property Rights</h2>
+            <p>All content on this website, including but not limited to the animated characters (<strong>Bobo &amp; Zia</strong>), custom artwork, 3D models, nursery rhymes, original musical scores, logos, storylines, text, and videos, are the exclusive intellectual property of iKiz Studio and protected by applicable copyright and trademark laws.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">3. Permitted Personal &amp; Family Use</h2>
+            <p>You are granted a limited, non-exclusive, non-transferable license to access, view, and enjoy the content on this website for personal, non-commercial, family, and educational entertainment purposes. You may not republish, sell, license, modify, or commercially exploit any character designs or media without prior written consent from iKiz Studio.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">4. Parental Supervision</h2>
+            <p>While all media published by iKiz Studio is designed to be child-friendly and suitable for all ages, we encourage parents and guardians to supervise and co-view online digital media with their children.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">5. Limitation of Liability</h2>
+            <p>The materials on iKiz Studio's website are provided on an 'as is' basis. iKiz Studio makes no warranties, expressed or implied, regarding uninterrupted availability or error-free operation.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">6. Contact Information</h2>
+            <p>If you have any questions or licensing inquiries regarding these Terms of Service, please contact us at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+
+            {% elif page_kind == "kids-safety" %}
+            <div class="p-4 rounded-2xl bg-ikiz-green/10 border border-ikiz-green/30 text-ikiz-green flex items-start space-x-3">
+                <i class="fa-solid fa-shield-cat text-xl mt-0.5"></i>
+                <div>
+                    <h2 class="font-bold text-base font-playful">Our 100% Kid-Safe Promise</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">At iKiz Studio, creating joyful, wholesome, and completely safe content for toddlers and young children is our core mission.</p>
+                </div>
+            </div>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">1. Safe &amp; Wholesome Content Principles</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Zero Violence or Inappropriate Themes:</strong> Absolutely no scary themes, aggression, bad language, or mature situations.</li>
+                <li><strong>Positive Role Models:</strong> Characters <strong>Bobo &amp; Zia</strong> model kindness, teamwork, curiosity, sharing, and emotional resilience.</li>
+                <li><strong>Educational Foundations:</strong> Rhymes and stories teach counting, alphabets, colors, animal sounds, hygiene, and friendship.</li>
+            </ul>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">2. Child-Safe Digital Environment</h2>
+            <p>We do not feature public comment sections, unmoderated chat rooms, or direct messaging between minors on our platform. Contact forms are strictly designed for parents and educators.</p>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">3. Healthy Screen Time Tips for Parents</h2>
+            <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Co-Viewing:</strong> Sing and dance along with your children during our nursery rhymes.</li>
+                <li><strong>Take Screen Breaks:</strong> Balance video time with hands-on play, building blocks, outdoor exploration, and storybook reading.</li>
+                <li><strong>Use YouTube Kids:</strong> For extra parental control, view our channel directly within the YouTube Kids app with timer controls enabled.</li>
+            </ul>
+
+            <h2 class="font-bold text-slate-900 dark:text-white font-playful text-lg">4. Direct Parental Safety Contact</h2>
+            <p>If you ever have any concern or feedback regarding child safety on our channel or website, please contact our team immediately at <a href="mailto:teamikizstudio@gmail.com" class="text-ikiz-blue font-bold underline">teamikizstudio@gmail.com</a>.</p>
+            {% endif %}
+        </article>
+    </main>
+
+    <footer class="py-10 glass-panel shadow-sm border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+        <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4" style="max-width: min(92vw, 1680px);">
+            <a href="/" class="flex items-center space-x-3 group" aria-label="iKiz Studio Home">
+                <div class="flex items-center space-x-2">
+                    <span class="text-xl font-black tracking-wide font-playful">
+                        <span class="text-ikiz-blue">i</span><span class="text-ikiz-orange">K</span><span class="text-ikiz-green">i</span><span class="text-ikiz-yellow">z</span>
+                    </span>
+                    <span class="text-xs font-bold text-ikiz-blue uppercase">studio</span>
+                </div>
+                <span class="text-xs">© 2026 iKiz Studio - All Rights Reserved.</span>
+            </a>
+            <div class="flex flex-wrap gap-4 sm:gap-6 text-xs font-medium">
+                <a href="/privacy" class="hover:text-ikiz-blue transition-colors">Privacy Policy</a>
+                <a href="/terms" class="hover:text-ikiz-blue transition-colors">Terms of Service</a>
+                <a href="/kids-safety" class="hover:text-ikiz-blue transition-colors">Kids Safety</a>
+                <a href="/contact" class="hover:text-ikiz-blue transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        });
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            document.body.classList.add('transition-colors', 'duration-300');
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
+            if (window._renderUniverseStars) window._renderUniverseStars();
+            try { localStorage.setItem('ikiz-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+        window.addEventListener('pageshow', () => {
+            try {
+                const isDark = localStorage.getItem('ikiz-theme') === 'dark';
+                if (isDark) document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+                document.documentElement.style.backgroundColor = isDark ? '#0B1120' : '#F8FAFC';
+            } catch (e) {}
+        });
+        (function initUniverseStarfield() {
+            const canvas = document.getElementById('universeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            let stars = [], width = 0, height = 0, lastTime = 0;
+            function buildStars() {
+                width = Math.max(1, window.innerWidth);
+                height = Math.max(1, window.innerHeight);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                stars = [];
+                const total = Math.min(240, Math.max(120, Math.floor((width * height) / 4200)));
+                for (let i = 0; i < total; i++) {
+                    const isBright = i < 16;
+                    stars.push({
+                        x: Math.random() * width,
+                        y: 84 + Math.random() * Math.max(40, height - 84),
+                        r: isBright ? (1.8 + Math.random() * 1.4) : (0.85 + Math.random() * 1.1),
+                        baseAlpha: isBright ? (0.75 + Math.random() * 0.25) : (0.45 + Math.random() * 0.5),
+                        speed: 0.6 + Math.random() * 1.8,
+                        phase: Math.random() * Math.PI * 2,
+                        glow: isBright,
+                        tint: Math.random() < 0.35 ? '186, 230, 253' : '255, 255, 255'
+                    });
+                }
+            }
+            const ENABLE_LIGHT_THEME_STARS = false; // Set to true to enable blue stars in light theme
+            function draw(time) {
+                const isDark = document.documentElement.classList.contains('dark');
+                if (!isDark && !ENABLE_LIGHT_THEME_STARS) {
+                    lastTime = time * 0.001;
+                    ctx.clearRect(0, 0, width, height);
+                    requestAnimationFrame(draw);
+                    return;
+                }
+                if (width <= 1 || height <= 1) buildStars();
+                ctx.clearRect(0, 0, width, height);
+                const t = time * 0.001;
+                const dt = Math.min(0.05, Math.max(0, t - lastTime));
+                lastTime = t;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const drift = dt * (s.glow ? 0.22 : 0.12);
+                    const dx = s.x - width / 2;
+                    const dy = s.y - height / 2;
+                    s.x += dx * drift + (dx >= 0 ? 4 : -4) * dt;
+                    s.y += dy * drift + (dy >= 0 ? 2 : -2) * dt;
+                    if (s.x < 0 || s.x > width || s.y < 0 || s.y > height) {
+                        s.x = width * (0.25 + Math.random() * 0.5);
+                        s.y = height * (0.25 + Math.random() * 0.5);
+                    }
+                    const twinkle = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+                    const alpha = s.baseAlpha * twinkle;
+                    const starTint = isDark ? s.tint : (s.tint === '255, 255, 255' ? '0, 136, 255' : '37, 99, 235');
+                    const glowRgb = isDark ? '125, 211, 252' : '0, 136, 255';
+                    if (s.glow) {
+                        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+                        grad.addColorStop(0, `rgba(${starTint}, ${alpha})`);
+                        grad.addColorStop(0.35, `rgba(${glowRgb}, ${alpha * 0.45})`);
+                        grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = `rgba(${starTint}, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            buildStars();
+            window.addEventListener('resize', () => { buildStars(); draw(performance.now()); });
+            window._renderUniverseStars = () => draw(performance.now());
+            requestAnimationFrame(draw);
+        })();
+        (function initLightThemeSnowfall() {
+            const ENABLE_LIGHT_THEME_SNOW = true; // Set to false to disable snowfall in light theme
+            const now = new Date();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            const isWinterSnowSeason = (month === 12 && day >= 25) || (month === 1 && day <= 4);
+            if (!ENABLE_LIGHT_THEME_SNOW || !isWinterSnowSeason) return;
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            canvas.setAttribute('aria-hidden', 'true');
+            canvas.style.cssText =
+                'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0';
+
+            let w = 0, h = 0, flakes = [], frame = null, last = 0;
+            const rand = (min, max) => min + Math.random() * (max - min);
+
+            function makeFlake(anywhere) {
+                const r = rand(5, 11);
+                return {
+                    x: rand(0, w),
+                    y: anywhere ? rand(0, h) : -r * 2,
+                    r,
+                    speed: 18 + r * 4.5,
+                    phase: rand(0, Math.PI * 2),
+                    angle: rand(0, Math.PI),
+                    alpha: rand(0.55, 0.9)
+                };
+            }
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(120, Math.round(w / 12));
+                flakes = Array.from({ length: count }, () => makeFlake(true));
+            }
+
+            function drawFlake(f) {
+                const L = f.r;
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.angle);
+                ctx.globalAlpha = f.alpha;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = Math.max(1.3, L * 0.14);
+                ctx.strokeStyle = '#42b0ff';
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    ctx.rotate(Math.PI / 3);
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, -L);
+                    ctx.moveTo(-0.27 * L, -0.88 * L);
+                    ctx.lineTo(0, -0.66 * L);
+                    ctx.lineTo(0.27 * L, -0.88 * L);
+                    ctx.moveTo(-0.29 * L, -0.50 * L);
+                    ctx.lineTo(0, -0.36 * L);
+                    ctx.lineTo(0.29 * L, -0.50 * L);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function tick(now) {
+                if (document.documentElement.classList.contains('dark')) {
+                    frame = null;
+                    ctx.clearRect(0, 0, w, h);
+                    return;
+                }
+                const dt = Math.min((now - last) / 1000, 0.05);
+                last = now;
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = '#cfe8ff';
+                ctx.strokeStyle = '#4a90d9';
+                flakes.forEach((f, i) => {
+                    f.y += f.speed * dt;
+                    f.phase += dt;
+                    f.x += Math.sin(f.phase) * 15 * dt;
+                    f.angle += dt * 0.5;
+                    if (f.y > h + 10) flakes[i] = makeFlake(false);
+                    drawFlake(f);
+                });
+                frame = requestAnimationFrame(tick);
+            }
+
+            function syncSnowWithTheme() {
+                const isDark = document.documentElement.classList.contains('dark');
+                cancelAnimationFrame(frame);
+                frame = null;
+                ctx.clearRect(0, 0, w, h);
+                canvas.style.display = isDark ? 'none' : 'block';
+                if (!isDark) {
+                    last = performance.now();
+                    frame = requestAnimationFrame(tick);
+                }
+            }
+
+            document.body.appendChild(canvas);
+            resize();
+            window.addEventListener('resize', resize);
+            new MutationObserver(syncSnowWithTheme).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+            syncSnowWithTheme();
+        })();
+    </script>
+</body>
+</html>

@@ -451,9 +451,6 @@ def main() -> None:
     with app.app_context():
         for modal, out_rel in [
             (None, "index.html"),
-            ("privacy", os.path.join("privacy", "index.html")),
-            ("terms", os.path.join("terms", "index.html")),
-            ("kids-safety", os.path.join("kids-safety", "index.html")),
         ]:
             html_out = render_template(
                 "index.html",
@@ -468,6 +465,21 @@ def main() -> None:
                 home_schema_json=home_schema_json,
             )
             write_text(out_rel, html_out)
+
+        for kind, slug, title, desc in [
+            ("privacy", "privacy", "Privacy Policy", "How iKiz Studio protects the privacy of children, parents, and families."),
+            ("terms", "terms", "Terms of Service", "Terms and conditions for using the iKiz Studio website and media."),
+            ("kids-safety", "kids-safety", "Kids Safety Standards", "Our 100% kid-safe promise and healthy screen time tips for parents."),
+        ]:
+            legal_html = render_template(
+                "legal_page.html",
+                page_kind=kind,
+                page_slug=slug,
+                page_title=title,
+                page_description=desc,
+                site_url=SITE_URL,
+            )
+            write_text(os.path.join(slug, "index.html"), legal_html)
 
         contact_html = render_template(
             "contact.html",
