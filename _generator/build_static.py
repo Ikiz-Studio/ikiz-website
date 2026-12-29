@@ -258,7 +258,7 @@ def build_sitemap(enriched_videos: list[dict]) -> str:
         {"loc": f"{SITE_URL}/videos", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/shorts", "lastmod": today, "changefreq": "daily", "priority": "0.9"},
         {"loc": f"{SITE_URL}/gallery", "lastmod": today, "changefreq": "weekly", "priority": "0.8"},
-    ] + [{"loc": f"{SITE_URL}/post/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
+    ] + [{"loc": f"{SITE_URL}/gallery/{g['slug']}", "lastmod": today, "changefreq": "monthly", "priority": "0.7"} for g in GALLERY_ITEMS] + [
         {"loc": f"{SITE_URL}/contact", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/kids-safety", "lastmod": today, "changefreq": "monthly", "priority": "0.7"},
         {"loc": f"{SITE_URL}/privacy", "lastmod": today, "changefreq": "monthly", "priority": "0.5"},
@@ -513,7 +513,7 @@ def main() -> None:
                 related_items=related_items,
                 site_url=SITE_URL,
             )
-            write_text(os.path.join("post", f"{g_item['slug']}.html"), g_detail_html)
+            write_text(os.path.join("gallery", f"{g_item['slug']}.html"), g_detail_html)
 
         shorts_list_html = render_template(
             "shorts_list.html",
@@ -522,10 +522,21 @@ def main() -> None:
         )
         write_text("shorts.html", shorts_list_html)
 
-        for legacy_dir in ("about", "shorts", "contact", "privacy", "terms", "kids-safety", "videos", "gallery", "gallary"):
+        for legacy_dir in ("about", "shorts", "contact", "privacy", "terms", "kids-safety", "videos", "gallary", "post"):
             legacy_path = os.path.join(ROOT_DIR, legacy_dir)
             if os.path.isdir(legacy_path):
                 shutil.rmtree(legacy_path)
+
+        # Clean up any legacy subdirectories or stale files inside gallery/
+        gallery_root = os.path.join(ROOT_DIR, "gallery")
+        if os.path.isdir(gallery_root):
+            active_gallery_slugs = {g["slug"] for g in GALLERY_ITEMS}
+            for entry in os.listdir(gallery_root):
+                entry_path = os.path.join(gallery_root, entry)
+                if os.path.isdir(entry_path):
+                    shutil.rmtree(entry_path)
+                elif entry.endswith(".html") and entry[:-5] not in active_gallery_slugs:
+                    os.remove(entry_path)
 
         videos_list_html = render_template(
             "videos_list.html",
