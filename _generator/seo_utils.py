@@ -198,7 +198,7 @@ def enrich_videos_for_web(videos: list[dict], site_url: str = SITE_URL) -> list[
 
         iso_duration = format_iso_duration(item.get("duration_seconds"))
         upload_date = item.get("upload_date") or "2026-11-01T12:00:00+05:30"
-        page_path = f"/videos/{slug}"
+        page_path = f"/videos/{slug}/"
         page_url = f"{site_url}{page_path}"
 
         video_schema = {
@@ -228,7 +228,7 @@ def enrich_videos_for_web(videos: list[dict], site_url: str = SITE_URL) -> list[
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{site_url}/"},
-                {"@type": "ListItem", "position": 2, "name": "Videos", "item": f"{site_url}/videos"},
+                {"@type": "ListItem", "position": 2, "name": "Videos", "item": f"{site_url}/videos/"},
                 {"@type": "ListItem", "position": 3, "name": short_title_ascii, "item": page_url},
             ],
         }
