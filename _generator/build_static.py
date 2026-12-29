@@ -479,19 +479,19 @@ def main() -> None:
                 page_description=desc,
                 site_url=SITE_URL,
             )
-            write_text(os.path.join(slug, "index.html"), legal_html)
+            write_text(f"{slug}.html", legal_html)
 
         contact_html = render_template(
             "contact.html",
             site_url=SITE_URL,
         )
-        write_text(os.path.join("contact", "index.html"), contact_html)
+        write_text("contact.html", contact_html)
 
         about_html = render_template(
             "about.html",
             site_url=SITE_URL,
         )
-        write_text(os.path.join("about", "index.html"), about_html)
+        write_text("about.html", about_html)
 
         gallery_html = render_template(
             "gallery.html",
@@ -520,7 +520,12 @@ def main() -> None:
             shorts=shorts,
             site_url=SITE_URL,
         )
-        write_text(os.path.join("shorts", "index.html"), shorts_list_html)
+        write_text("shorts.html", shorts_list_html)
+
+        for legacy_dir in ("about", "shorts", "contact", "privacy", "terms", "kids-safety"):
+            legacy_path = os.path.join(ROOT_DIR, legacy_dir)
+            if os.path.isdir(legacy_path):
+                shutil.rmtree(legacy_path)
 
         videos_list_html = render_template(
             "videos_list.html",
