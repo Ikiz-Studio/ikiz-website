@@ -1924,30 +1924,56 @@
                 return;
             }
 
-            // 1. Open user's email app directly (zero external services)
-            const subject = encodeURIComponent(`iKiz Studio Contact from ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-            const mailtoUrl = `mailto:teamikizstudio@gmail.com?subject=${subject}&body=${body}`;
+            // Send directly from the page via FormSubmit (no mailto popup)
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i><span>Sending...</span>';
 
-            window.location.href = mailtoUrl;
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/teamikizstudio@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `iKiz Studio Contact from ${name}`,
+                        _replyto: email,
+                        _template: 'table'
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === 'false' || data.success === false) {
+                    throw new Error(data.message || 'Failed to send message');
+                }
 
-            btn.disabled = false;
-            btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-green-500/30 font-playful flex items-center justify-center space-x-2 transition-all";
-            btn.innerHTML = `
-                <i class="fa-solid fa-envelope-open-text text-base mr-1.5"></i>
-                <span>Email App Opened ✓</span>
-            `;
-
-            if (alertBox) {
-                alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-between gap-2 mt-2';
-                alertBox.innerHTML = `
-                    <span>Opening your email app to send to <a href="mailto:teamikizstudio@gmail.com" class="underline font-bold">teamikizstudio@gmail.com</a>.</span>
-                    <button type="button" onclick="navigator.clipboard?.writeText('teamikizstudio@gmail.com'); showToast('Email copied!', 'success');" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-bold shrink-0">Copy Email</button>
+                btn.disabled = false;
+                btn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-green-500/30 font-playful flex items-center justify-center space-x-2 transition-all";
+                btn.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-base mr-1.5"></i>
+                    <span>Message Sent ✓</span>
                 `;
-            }
 
-            showToast("✨ Opening your email app for teamikizstudio@gmail.com", "success");
-            form.reset();
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 mt-2';
+                    alertBox.textContent = 'Message sent! Our team will reply to your email soon.';
+                }
+
+                showToast("✨ Message sent to teamikizstudio@gmail.com!", "success");
+                form.reset();
+            } catch (err) {
+                btn.disabled = false;
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 flex items-center justify-between gap-2 mt-2';
+                    alertBox.innerHTML = `
+                        <span>Could not send automatically. Please email <strong>teamikizstudio@gmail.com</strong>.</span>
+                        <button type="button" onclick="navigator.clipboard?.writeText('teamikizstudio@gmail.com'); showToast('Email copied!', 'success');" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-xs font-bold shrink-0">Copy Email</button>
+                    `;
+                }
+                showToast("⚠️ Could not send right now. Please try again.", "error");
+            }
 
             setTimeout(() => {
                 btn.innerHTML = originalBtnHtml;
